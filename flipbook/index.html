@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>(function(){var W=["2026-11-03","2026-12-03"],END="2027-06-08";var d=new Date(),iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),idx=-1;if(iso<END){for(var i=0;i<W.length;i++)if(iso>=W[i])idx=i;}var v=null;try{v=localStorage.getItem("sds_u4_unlock_v1")}catch(e){}if(!(v==="m:006f1d99"||(idx>=0&&v==="w"+idx)))document.documentElement.classList.add("locked");})();</script><script>(function(){var m=(location.hash||"").match(/^#ch([0-9]+)/);window.__sdsCh=m?m[1]:null;})();</script><meta charset="utf-8">
+<!doctype html><html lang="en"><head><script>(function(){var W=["2026-11-03","2026-12-03"],END="2027-06-08";var d=new Date(),iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),idx=-1;if(iso<END){for(var i=0;i<W.length;i++)if(iso>=W[i])idx=i;}var v=null;try{v=localStorage.getItem("sds_u4_unlock_v1")}catch(e){}if(!(v==="m:9f278c19"||(idx>=0&&v==="w"+idx)))document.documentElement.classList.add("locked");})();</script><script>(function(){var m=(location.hash||"").match(/^#ch([0-9]+)/);window.__sdsCh=m?m[1]:null;})();</script><meta charset="utf-8">
 <meta name="copyright" content="© 2026 ShadowDog Digital Studios. All Rights Reserved.">
 <!-- sds:SDS-U3-MASTER-20261111:fcdbd47d31f9cad4 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -765,7 +765,7 @@ body.hl-on .hlpal{display:flex}
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
-  var LOCK = {"salt": "sds-u4|", "end": "2027-06-08", "windows": [["2026-11-03", ["d038e01737e701c3fc74c3cf", "7935b7096dc9d1f5d4a3d378", "dee3a419dc41d8dcc5ad9464", "999a8cb0f6f5c57b6511c79c", "4f7edcc4dbd415c5aa940b77"]], ["2026-12-03", ["ff18616a71b6f42099086a16", "1098966455c7993cf91bd0fe", "a32f2d62ec90136bf5b317bc", "bab18c08335914007d0b6f34", "ee8efd2356d4b5847c472ad9"]]], "master": "006f1d998e1fa7ba6402da39", "mv": "006f1d99"};
+  var LOCK = {"salt": "sds-u4|", "end": "2027-06-08", "windows": [["2026-11-03", ["d038e01737e701c3fc74c3cf", "7935b7096dc9d1f5d4a3d378", "dee3a419dc41d8dcc5ad9464", "999a8cb0f6f5c57b6511c79c", "4f7edcc4dbd415c5aa940b77"]], ["2026-12-03", ["ff18616a71b6f42099086a16", "1098966455c7993cf91bd0fe", "a32f2d62ec90136bf5b317bc", "bab18c08335914007d0b6f34", "ee8efd2356d4b5847c472ad9"]]], "master": "006f1d998e1fa7ba6402da39", "mv": "9f278c19"};
   var SEARCH = window.SDS_SEARCH || [];
   var KEY_UNLOCK = 'sds_u4_unlock_v1';
   var PAGE = (document.body && document.body.getAttribute('data-page')) || location.pathname;
@@ -788,7 +788,7 @@ body.hl-on .hlpal{display:flex}
   function unlocked() {
     var v = store(KEY_UNLOCK);
     if (!v) return false;
-    if (v === 'm:' + LOCK.mv) return true;
+    if (v === 'm:' + LOCK.mv) return !window.SDSTeacher || SDSTeacher.hasKey();   /* opened from the student hub: ask once for the key that decrypts the teacher pages */
     var w = windowIndex();
     return w >= 0 && v === 'w' + w;
   }
