@@ -107,7 +107,7 @@
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
-  var KS = 'sds_u4_tk2', SALT = 'Bae+ljwkbEhnBsvyfw9GhQ==', N = 210000, CHECK = {"i": "hURK3mti8wUhQoRr", "c": "UL8fzslE1pY/X8psvkoz7B4dBzfgmdWp9Q=="};
+  var KS = 'sds_u4_tk2', SALT = 'Bae+ljwkbEhnBsvyfw9GhQ==', N = 210000, CHECK = {"i": "9yTNMZPvEO5biPL9", "c": "J2N0UuyT8qHWwkvbj+drUp5Nw/cDZhmIDA=="};
   function u8(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
   function st(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
