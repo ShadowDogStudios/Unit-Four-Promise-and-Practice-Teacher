@@ -1,0 +1,80 @@
+.stf__parent {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  transform: translateZ(0);
+
+  -ms-touch-action: pan-y;
+  touch-action: pan-y;
+}
+
+.sft__wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stf__parent canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+
+.stf__block {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  perspective: 2000px;
+}
+
+.stf__item {
+  display: none;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.stf__outerShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.stf__innerShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.stf__hardShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.stf__hardInnerShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.sb-wrap{max-width:1200px;margin:0 auto;padding:18px 20px 40px;background:var(--bg,#F4F5F0)}
+.sb-wrap:fullscreen{overflow:auto;max-width:none}
+.sb-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.sb-head h1{font:300 36px/1.15 var(--serif,Georgia,serif);margin:4px 0 0}
+.sb-tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn.big{min-height:52px;font-size:18px;padding:0 20px}
+.sb-stage{background:#E6E1D6;border:1px solid var(--line,#ddd);padding:14px;overflow:auto;max-height:none}
+.sb-box{margin:0 auto;position:relative}
+.sb-scaler{transform-origin:top left;position:absolute;left:0;top:0}
+.sb-book .page{background:#fff}
+.sb-book .page img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.sb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0}
+.sb-top{justify-content:space-between}
+.sb-pn{font:700 20px/1 var(--sans,system-ui);min-width:150px;text-align:center}
+.sb-zoom{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.sb-zl{font:700 17px/1 var(--sans);min-width:56px;text-align:center}
+.sb-note{margin-top:14px;font-size:18px}
+@media print{.sb-tools,.sb-bar{display:none}.sb-stage{display:none}.sb-print{display:block!important}.sb-print img{width:100%;page-break-after:always}}
+.sb-print{display:none}

@@ -1,0 +1,9 @@
+/* Image library lightbox (Unit 3). Data comes from window.SDS_IMAGES. */
+(function(){var D=window.SDS_IMAGES||[];var cur=-1,vis=[];var lb=document.querySelector('.lightbox');
+function visible(){return [].filter.call(document.querySelectorAll('.img-cell'),function(c){return !c.hidden}).map(function(c){return +c.dataset.i})}
+function show(i){cur=i;var d=D[i];lb.querySelector('img').src='images/'+d.file;lb.querySelector('img').alt=d.cap;lb.querySelector('.lb-cap').textContent=d.cap+', '+d.lic+' ('+d.src+')';lb.querySelector('.lb-ch').textContent=d.ch?'Chapter '+d.ch:'Deep dive';lb.querySelector('.lb-loc').href=d.url;lb.querySelector('.lb-loc').textContent='View the original at '+(d.src||'the source')+' →';lb.querySelector('.lb-loc').hidden=!d.url;lb.hidden=false;lb.querySelector('[data-lb=close]').focus()}
+document.querySelectorAll('.img-cell').forEach(function(c){c.onclick=function(){vis=visible();show(+c.dataset.i)}});
+lb.addEventListener('click',function(e){var b=e.target.closest('[data-lb]');if(e.target===lb||(b&&b.dataset.lb==='close')){lb.hidden=true;return}if(!b)return;var k=vis.indexOf(cur);if(b.dataset.lb==='next')show(vis[(k+1)%vis.length]);if(b.dataset.lb==='prev')show(vis[(k-1+vis.length)%vis.length])});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')lb.querySelector('[data-lb=next]').click();if(e.key==='ArrowLeft')lb.querySelector('[data-lb=prev]').click()});
+function apply(f){var n=0;document.querySelectorAll('.img-cell').forEach(function(c){var ok=f==='all'||c.dataset.ch===f;c.hidden=!ok;if(ok)n++});document.querySelector('.count').textContent=n+(document.documentElement.lang==='ml'?' ചിത്രങ്ങൾ':' images')}
+document.querySelectorAll('[data-ch-f]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-ch-f]').forEach(function(x){x.classList.toggle('dark',x===b)});apply(b.dataset.chF)}});apply('all');})();
