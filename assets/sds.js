@@ -476,7 +476,7 @@
           requestAnimationFrame(tick);
         }
       }
-      a.play().catch(stopRead); setBar(true); return;
+      var mine = reading; a.play().catch(function () { if (reading === mine) stopRead(); }); setBar(true); return;
     }
     if (!synth) { alert('Read-aloud is not available in this browser. Try Chrome.'); return; }
     if (!synth.getVoices().length) { setTimeout(function () { if (!synth.getVoices().length) alert('No reading voice is installed on this device yet. On a Chromebook, open Settings → Accessibility → Text-to-Speech to add one.'); }, 600); }
@@ -499,6 +499,21 @@
     bar.hidden = !on;
     var b = document.querySelector('[data-act="read"]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
+  /* Narration starts by itself on each recorded slide. The choice is kept on this device. Browsers may hold sound until the first click. */
+  function autoOn() { return localStore('sds_auto_narr') !== 'off'; }
+  function autoRead() {
+    if (!autoOn() || lang() !== 'en' || document.documentElement.classList.contains('locked')) return;
+    var s = document.querySelector('.deck .slide.on') || document.querySelector('[data-gal-intro]');
+    if (!s || !(s.matches('[data-narr]') || s.querySelector('[data-narr]'))) return;
+    if (s.matches('.slide')) startRead(s); else listenTo(s);
+  }
+  function autoButton() {
+    if (!document.querySelector('.deck [data-narr],[data-gal-intro]')) return null;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.setAttribute('data-act', 'auto');
+    var set = function () { b.setAttribute('aria-pressed', autoOn() ? 'true' : 'false'); b.textContent = autoOn() ? 'Auto narration: on' : 'Auto narration: off'; }; set();
+    b.onclick = function () { localStore('sds_auto_narr', autoOn() ? 'off' : 'on'); set(); if (autoOn()) autoRead(); else stopRead(); };
+    return b;
+  }
   function buildBar() {
     bar = document.createElement('div'); bar.className = 'read-bar no-print'; bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Read aloud controls');
     bar.innerHTML = '<span class="rb-t">Reading aloud<\/span><button type="button" class="btn" data-r="pause">Pause<\/button><button type="button" class="btn" data-r="stop">Stop<\/button>' +
@@ -515,8 +530,11 @@
       }
     });
     document.addEventListener('sds:slide', stopRead);
+    document.addEventListener('sds:slide', autoRead);
     window.addEventListener('hashchange', stopRead);
     window.addEventListener('pagehide', stopRead);
+    // a song or film on the page always wins over the narration
+    document.addEventListener('play', function () { if (reading) stopRead(); }, true);
   }
 
   /* ---------- click-a-word definitions ---------- */
@@ -586,8 +604,12 @@
       var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn'; rb.setAttribute('data-act', 'read'); rb.setAttribute('aria-pressed', 'false'); rb.textContent = '🔊 Read aloud';
       rb.onclick = function () { if (reading) stopRead(); else if (document.querySelector('[data-gal-intro]')) readGallery(0); else startRead(); };
       var ab = document.createElement('button'); ab.type = 'button'; ab.className = 'btn ab-btn'; ab.textContent = 'ⓘ Supports'; ab.setAttribute('aria-label', 'About these supports'); ab.onclick = about;
-      dk.insertBefore(rb, dk.firstChild.nextSibling); dk.appendChild(ab);
+      dk.insertBefore(rb, dk.firstChild.nextSibling); var au = autoButton(); if (au) dk.insertBefore(au, rb.nextSibling); dk.appendChild(ab);
       buildBar();
+      if (au) {
+        if (!document.documentElement.classList.contains('locked')) setTimeout(autoRead, 300);
+        else { var mo = new MutationObserver(function () { if (!document.documentElement.classList.contains('locked')) { mo.disconnect(); setTimeout(autoRead, 400); } }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
+      }
     }
     setTimeout(markTerms, 60);
     if (synth) { synth.getVoices(); synth.onvoiceschanged = function () {}; }
