@@ -289,7 +289,7 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.act === 'close') panel.classList.remove('open');
       if (b.dataset.act === 'dl') download((document.title || 'notes') + ' - my notes.txt', document.title + '\n\n' + ta.value, 'text/plain');
-      if (b.dataset.act === 'clearhl' && confirm('Remove all highlights on this page?')) { document.querySelectorAll('mark.hl').forEach(function (m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }); store(HL_KEY, null); }
+      if (b.dataset.act === 'clearhl' && confirm((window.SDSI18N && SDSI18N.lang === 'es') ? '¿Quitar todo lo resaltado en esta página?' : 'Remove all highlights on this page?')) { document.querySelectorAll('mark.hl').forEach(function (m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }); store(HL_KEY, null); }
     });
     document.addEventListener('mouseup', onSelect);
     document.addEventListener('touchend', function () { setTimeout(onSelect, 30); });
@@ -310,7 +310,7 @@
     function fields() { return Array.prototype.slice.call(form.querySelectorAll('[name]')); }
     function collect() { var o = {}; fields().forEach(function (f) { if (f.type === 'radio') { if (f.checked) o[f.name] = f.value; } else if (f.type === 'checkbox') { o[f.name] = f.checked; } else o[f.name] = f.value; }); return o; }
     function apply(o) { fields().forEach(function (f) { if (!(f.name in o)) return; if (f.type === 'radio') f.checked = (o[f.name] === f.value); else if (f.type === 'checkbox') f.checked = !!o[f.name]; else f.value = o[f.name]; }); form.dispatchEvent(new Event('restored')); }
-    function save() { store(KEY, JSON.stringify(collect())); if (status) { status.textContent = 'Saved on this device ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } }
+    function save() { store(KEY, JSON.stringify(collect())); if (status) { status.textContent = ((window.SDSI18N && SDSI18N.lang === 'es') ? 'Guardado en este dispositivo ' : 'Saved on this device ') + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } }
     try { var saved = JSON.parse(store(KEY) || 'null'); if (saved) { apply(saved); if (status) status.textContent = 'Your saved work was restored.'; } } catch (e) {}
     form.addEventListener('input', save); form.addEventListener('change', save);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -319,8 +319,8 @@
         var act = b.getAttribute('data-work-act');
         if (act === 'print') window.print();
         if (act === 'download') download(form.getAttribute('data-work') + ' - my work.json', JSON.stringify({ page: form.getAttribute('data-work'), saved: new Date().toISOString(), work: collect() }, null, 1), 'application/json');
-        if (act === 'restore') { var fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.json,application/json'; fi.onchange = function () { var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); apply(d.work || d); save(); if (status) status.textContent = 'Work restored from your file.'; } catch (x) { alert('That file could not be read.'); } }; r.readAsText(fi.files[0]); }; fi.click(); }
-        if (act === 'clear' && confirm('Erase all your answers on this page? This cannot be undone.')) { store(KEY, null); form.reset(); form.dispatchEvent(new Event('restored')); if (status) status.textContent = 'Cleared.'; }
+        if (act === 'restore') { var fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.json,application/json'; fi.onchange = function () { var r = new FileReader(); r.onload = function () { try { var d = JSON.parse(r.result); apply(d.work || d); save(); if (status) status.textContent = (window.SDSI18N && SDSI18N.lang === 'es') ? 'Tu trabajo se restauró desde el archivo.' : 'Work restored from your file.'; } catch (x) { alert((window.SDSI18N && SDSI18N.lang === 'es') ? 'No se pudo leer ese archivo.' : 'That file could not be read.'); } }; r.readAsText(fi.files[0]); }; fi.click(); }
+        if (act === 'clear' && confirm((window.SDSI18N && SDSI18N.lang === 'es') ? '¿Borrar todas tus respuestas en esta página? No se puede deshacer.' : 'Erase all your answers on this page? This cannot be undone.')) { store(KEY, null); form.reset(); form.dispatchEvent(new Event('restored')); if (status) status.textContent = (window.SDSI18N && SDSI18N.lang === 'es') ? 'Borrado.' : 'Cleared.'; }
       });
     });
   }
@@ -478,8 +478,8 @@
       }
       var mine = reading; a.play().catch(function () { if (reading === mine) stopRead(); }); setBar(true); return;
     }
-    if (!synth) { alert('Read-aloud is not available in this browser. Try Chrome.'); return; }
-    if (!synth.getVoices().length) { setTimeout(function () { if (!synth.getVoices().length) alert('No reading voice is installed on this device yet. On a Chromebook, open Settings → Accessibility → Text-to-Speech to add one.'); }, 600); }
+    if (!synth) { alert((window.SDSI18N && SDSI18N.lang === 'es') ? 'La lectura en voz alta no funciona en este navegador. Prueba con Chrome.' : 'Read-aloud is not available in this browser. Try Chrome.'); return; }
+    if (!synth.getVoices().length) { setTimeout(function () { if (!synth.getVoices().length) alert((window.SDSI18N && SDSI18N.lang === 'es') ? 'Este dispositivo todavía no tiene una voz de lectura. En un Chromebook, abre Configuración → Accesibilidad → Texto a voz para agregar una.' : 'No reading voice is installed on this device yet. On a Chromebook, open Settings → Accessibility → Text-to-Speech to add one.'); }, 600); }
     var list = blocks(root); if (!list.length) return;
     reading = { rate: parseFloat(localStore('sds_read_rate') || '1'), paused: false, list: list, done: done };
     setBar(true); readFrom(list, 0);
