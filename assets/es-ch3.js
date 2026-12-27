@@ -1,0 +1,255 @@
+/* Chapter 3 in Spanish. Each list follows the headings and paragraphs of one slide; the mark \u00b6 starts a new paragraph. (c) 2026 ShadowDog Digital Studios. All Rights Reserved. */
+(function(){function add(n,o){var t=window[n]=window[n]||{};for(var k in o)t[k]=o[k]}
+window.CHX_ES={
+"Opening": [
+"En la primavera de 1898, el acorazado <i>Oregon<\/i> salió de San Francisco hacia el Atlántico cuando se acercaba la guerra con España. Tuvo que navegar alrededor del extremo sur de Sudamérica. El viaje duró 66 días y recorrió más de 14,000 millas.",
+"Los estadounidenses siguieron el viaje en los periódicos, y muchos sacaron la misma lección. ¶Un país con costas en dos océanos necesitaba un camino corto entre ellos. El lugar más angosto era el istmo de Panamá, que entonces era una provincia de Colombia, donde un canal de unas 50 millas podía unir los océanos. ¶Un istmo es una franja de tierra que une dos partes más grandes."
+],
+"Opening (2)": [
+"Este capítulo cuenta dos historias. ¶Una es cómo se construyó el canal: la medicina, las máquinas y los hombres. ¶La otra es cómo Estados Unidos obtuvo la tierra. Los estadounidenses lo discutieron en 1903, y Colombia protestó durante años. ¶Aquí se presentan las dos historias."
+],
+"How the United States got the zone": [
+"Cómo obtuvo Estados Unidos la zona",
+"En junio de 1902, el Senado eligió la ruta de Panamá. Estados Unidos aceptó pagar $40 millones por las propiedades de una compañía francesa que había intentado cavar un canal allí y había fracasado. ¶Todavía necesitaba el consentimiento de Colombia.",
+"En enero de 1903, el secretario de Estado John Hay firmó un tratado con el enviado de Colombia, Tomás Herrán. ¶Estados Unidos pagaría $10 millones y una renta anual por una franja de tierra a través del istmo. El Senado de Estados Unidos aprobó el Tratado Hay–Herrán en marzo. ¶El 12 de agosto de 1903, el congreso de Colombia lo rechazó. ¶Los senadores colombianos dijeron que el tratado entregaba demasiada soberanía de su país, es decir, su derecho a gobernar su propia tierra, y que pagaba muy poco. También señalaron que los derechos de la compañía francesa se vencerían pronto."
+],
+"How the United States got the zone (2)": [
+"El presidente Theodore Roosevelt estaba enojado. Creía que Colombia estaba esperando para conseguir más dinero. ¶En Panamá, un grupo dirigido por José Agustín Arango y el doctor Manuel Amador planeaba separarse. ¶Colombia acababa de salir de una guerra civil que duró de 1899 a 1902. ¶Philippe Bunau-Varilla, un ingeniero francés, le dio dinero al grupo y habló por él en Washington."
+],
+"How the United States got the zone (3)": [
+"El 2 de noviembre de 1903, el barco de guerra estadounidense <i>Nashville<\/i> llegó a Colón. Al día siguiente desembarcaron allí unos 500 soldados colombianos. ¶Los funcionarios del Ferrocarril de Panamá, que estaban a favor de la revuelta, llevaron a los generales colombianos a la Ciudad de Panamá y dejaron atrás a los soldados. ¶Esa noche, Panamá declaró su independencia. Un barco de guerra colombiano disparó contra la ciudad y mató a un hombre. ¶Las tropas que estaban en Colón se fueron después en barco."
+],
+"How the United States got the zone (4)": [
+"Estados Unidos reconoció a Panamá el 6 de noviembre. El 18 de noviembre, Hay y Bunau-Varilla firmaron un nuevo tratado. ¶Ningún panameño lo firmó. El Tratado Hay–Bunau-Varilla le dio a Estados Unidos una zona de diez millas de ancho “a perpetuidad”, que quiere decir para siempre. ¶Panamá recibió $10 millones y $250,000 al año, y Estados Unidos prometió proteger la independencia de Panamá. ¶El Senado aprobó el tratado por 66 votos contra 14."
+],
+"How the United States got the zone (5)": [
+"Roosevelt defendió lo que había hecho durante el resto de su vida. ¶Escribió que Colombia no había logrado mantener el orden, y contó 53 disturbios en el istmo en 53 años. Un tratado de 1846, dijo, le daba a Estados Unidos el deber de mantener abierto el paso. ¶Acusó a Colombia de actuar de mala fe, y negó que Estados Unidos hubiera iniciado la revuelta. ¶El pueblo de Panamá, escribió, quería la independencia. ¶En 1911 le dijo a un público en California: “Tomé el istmo, empecé el canal y luego dejé que el Congreso debatiera, no sobre el canal, sino sobre mí”."
+],
+"How the United States got the zone (6)": [
+"Sus críticos respondieron que Estados Unidos había usado un barco de guerra para impedir que un país detuviera una revuelta en su propio suelo. ¶Señalaron lo rápido del reconocimiento y el hecho de que un francés firmó por Panamá. Algunos lo llamaron “un acto de sórdida conquista”. ¶Colombia exigió un arreglo. En 1914, los dos gobiernos firmaron un tratado que incluía una declaración de pesar. Los partidarios de Roosevelt en el Senado lo bloquearon. ¶En 1921, el Senado aprobó el tratado sin esa declaración. Estados Unidos le pagó a Colombia $25 millones, y Colombia reconoció a Panamá."
+],
+"The feat itself": [
+"La hazaña",
+"Los franceses habían empezado primero. Ferdinand de Lesseps comenzó a cavar en 1881. Planeaba un canal a nivel del mar, sin esclusas. ¶Para 1889, su compañía estaba en bancarrota. Había gastado unos $287 millones. Se calcula que entre 20,000 y 22,000 trabajadores habían muerto por enfermedades y accidentes.",
+"Los estadounidenses llegaron en 1904, y lo primero fueron las enfermedades. ¶El doctor William Gorgas, médico del Ejército, había eliminado la fiebre amarilla en La Habana después de la guerra con España. Se basó en el trabajo de Carlos Finlay, de Cuba, y Walter Reed, del Ejército de Estados Unidos, que habían demostrado que los mosquitos transmiten la enfermedad. ¶Los equipos de Gorgas vaciaron el agua estancada, echaron aceite en los estanques, fumigaron casas y pusieron mallas en las ventanas. Instalaron tuberías de agua y alcantarillas y pavimentaron las calles. ¶Después de diciembre de 1905, nadie en Panamá murió de fiebre amarilla. La malaria nunca desapareció, pero la parte de los trabajadores hospitalizados por ella bajó de 9.6 por ciento en diciembre de 1905 a 1.6 por ciento en 1909."
+],
+"The feat itself (2)": [
+"Tres ingenieros jefes dirigieron la obra. ¶John Wallace se fue después de un año. ¶John Stevens, constructor de ferrocarriles, tomó el cargo en 1905. Construyó viviendas y talleres y organizó un sistema de trenes para llevarse la tierra de las excavaciones. ¶También defendió un canal con esclusas y no uno a nivel del mar, y Roosevelt estuvo de acuerdo en 1906. ¶Stevens renunció en 1907. El coronel George Goethals, de los ingenieros del Ejército, terminó el trabajo."
+],
+"The feat itself (3)": [
+"El plan era hacer una represa en el río Chagres y formar un lago a 85 pies sobre el nivel del mar. La represa de Gatún era la represa de tierra más grande del mundo, y el lago Gatún, el lago artificial más grande. ¶Las esclusas, que son cámaras de concreto que se llenan y se vacían de agua, subirían los barcos hasta el lago y los bajarían del otro lado. Cada cámara tenía 110 pies de ancho y unos 1,000 pies de largo. ¶La excavación más difícil fue el Corte Culebra, de unas ocho millas a través de los cerros de la división continental. Los equipos usaron 102 palas de vapor. Los derrumbes llenaron el corte una y otra vez."
+],
+"The feat itself (4)": [
+"El canal se abrió el 15 de agosto de 1914, antes de lo previsto. ¶Costó unos $375 millones. ¶Un barco de Nueva York a San Francisco ahora se ahorraba casi 8,000 millas. La Marina ya no tenía que enviar sus barcos alrededor de Sudamérica."
+],
+"Be the Historian: Sea Level or Locks?": [
+"¿A nivel del mar o con esclusas?",
+"En 1905 y 1906, los ingenieros tuvieron que elegir un diseño.",
+"<strong>A favor de un canal a nivel del mar.<\/strong> Los barcos podrían pasar directo, como en Suez. No habría compuertas que se pudieran romper o destruir en una guerra. De Lesseps lo había elegido.",
+"<strong>A favor de un canal con esclusas.<\/strong> El río Chagres se desbordaba cada temporada de lluvias, y una represa y un lago lo controlarían. Un canal con esclusas exigía cavar mucho menos en el Corte Culebra, donde las laderas se seguían derrumbando. Stevens dijo que el plan a nivel del mar no podía funcionar. Roosevelt escribió que las esclusas costarían más o menos la mitad y tomarían la mitad del tiempo.",
+"<strong>Tu turno.<\/strong> Los franceses eligieron el nivel del mar y fracasaron. Los estadounidenses eligieron esclusas y terminaron. ¿Prueba eso que el plan de las esclusas era correcto? ¿Qué más era diferente entre los dos esfuerzos? Haz una lista de las pruebas que necesitarías para decidir."
+],
+"The men who built it": [
+"Los hombres que lo construyeron",
+"Más de 75,000 personas trabajaron en el canal durante diez años, y unas 40,000 en el momento de más actividad. Venían de casi 50 países. El grupo más grande eran hombres negros de las Antillas Británicas, sobre todo de Barbados. Unos 8,300 vinieron de España y menos de 2,000 de Italia.",
+"El canal tenía dos nóminas. ¶La “nómina de oro” era para trabajadores especializados y jefes, casi todos estadounidenses blancos. Les pagaban con monedas de oro de Estados Unidos y tenían vivienda gratis y comedores bajo techo. ¶La “nómina de plata” era para los peones, sobre todo antillanos, con españoles e italianos. Les pagaban mucho menos, en plata panameña. Los hombres solteros dormían en barracas y comían en cocinas al aire libre. ¶Las dos nóminas tenían ventanillas de pago, viviendas y mostradores de correo separados. En 1908, la nómina de oro se limitó a los ciudadanos de Estados Unidos y Panamá. A los antillanos especializados los pasaron a la nómina de plata. ¶Los pocos afroamericanos de la nómina de oro no recibieron la vivienda ni los servicios que esa nómina incluía."
+],
+"The men who built it (2)": [
+"Los registros de los hospitales de los años estadounidenses cuentan 5,609 muertes por enfermedades y accidentes. Unas 350 eran de estadounidenses blancos. Unas 4,500 eran de trabajadores no blancos, sobre todo antillanos. ¶Las cifras publicadas no explican el resto. ¶En 1906, los trabajadores negros morían a un ritmo unas diez veces mayor que los trabajadores blancos. Investigadores de la Biblioteca Linda Hall señalan que probablemente no se contaron todas las muertes de antillanos, porque muchos de ellos vivían fuera de la zona. ¶Las causas incluían neumonía, malaria, derrumbes, accidentes de tren y explosiones. Una explosión de dinamita el 12 de diciembre de 1908 mató a 26 hombres."
+],
+"Be the Historian: Did the United States \"Take\" Panama?": [
+"¿Estados Unidos “tomó” Panamá?",
+"La gente lo discutió en 1903 y todavía lo discute.",
+"<strong>Los argumentos de Roosevelt.<\/strong> Colombia no había logrado mantener el orden en el istmo durante cincuenta años. Los líderes de Panamá planearon ellos mismos la revuelta de 1903, y el pueblo de Panamá la apoyó. Un tratado de 1846 le daba a Estados Unidos el deber de mantener abierto el paso. Colombia había firmado un tratado y luego lo rechazó. Solo murió una persona.",
+"<strong>Los argumentos de los críticos.<\/strong> El <i>Nashville<\/i> llegó un día antes de la revuelta. Los funcionarios del ferrocarril separaron a los generales colombianos de sus tropas. El reconocimiento llegó en tres días. Un francés firmó el tratado del canal por Panamá. Roosevelt dijo después: “Tomé el istmo”. En 1921, Estados Unidos le pagó a Colombia $25 millones.",
+"<strong>Tu turno.<\/strong> ¿Qué datos pesan más para ti, y por qué? ¿El pago de 1921 te dice algo sobre cómo veía el Senado lo que pasó en 1903, o pudo tener otras razones? ¿Qué más querrías saber sobre lo que pensaban los panameños en ese momento?"
+],
+"Illinois: from the Chicago canal to Panama": [
+"Illinois: del canal de Chicago a Panamá",
+"Illinois había cavado su propio gran canal. El Canal Sanitario y de Navegación de Chicago se abrió en enero de 1900. Medía 28 millas e hizo que el río Chicago corriera al revés, para que las aguas negras de la ciudad se alejaran del lago Míchigan. ¶La obra preparó a una generación de ingenieros, y muchos de ellos fueron después a Panamá.",
+"Isham Randolph fue el ingeniero jefe del Distrito Sanitario de 1893 a 1907. ¶En 1905, Roosevelt lo nombró a la junta de ingenieros que aconsejó sobre el plan de Panamá. ¶En 1909 fue uno de los siete ingenieros que inspeccionaron la obra e informaron a favor del canal con esclusas."
+],
+"Illinois: from the Chicago canal to Panama (2)": [
+"Los dos primeros ingenieros jefes de Panamá también venían de ferrocarriles de Illinois. ¶John Wallace se graduó de Monmouth College y había sido gerente general del ferrocarril Illinois Central. ¶John Stevens dejó un puesto de vicepresidente en el ferrocarril Chicago, Rock Island and Pacific para aceptar el trabajo. ¶Y cuando el tratado del canal llegó al Senado en 1904, el senador Shelby Cullom, de Illinois, lo llevó a votación."
+],
+"Summing up": [
+"El Canal de Panamá se abrió dos semanas después de que empezó la guerra mundial en Europa. ¶Acabó con la fiebre amarilla en el istmo, acortó por miles de millas los viajes por mar y le dio a la Marina un paso corto entre los océanos. ¶Costó unos $375 millones y más de 5,600 vidas registradas. ¶La disputa por la zona duró más que la construcción. A Colombia le pagaron en 1921. Panamá se opuso al tratado de 1903 durante décadas, y nuevos tratados lo reemplazaron en 1977."
+],
+"Summing up (2)": [
+"Roosevelt tenía un dicho sobre el poder: “Habla suave y lleva un gran garrote”. ¶Con el canal en construcción, Estados Unidos tenía un nuevo interés en los países alrededor del Caribe. ¶El próximo capítulo trata de cómo Roosevelt y los presidentes que siguieron usaron allí el poder estadounidense, las razones que dieron y cómo respondieron los latinoamericanos."
+]
+};
+add("SDS_ES",{
+"Promise & PracticeUnit 4 · 1898–1920": "<b>Promise &amp; Practice<\/b><span>Unidad 4 · 1898–1920<\/span>",
+"HomeChaptersAssignmentsDeep DivesQuizzesExam ReviewTimelineFilmsMusicImagesFlip-BookKey Terms A–Z": "<a href=\"index.html\">Inicio<\/a><a href=\"index.html#chapters\" aria-current=\"page\">Capítulos<\/a><a href=\"index.html#assignments\">Tareas<\/a><a href=\"index.html#deepdives\">A fondo<\/a><a href=\"index.html#quizzes\">Pruebas<\/a><a href=\"index.html#review\">Repaso para el examen<\/a><a href=\"timeline.html\">Línea de tiempo<\/a><a href=\"films/index.html\">Películas<\/a><a href=\"music/index.html\">Música<\/a><a href=\"images.html\">Imágenes<\/a><a href=\"flipbook/index.html\">Libro digital<\/a><a href=\"terms.html\">Palabras clave A–Z<\/a>",
+"Unit 4 · Chapter 3 · The Canal and the Hemisphere": "Unidad 4 · Capítulo 3 · El canal y el hemisferio",
+"Building the Canal": "La construcción del canal",
+"The Panama Canal, 1903–1914": "El Canal de Panamá, 1903–1914",
+"Was the Panama Canal worth what it cost to get the land and to build it?": "¿Valió la pena el Canal de Panamá por lo que costó obtener la tierra y construirlo?",
+"Ready to practice? Open the Chapter 3 assignment → · Take a ship through the canal: Run the Canal →": "¿Listo para practicar? <a href=\"assignments/ch3.html\">Abrir la tarea del capítulo 3 →<\/a> &nbsp;·&nbsp; <a href=\"run-the-lock/index.html\">Lleva un barco por el canal: Run the Canal →<\/a>",
+"Ready to practice? Open the Chapter 3 assignment →": "¿Listo para practicar? <a href=\"assignments/ch3.html\">Abrir la tarea del capítulo 3 →<\/a>",
+"Chapter 3 · Word Builder": "Capítulo 3 · Forma palabras",
+"perpetuallasting forever-itythe state of": "<span class=\"wb-part\"><b>perpetual<\/b><i>que dura para siempre<\/i><\/span><span class=\"wb-part\"><b>-ity<\/b><i>el estado de<\/i><\/span>",
+"So it means: The state of lasting forever. The 1903 treaty gave the canal zone \"in perpetuity.\"": "<strong>Entonces significa:<\/strong> El estado de durar para siempre. El tratado de 1903 dio la zona del canal “a perpetuidad”.",
+"En español: perpetuidadSame family: perpetual · perpetuate": "<span><b>En español:<\/b> <span lang=\"es\">perpetuidad<\/span><\/span><span><b>Misma familia:<\/b> perpetual · perpetuate<\/span>",
+"bankfrom an Italian word for a money-changer's benchruptLatin: broken": "<span class=\"wb-part\"><b>bank<\/b><i>de una palabra italiana: la mesa de quien cambia dinero<\/i><\/span><span class=\"wb-part\"><b>rupt<\/b><i>latín: roto<\/i><\/span>",
+"So it means: Out of money and not able to pay what is owed.": "<strong>Entonces significa:<\/strong> Sin dinero y sin poder pagar lo que se debe.",
+"En español: en bancarrotaSame family: bank · bankruptcy · interrupt · erupt": "<span><b>En español:<\/b> <span lang=\"es\">en bancarrota<\/span><\/span><span><b>Misma familia:<\/b> bank · bankruptcy · interrupt · erupt<\/span>",
+"con-togetherstructLatin: to build-ionthe act of": "<span class=\"wb-part\"><b>con-<\/b><i>juntos<\/i><\/span><span class=\"wb-part\"><b>struct<\/b><i>latín: construir<\/i><\/span><span class=\"wb-part\"><b>-ion<\/b><i>la acción de<\/i><\/span>",
+"So it means: The act of building something.": "<strong>Entonces significa:<\/strong> La acción de construir algo.",
+"En español: construcciónSame family: construct · structure · instruct": "<span><b>En español:<\/b> <span lang=\"es\">construcción<\/span><\/span><span><b>Misma familia:<\/b> construct · structure · instruct<\/span>",
+"Chapter 3 · Words to know": "Capítulo 3 · Palabras para saber",
+"Panama CanalA canal about 50 miles long across the isthmus of Panama. It joins the Atlantic and Pacific oceans and opened on August 15, 1914.": "<b><a href=\"terms.html#t-panama-canal\">Canal de Panamá (Panama Canal)<\/a><\/b><span>Un canal de unas 50 millas a través del istmo de Panamá. Une los océanos Atlántico y Pacífico y se abrió el 15 de agosto de 1914.<\/span>",
+"isthmusA strip of land that joins two larger pieces of land.": "<b><a href=\"terms.html#t-isthmus\">istmo (isthmus)<\/a><\/b><span>Una franja de tierra que une dos partes más grandes de tierra.<\/span>",
+"canal zoneThe strip of land ten miles wide across Panama that the 1903 treaty gave the United States. The Panama Canal was built there.": "<b><a href=\"terms.html#t-canal-zone\">zona del canal (canal zone)<\/a><\/b><span>La franja de tierra de diez millas de ancho a través de Panamá que el tratado de 1903 le dio a Estados Unidos. Allí se construyó el Canal de Panamá.<\/span>",
+"yellow feverA disease carried by mosquitoes. Dr. William Gorgas's crews fought the mosquitoes, and after December 1905 no one in Panama died of it.": "<b><a href=\"terms.html#t-yellow-fever\">fiebre amarilla (yellow fever)<\/a><\/b><span>Una enfermedad que transmiten los mosquitos. Los equipos del doctor William Gorgas lucharon contra los mosquitos, y después de diciembre de 1905 nadie en Panamá murió de ella.<\/span>",
+"public healthWork that keeps a whole community healthy, such as clean water, sewers and stopping the spread of disease.": "<b><a href=\"terms.html#t-public-health\">salud pública (public health)<\/a><\/b><span>El trabajo que mantiene sana a toda una comunidad, como el agua limpia, las alcantarillas y detener el contagio de enfermedades.<\/span>",
+"imperialismThe policy of one country ruling other lands and peoples outside its borders.": "<b><a href=\"terms.html#t-imperialism\">imperialismo (imperialism)<\/a><\/b><span> La política de un país que gobierna otras tierras y otros pueblos fuera de sus fronteras.<\/span>",
+"laborWork, most of all hard work done with the hands. The word also means the workers who do it.": "<b><a href=\"terms.html#t-labor\">mano de obra (labor)<\/a><\/b><span>El trabajo, sobre todo el trabajo duro hecho con las manos. La palabra también se refiere a los trabajadores que lo hacen.<\/span>",
+"cost-benefitA way of judging a choice. You compare what it cost with what it gained.": "<b><a href=\"terms.html#t-cost-benefit\">costo y beneficio (cost-benefit)<\/a><\/b><span>Una manera de juzgar una decisión. Comparas lo que costó con lo que se ganó.<\/span>",
+"Author's note. This chapter asks two different questions. Was the canal well built? Was the land rightly obtained? A person can answer yes to one and no to the other, or yes to both. I have tried to give you the evidence for each question separately, because mixing them makes both harder to answer. When you study any large project, try sorting the facts the same way: what was done, how it was done, and who paid for it.": "<strong>Nota del autor.<\/strong> Este capítulo hace dos preguntas diferentes. ¿Se construyó bien el canal? ¿Se obtuvo la tierra de manera correcta? Una persona puede responder que sí a una y que no a la otra, o que sí a las dos. He tratado de darte las pruebas de cada pregunta por separado, porque mezclarlas hace más difícil responder las dos. Cuando estudies cualquier obra grande, clasifica los datos de la misma manera: qué se hizo, cómo se hizo y quién lo pagó.",
+"Chapter 3 · Go deeper": "Capítulo 3 · Para ir más a fondo",
+"Assignment · Ch 3Two Questions About One CanalPut in order + read a table of numbers + number questions + build answers to two separate questions · opens on its own page": "<span class=\"lbl green\">Tarea · Cap. 3<\/span><span class=\"t\">Dos preguntas sobre un canal<\/span><span class=\"d\">Pon en orden + lee una tabla de números + preguntas con números + arma respuestas a dos preguntas separadas · se abre en su propia página<\/span>",
+"QuizThe Canal and the Hemisphere10 questions": "<span class=\"lbl gold\">Prueba<\/span><span class=\"t\">El canal y el hemisferio<\/span><span class=\"d\">10 preguntas<\/span>",
+"Next · Chapter 4The Big Stick in the HemisphereChapter 4: the \"Big Stick\" in the hemisphere — the Roosevelt Corollary, dollar diplomacy, the American interventions in the Caribbean and Central Amer…": "<span class=\"lbl gray\">Siguiente · Capítulo 4<\/span><span class=\"t\">El gran garrote en el hemisferio<\/span><span class=\"d\">Capítulo 4: el “gran garrote” en el hemisferio, el Corolario Roosevelt, la diplomacia del dólar y las intervenciones estadounidenses en el Caribe y Centroamérica.<\/span>",
+"© 2026 ShadowDog Digital Studios. All Rights Reserved.": "© 2026 ShadowDog Digital Studios. All Rights Reserved.",
+"Chapter 3": "Capítulo 3",
+"· Building the Canal": "· La construcción del canal"
+});add("SDS_ES_ATTR",{
+"The twisted wreck of a warship sticks out of calm harbor water, one mast still standing, with the buildings of Havana on the far shore.": "Los restos torcidos de un barco de guerra salen del agua tranquila del puerto, con un mástil todavía en pie y los edificios de La Habana al fondo.",
+"A color cartoon of two men in yellow nightshirts pushing from opposite sides against a stack of toy blocks that spell the word WAR.": "Caricatura a color de dos hombres con camisones amarillos que empujan desde lados opuestos una torre de bloques que forman la palabra WAR (guerra).",
+"Map of Cuba and Florida in 1898. A dashed line runs from Tampa to the landing at Daiquirí. A close-up shows Santiago, San Juan Hill, El Caney, Siboney and Daiquirí.": "Mapa de Cuba y Florida en 1898, con un acercamiento a Santiago.",
+"A large group of soldiers in slouch hats stand and sit on a hilltop around Theodore Roosevelt, with a United States flag above them.": "Un grupo grande de soldados con sombrero, de pie y sentados en un cerro alrededor de Theodore Roosevelt, con una bandera de Estados Unidos arriba.",
+"A group of men in suits watch as one signs a paper at a long table": "Un grupo de hombres de traje mira a uno que firma un papel en una mesa larga",
+"A large crowd in front of a flag-draped stand at the Maine monument": "Una gran multitud frente a una tribuna con banderas en el monumento al Maine",
+"Soldiers of Company D seated in rows on a hillside, officers standing at the back": "Soldados de la Compañía D sentados en filas en una ladera, con los oficiales de pie atrás",
+"The masts and frame of a sunken warship above the water": "Los mástiles y la estructura de un barco de guerra hundido sobre el agua",
+"Cavalry of General Máximo Gómez’s Cuban army at Remedios, carrying the Cuban flag": "Caballería del ejército cubano del general Máximo Gómez en Remedios, con la bandera cubana",
+"Sailors in training spell “VICTORY” at Great Lakes Naval Training Station": "Marineros en entrenamiento forman la palabra “VICTORY” (victoria) en la Estación Naval de Great Lakes",
+"A color cartoon set in a tailor's shop: a very large Uncle Sam in striped trousers is measured by a small man on a stool, while three men in top hats hold out a bottle and spoon.": "Caricatura a color en una sastrería: un hombre pequeño sobre un banco le toma medidas a un Tío Sam muy grande, mientras tres hombres con sombrero de copa ofrecen una botella y una cuchara.",
+"A young man with short dark hair sits in a wicker chair, wearing a white suit and a black bow tie, looking at the camera.": "Un hombre joven de cabello corto y oscuro, sentado en una silla de mimbre, con traje blanco y corbatín negro, mira a la cámara.",
+"Map of the Pacific, North America and the Caribbean. It marks Hawaii, Wake Island, Guam, the Philippines, American Samoa, Puerto Rico, the Panama Canal Zone and Cuba.": "Mapa del Pacífico, América del Norte y el Caribe con los territorios de Estados Unidos después de 1898.",
+"Portrait of a man with a long white beard": "Retrato de un hombre con una larga barba blanca",
+"A church with a bell tower behind a wide plaza and a large tree": "Una iglesia con campanario detrás de una plaza amplia y un árbol grande",
+"Map of the Philippine islands with Palanan, Manila, and Balangiga on Samar. A close-up shows Manila Bay, Manila, Caloocan, Malolos and Kawit.": "Mapa de las islas Filipinas, con un acercamiento a la bahía de Manila.",
+"Head-and-shoulders portrait of an older man with thick white hair and a white mustache, in a light suit, looking to the right.": "Retrato de un hombre mayor de cabello y bigote blancos, con traje claro, que mira a la derecha.",
+"A woman in a dark dress and a feathered hat sits at a desk with a pen in her hand, beside a vase of flowers.": "Una mujer con vestido oscuro y sombrero con plumas, sentada en un escritorio con una pluma en la mano, junto a un florero.",
+"Cartoon of men sinking in a pool of quicksand, with the Capitol dome in the distance": "Caricatura de hombres que se hunden en arenas movedizas, con la cúpula del Capitolio a lo lejos",
+"The annexation of Hawaiʻi: the ceremony at ʻIolani Palace, Honolulu, August 12, 1898": "La anexión de Hawái: la ceremonia en el Palacio ʻIolani, Honolulu, 12 de agosto de 1898",
+"Guánica harbor, where General Miles’s army first landed in Puerto Rico": "El puerto de Guánica, donde desembarcó primero el ejército del general Miles en Puerto Rico",
+"Emilio Aguinaldo, leader of the Philippine independence movement": "Emilio Aguinaldo, líder del movimiento de independencia de Filipinas",
+"A deep, wide trench runs between steep terraced hillsides, with railroad tracks along its floor and its banks.": "Una zanja ancha y profunda entre laderas empinadas, con vías de tren en el fondo y a los lados.",
+"A bearded man in a dark suit sits at his desk": "Un hombre con barba y traje oscuro, sentado en su escritorio",
+"Portrait of a man with a large mustache resting his head on his hand": "Retrato de un hombre de bigote grande que apoya la cabeza en la mano",
+"A man in a white suit and hat sits in the cab of a large steam shovel while workers stand beside it.": "Un hombre con traje y sombrero blancos, sentado en la cabina de una gran pala de vapor, con trabajadores de pie a su lado.",
+"Map of the Panama Canal from Colón on the Caribbean to Panama City on the Pacific, with Gatun, Pedro Miguel and Miraflores locks and the Culebra Cut.": "Mapa del Canal de Panamá, de Colón a la Ciudad de Panamá, con las esclusas y el Corte Culebra.",
+"A man with a white mustache, wearing a dark overcoat and a wide-brimmed hat, stands in a railroad station.": "Un hombre de bigote blanco, con abrigo oscuro y sombrero de ala ancha, de pie en una estación de tren.",
+"Deep concrete lock chambers with railroad tracks alongside": "Cámaras profundas de concreto de las esclusas, con vías de tren al lado",
+"Two workers in hats stand on a rock ledge next to the huge bucket of a steam shovel as it lifts a boulder, with the cut stretching away behind them.": "Dos trabajadores con sombrero, de pie en una roca junto al enorme cucharón de una pala de vapor que levanta una piedra.",
+"A steamship passes through a canal lock": "Un barco de vapor pasa por una esclusa del canal",
+"Map of the Americas with two ship routes from New York to San Francisco. The old route goes around South America, 13,135 nautical miles. The canal route is 5,262 nautical miles.": "Mapa de América con dos rutas de barco de Nueva York a San Francisco: 13,135 millas náuticas alrededor de Sudamérica y 5,262 por el canal.",
+"Workers with tools on rocky ground below a steep cut hillside": "Trabajadores con herramientas en un terreno rocoso, debajo de una ladera cortada",
+"Small electric locomotives on tracks beside a canal lock": "Pequeñas locomotoras eléctricas en vías junto a una esclusa",
+"The steamship Ancon in Gatun Locks on opening day, August 15, 1914": "El vapor Ancon en las esclusas de Gatún el día de la apertura, 15 de agosto de 1914",
+"A color cartoon of a tall rooster dressed as Uncle Sam in a farmyard, with small chicks running free on the right and five roosters looking out of a wooden coop on the left.": "Caricatura a color de un gallo alto vestido como el Tío Sam en un corral, con pollitos libres a la derecha y cinco gallos encerrados en un gallinero a la izquierda.",
+"Puck magazine cover: Uncle Sam stands guard on a mound of money bags where bankers sleep": "Portada de la revista Puck: el Tío Sam hace guardia sobre un montón de bolsas de dinero donde duermen banqueros",
+"Oval portrait of a man with a mustache": "Retrato ovalado de un hombre con bigote",
+"Men in uniform crowd a stone pier and climb out of small boats, with steamships anchored in the harbor behind them.": "Hombres de uniforme llenan un muelle de piedra y bajan de botes pequeños, con barcos de vapor anclados detrás.",
+"Portrait of an older man in a suit": "Retrato de un hombre mayor con traje",
+"People sit on the ground among palm trees beside a river": "Personas sentadas en el suelo entre palmeras junto a un río",
+"Map that shades countries where U.S. troops landed or occupied, with dates for Cuba, Haiti, the Dominican Republic, Nicaragua, Panama and Mexico.": "Mapa de los países donde desembarcaron tropas de Estados Unidos, con fechas.",
+"An Army officer in a campaign hat stands at the open flap of a large canvas tent.": "Un oficial del Ejército con sombrero de campaña, de pie en la entrada de una gran tienda de lona.",
+"A man in a wide hat rides at the head of mounted troops": "Un hombre con sombrero ancho cabalga al frente de tropas a caballo",
+"Burned ruins of buildings with a soldier standing at the right": "Ruinas quemadas de edificios, con un soldado de pie a la derecha",
+"Portrait of a man with a mustache in a suit and tie": "Retrato de un hombre con bigote, traje y corbata",
+"First in the Fight": "“First in the Fight” (Los primeros en la lucha)",
+"A poster of a stern Uncle Sam in a top hat with a star on its band, pointing straight out, above the words I WANT YOU FOR U.S. ARMY.": "Cartel de un Tío Sam serio, con sombrero de copa, que señala de frente, sobre las palabras I WANT YOU FOR U.S. ARMY (Te quiero a ti para el Ejército de EE. UU.).",
+"Soldiers with rifles march down a muddy village road": "Soldados con rifles marchan por un camino lodoso de un pueblo",
+"Officers lead a long column of soldiers down a street": "Oficiales guían una larga columna de soldados por una calle",
+"Map of Europe with the borders of 1914. The Allies are green. The Central Powers are red. Countries that joined later are lighter, with the year. Neutral countries are cream.": "Mapa de Europa con las fronteras de 1914. Los Aliados están en verde y las Potencias Centrales en rojo.",
+"Map of the North Atlantic. A dashed route runs from New York to Brest, France. A star marks where the Lusitania sank off Ireland on May 7, 1915.": "Mapa del Atlántico Norte con la ruta de Nueva York a Brest y el lugar donde se hundió el Lusitania.",
+"A woman sits in a chair with a book in her lap": "Una mujer sentada en una silla con un libro en las piernas",
+"Seen from the gallery, a man stands reading at the rostrum of the crowded House chamber, with every seat on the floor and in the galleries filled.": "Visto desde la galería, un hombre lee de pie en la tribuna de la Cámara de Representantes, con todos los asientos llenos.",
+"Men crowd around a table as numbers are drawn": "Hombres alrededor de una mesa mientras se sacan números",
+"Map of northern France with Paris, Cantigny, Château-Thierry, Belleau Wood, Saint-Mihiel and the Meuse-Argonne, each with its 1918 date.": "Mapa del norte de Francia con las batallas estadounidenses de 1918 y sus fechas.",
+"Rows of marching men fill a Chicago street lined with crowds": "Filas de hombres que marchan llenan una calle de Chicago con público a los lados",
+"Two women work at a machine in a factory": "Dos mujeres trabajan en una máquina en una fábrica",
+"A straight footpath between tall trees leads across a wide lawn to a long row of brick barracks with a tall tower in the middle.": "Un camino recto entre árboles altos lleva a una larga fila de cuarteles de ladrillo con una torre alta en el centro.",
+"Soldiers with machine guns move past others repairing a road over a trench": "Soldados con ametralladoras pasan junto a otros que reparan un camino sobre una trinchera",
+"Ten Black Army officers in overcoats and helmets pose in two rows on a ship's deck, the front row kneeling.": "Diez oficiales afroamericanos del Ejército, con abrigos y cascos, posan en dos filas en la cubierta de un barco, los de adelante de rodillas.",
+"Four men in dark coats stand on steps": "Cuatro hombres con abrigos oscuros, de pie en unos escalones",
+"Map of Europe in 1923. New countries are gold: Finland, Estonia, Latvia, Lithuania, Poland, Czechoslovakia, Yugoslavia and the Irish Free State. Countries on the losing side are red.": "Mapa de Europa en 1923. Los países nuevos están en dorado y los del lado perdedor en rojo.",
+"A man in a hat and overcoat walks on a city sidewalk": "Un hombre con sombrero y abrigo camina por la acera de una ciudad",
+"An older man with a white beard, in a straw hat and a long dark coat, stands on a railroad platform with a cane and two bags at his feet.": "Un hombre mayor de barba blanca, con sombrero de paja y abrigo largo y oscuro, de pie en un andén de tren con un bastón y dos maletas.",
+"Germany Asks Mexico to Seek Alliance with Japan for War on U.S.”: front page of the New-York Tribune, March 1, 1917, with the text of the telegram": "Primera plana del New-York Tribune, 1 de marzo de 1917, con el texto del telegrama",
+"Women telegraph operators at work": "Mujeres telegrafistas en el trabajo",
+"St. Louis Red Cross Motor Corps volunteers, wearing masks, on duty with ambulances during the influenza epidemic": "Voluntarias de la Cruz Roja de San Luis, con mascarillas, junto a ambulancias durante la epidemia de influenza",
+"Enlarge image: The twisted wreck of a warship sticks out of calm harbor water, one mast still standing, with the buildings of Havana on": "Ampliar imagen: Los restos torcidos de un barco de guerra salen del agua tranquila del puerto, con un mástil todavía en pie y los edificios de La Habana al fondo.",
+"Enlarge image: A color cartoon of two men in yellow nightshirts pushing from opposite sides against a stack of toy blocks that spell th": "Ampliar imagen: Caricatura a color de dos hombres con camisones amarillos que empujan desde lados opuestos una torre de bloques que forman la palabra WAR (guerra).",
+"Enlarge image: Map of Cuba and Florida in 1898. A dashed line runs from Tampa to the landing at Daiquirí. A close-up shows Santiago, Sa": "Ampliar imagen: Mapa de Cuba y Florida en 1898, con un acercamiento a Santiago.",
+"Enlarge image: A large group of soldiers in slouch hats stand and sit on a hilltop around Theodore Roosevelt, with a United States flag": "Ampliar imagen: Un grupo grande de soldados con sombrero, de pie y sentados en un cerro alrededor de Theodore Roosevelt, con una bandera de Estados Unidos arriba.",
+"Enlarge image: A group of men in suits watch as one signs a paper at a long table": "Ampliar imagen: Un grupo de hombres de traje mira a uno que firma un papel en una mesa larga",
+"Enlarge image: A large crowd in front of a flag-draped stand at the Maine monument": "Ampliar imagen: Una gran multitud frente a una tribuna con banderas en el monumento al Maine",
+"Enlarge image: Soldiers of Company D seated in rows on a hillside, officers standing at the back": "Ampliar imagen: Soldados de la Compañía D sentados en filas en una ladera, con los oficiales de pie atrás",
+"Enlarge image: The masts and frame of a sunken warship above the water": "Ampliar imagen: Los mástiles y la estructura de un barco de guerra hundido sobre el agua",
+"Enlarge image: Cavalry of General Máximo Gómez’s Cuban army at Remedios, carrying the Cuban flag": "Ampliar imagen: Caballería del ejército cubano del general Máximo Gómez en Remedios, con la bandera cubana",
+"Enlarge image: Sailors in training spell “VICTORY” at Great Lakes Naval Training Station": "Ampliar imagen: Marineros en entrenamiento forman la palabra “VICTORY” (victoria) en la Estación Naval de Great Lakes",
+"Enlarge image: A color cartoon set in a tailor's shop: a very large Uncle Sam in striped trousers is measured by a small man on a stool": "Ampliar imagen: Caricatura a color en una sastrería: un hombre pequeño sobre un banco le toma medidas a un Tío Sam muy grande, mientras tres hombres con sombrero de copa ofrecen una botella y una cuchara.",
+"Enlarge image: A young man with short dark hair sits in a wicker chair, wearing a white suit and a black bow tie, looking at the camera": "Ampliar imagen: Un hombre joven de cabello corto y oscuro, sentado en una silla de mimbre, con traje blanco y corbatín negro, mira a la cámara.",
+"Enlarge image: Map of the Pacific, North America and the Caribbean. It marks Hawaii, Wake Island, Guam, the Philippines, American Samoa": "Ampliar imagen: Mapa del Pacífico, América del Norte y el Caribe con los territorios de Estados Unidos después de 1898.",
+"Enlarge image: Portrait of a man with a long white beard": "Ampliar imagen: Retrato de un hombre con una larga barba blanca",
+"Enlarge image: A church with a bell tower behind a wide plaza and a large tree": "Ampliar imagen: Una iglesia con campanario detrás de una plaza amplia y un árbol grande",
+"Enlarge image: Map of the Philippine islands with Palanan, Manila, and Balangiga on Samar. A close-up shows Manila Bay, Manila, Calooca": "Ampliar imagen: Mapa de las islas Filipinas, con un acercamiento a la bahía de Manila.",
+"Enlarge image: Head-and-shoulders portrait of an older man with thick white hair and a white mustache, in a light suit, looking to the": "Ampliar imagen: Retrato de un hombre mayor de cabello y bigote blancos, con traje claro, que mira a la derecha.",
+"Enlarge image: A woman in a dark dress and a feathered hat sits at a desk with a pen in her hand, beside a vase of flowers.": "Ampliar imagen: Una mujer con vestido oscuro y sombrero con plumas, sentada en un escritorio con una pluma en la mano, junto a un florero.",
+"Enlarge image: Cartoon of men sinking in a pool of quicksand, with the Capitol dome in the distance": "Ampliar imagen: Caricatura de hombres que se hunden en arenas movedizas, con la cúpula del Capitolio a lo lejos",
+"Enlarge image: The annexation of Hawaiʻi: the ceremony at ʻIolani Palace, Honolulu, August 12, 1898": "Ampliar imagen: La anexión de Hawái: la ceremonia en el Palacio ʻIolani, Honolulu, 12 de agosto de 1898",
+"Enlarge image: Guánica harbor, where General Miles’s army first landed in Puerto Rico": "Ampliar imagen: El puerto de Guánica, donde desembarcó primero el ejército del general Miles en Puerto Rico",
+"Enlarge image: Emilio Aguinaldo, leader of the Philippine independence movement": "Ampliar imagen: Emilio Aguinaldo, líder del movimiento de independencia de Filipinas",
+"Enlarge image: A deep, wide trench runs between steep terraced hillsides, with railroad tracks along its floor and its banks.": "Ampliar imagen: Una zanja ancha y profunda entre laderas empinadas, con vías de tren en el fondo y a los lados.",
+"Enlarge image: A bearded man in a dark suit sits at his desk": "Ampliar imagen: Un hombre con barba y traje oscuro, sentado en su escritorio",
+"Enlarge image: Portrait of a man with a large mustache resting his head on his hand": "Ampliar imagen: Retrato de un hombre de bigote grande que apoya la cabeza en la mano",
+"Enlarge image: A man in a white suit and hat sits in the cab of a large steam shovel while workers stand beside it.": "Ampliar imagen: Un hombre con traje y sombrero blancos, sentado en la cabina de una gran pala de vapor, con trabajadores de pie a su lado.",
+"Enlarge image: Map of the Panama Canal from Colón on the Caribbean to Panama City on the Pacific, with Gatun, Pedro Miguel and Miraflor": "Ampliar imagen: Mapa del Canal de Panamá, de Colón a la Ciudad de Panamá, con las esclusas y el Corte Culebra.",
+"Enlarge image: A man with a white mustache, wearing a dark overcoat and a wide-brimmed hat, stands in a railroad station.": "Ampliar imagen: Un hombre de bigote blanco, con abrigo oscuro y sombrero de ala ancha, de pie en una estación de tren.",
+"Enlarge image: Deep concrete lock chambers with railroad tracks alongside": "Ampliar imagen: Cámaras profundas de concreto de las esclusas, con vías de tren al lado",
+"Enlarge image: Two workers in hats stand on a rock ledge next to the huge bucket of a steam shovel as it lifts a boulder, with the cut": "Ampliar imagen: Dos trabajadores con sombrero, de pie en una roca junto al enorme cucharón de una pala de vapor que levanta una piedra.",
+"Enlarge image: A steamship passes through a canal lock": "Ampliar imagen: Un barco de vapor pasa por una esclusa del canal",
+"Enlarge image: Map of the Americas with two ship routes from New York to San Francisco. The old route goes around South America, 13,135": "Ampliar imagen: Mapa de América con dos rutas de barco de Nueva York a San Francisco: 13,135 millas náuticas alrededor de Sudamérica y 5,262 por el canal.",
+"Enlarge image: Workers with tools on rocky ground below a steep cut hillside": "Ampliar imagen: Trabajadores con herramientas en un terreno rocoso, debajo de una ladera cortada",
+"Enlarge image: Small electric locomotives on tracks beside a canal lock": "Ampliar imagen: Pequeñas locomotoras eléctricas en vías junto a una esclusa",
+"Enlarge image: The steamship Ancon in Gatun Locks on opening day, August 15, 1914": "Ampliar imagen: El vapor Ancon en las esclusas de Gatún el día de la apertura, 15 de agosto de 1914",
+"Enlarge image: A color cartoon of a tall rooster dressed as Uncle Sam in a farmyard, with small chicks running free on the right and fi": "Ampliar imagen: Caricatura a color de un gallo alto vestido como el Tío Sam en un corral, con pollitos libres a la derecha y cinco gallos encerrados en un gallinero a la izquierda.",
+"Enlarge image: Puck magazine cover: Uncle Sam stands guard on a mound of money bags where bankers sleep": "Ampliar imagen: Portada de la revista Puck: el Tío Sam hace guardia sobre un montón de bolsas de dinero donde duermen banqueros",
+"Enlarge image: Oval portrait of a man with a mustache": "Ampliar imagen: Retrato ovalado de un hombre con bigote",
+"Enlarge image: Men in uniform crowd a stone pier and climb out of small boats, with steamships anchored in the harbor behind them.": "Ampliar imagen: Hombres de uniforme llenan un muelle de piedra y bajan de botes pequeños, con barcos de vapor anclados detrás.",
+"Enlarge image: Portrait of an older man in a suit": "Ampliar imagen: Retrato de un hombre mayor con traje",
+"Enlarge image: People sit on the ground among palm trees beside a river": "Ampliar imagen: Personas sentadas en el suelo entre palmeras junto a un río",
+"Enlarge image: Map that shades countries where U.S. troops landed or occupied, with dates for Cuba, Haiti, the Dominican Republic, Nica": "Ampliar imagen: Mapa de los países donde desembarcaron tropas de Estados Unidos, con fechas.",
+"Enlarge image: An Army officer in a campaign hat stands at the open flap of a large canvas tent.": "Ampliar imagen: Un oficial del Ejército con sombrero de campaña, de pie en la entrada de una gran tienda de lona.",
+"Enlarge image: A man in a wide hat rides at the head of mounted troops": "Ampliar imagen: Un hombre con sombrero ancho cabalga al frente de tropas a caballo",
+"Enlarge image: Burned ruins of buildings with a soldier standing at the right": "Ampliar imagen: Ruinas quemadas de edificios, con un soldado de pie a la derecha",
+"Enlarge image: Portrait of a man with a mustache in a suit and tie": "Ampliar imagen: Retrato de un hombre con bigote, traje y corbata",
+"Enlarge image: First in the Fight": "Ampliar imagen: “First in the Fight” (Los primeros en la lucha)",
+"Enlarge image: A poster of a stern Uncle Sam in a top hat with a star on its band, pointing straight out, above the words I WANT YOU FO": "Ampliar imagen: Cartel de un Tío Sam serio, con sombrero de copa, que señala de frente, sobre las palabras I WANT YOU FOR U.S. ARMY (Te quiero a ti para el Ejército de EE. UU.).",
+"Enlarge image: Soldiers with rifles march down a muddy village road": "Ampliar imagen: Soldados con rifles marchan por un camino lodoso de un pueblo",
+"Enlarge image: Officers lead a long column of soldiers down a street": "Ampliar imagen: Oficiales guían una larga columna de soldados por una calle",
+"Enlarge image: Map of Europe with the borders of 1914. The Allies are green. The Central Powers are red. Countries that joined later ar": "Ampliar imagen: Mapa de Europa con las fronteras de 1914. Los Aliados están en verde y las Potencias Centrales en rojo.",
+"Enlarge image: Map of the North Atlantic. A dashed route runs from New York to Brest, France. A star marks where the Lusitania sank off": "Ampliar imagen: Mapa del Atlántico Norte con la ruta de Nueva York a Brest y el lugar donde se hundió el Lusitania.",
+"Enlarge image: A woman sits in a chair with a book in her lap": "Ampliar imagen: Una mujer sentada en una silla con un libro en las piernas",
+"Enlarge image: Seen from the gallery, a man stands reading at the rostrum of the crowded House chamber, with every seat on the floor an": "Ampliar imagen: Visto desde la galería, un hombre lee de pie en la tribuna de la Cámara de Representantes, con todos los asientos llenos.",
+"Enlarge image: Men crowd around a table as numbers are drawn": "Ampliar imagen: Hombres alrededor de una mesa mientras se sacan números",
+"Enlarge image: Map of northern France with Paris, Cantigny, Château-Thierry, Belleau Wood, Saint-Mihiel and the Meuse-Argonne, each wit": "Ampliar imagen: Mapa del norte de Francia con las batallas estadounidenses de 1918 y sus fechas.",
+"Enlarge image: Rows of marching men fill a Chicago street lined with crowds": "Ampliar imagen: Filas de hombres que marchan llenan una calle de Chicago con público a los lados",
+"Enlarge image: Two women work at a machine in a factory": "Ampliar imagen: Dos mujeres trabajan en una máquina en una fábrica",
+"Enlarge image: A straight footpath between tall trees leads across a wide lawn to a long row of brick barracks with a tall tower in the": "Ampliar imagen: Un camino recto entre árboles altos lleva a una larga fila de cuarteles de ladrillo con una torre alta en el centro.",
+"Enlarge image: Soldiers with machine guns move past others repairing a road over a trench": "Ampliar imagen: Soldados con ametralladoras pasan junto a otros que reparan un camino sobre una trinchera",
+"Enlarge image: Ten Black Army officers in overcoats and helmets pose in two rows on a ship's deck, the front row kneeling.": "Ampliar imagen: Diez oficiales afroamericanos del Ejército, con abrigos y cascos, posan en dos filas en la cubierta de un barco, los de adelante de rodillas.",
+"Enlarge image: Four men in dark coats stand on steps": "Ampliar imagen: Cuatro hombres con abrigos oscuros, de pie en unos escalones",
+"Enlarge image: Map of Europe in 1923. New countries are gold: Finland, Estonia, Latvia, Lithuania, Poland, Czechoslovakia, Yugoslavia a": "Ampliar imagen: Mapa de Europa en 1923. Los países nuevos están en dorado y los del lado perdedor en rojo.",
+"Enlarge image: A man in a hat and overcoat walks on a city sidewalk": "Ampliar imagen: Un hombre con sombrero y abrigo camina por la acera de una ciudad",
+"Enlarge image: An older man with a white beard, in a straw hat and a long dark coat, stands on a railroad platform with a cane and two": "Ampliar imagen: Un hombre mayor de barba blanca, con sombrero de paja y abrigo largo y oscuro, de pie en un andén de tren con un bastón y dos maletas.",
+"Enlarge image: Germany Asks Mexico to Seek Alliance with Japan for War on U.S.”: front page of the New-York Tribune, March 1, 1917, wit": "Ampliar imagen: Primera plana del New-York Tribune, 1 de marzo de 1917, con el texto del telegrama",
+"Enlarge image: Women telegraph operators at work": "Ampliar imagen: Mujeres telegrafistas en el trabajo",
+"Enlarge image: St. Louis Red Cross Motor Corps volunteers, wearing masks, on duty with ambulances during the influenza epidemic": "Ampliar imagen: Voluntarias de la Cruz Roja de San Luis, con mascarillas, junto a ambulancias durante la epidemia de influenza"
+});window.SDS_TITLE_ES="Capítulo 3: La construcción del canal — Promise & Practice"})();
