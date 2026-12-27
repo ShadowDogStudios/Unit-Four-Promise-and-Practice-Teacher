@@ -106,3 +106,25 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .hb-hero .wrap>p:not(.hb-when){font:400 19px/1.55 var(--sans)!important;max-width:60ch}.hb-hero .wrap>p *{display:inline!important}
 @media(max-width:640px){.hb-do .btn{padding:0 6px}.hb-hero::after{inset:6px;outline:0}}
 .hb-tea{padding-top:56px}
+/* maps in each chapter */
+.hb-maps{margin:22px 0 0}.hb-mh{margin:0 0 8px;font:600 16px/1.2 var(--sans)}
+.hb-maps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.hb-maps a{display:block;height:100%;background:#fff;border:1px solid var(--line2);color:var(--ink);text-decoration:none}
+.hb-maps img{display:block;width:100%;aspect-ratio:480/253;object-fit:cover;border-bottom:1px solid var(--line)}
+.hb-maps span{display:block;padding:7px 9px 9px;font:600 14px/1.25 var(--sans)}
+.hb-ill .hb-maps{max-width:220px}.hb-ill .hb-mh{color:#F0DFAE;margin-top:0}
+/* tiles lift under the pointer, as before */
+.hb-dive,.hb-card{position:relative}.hb-t::after{content:"";position:absolute;inset:0}.hb-dive .hb-as,.hb-dive p a,.hb-dive p button,.hb-card .hb-as{position:relative;z-index:1;width:fit-content}
+.hb-ch,.hb-dive,.hb-maps a,.hb-r,.hb-card,.hb-feat,.hb-terms,.hb-8 li a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;backface-visibility:hidden}
+.hb-plate,.hb-th,.hb-fimg{overflow:hidden}.hb-plate img,.hb-th img,.hb-fimg img{transition:transform .45s ease}
+.hb-dives .hb-dive,.hb-sh .hb-dive{margin:0 -12px;padding-left:12px;padding-right:12px}
+@media(hover:hover){
+.hb-ch:hover{transform:translate3d(0,-5px,0);border-color:var(--line2);box-shadow:0 22px 38px -20px rgba(30,38,32,.42),0 3px 8px -3px rgba(30,38,32,.14)}
+.hb-dive:hover{transform:translate3d(0,-3px,0);background:#fff;box-shadow:0 14px 26px -16px rgba(30,38,32,.45),0 0 0 1px var(--line2)}
+.hb-maps a:hover,.hb-r:hover{transform:translate3d(0,-5px,0);box-shadow:0 16px 26px -16px rgba(30,38,32,.5),0 3px 8px -3px rgba(30,38,32,.16)}
+.hb-card:hover,.hb-feat:hover{transform:translate3d(0,-4px,0)}.hb-8 li a:hover{transform:translate3d(5px,0,0)}
+.hb-plate:hover img,.hb-dive:hover .hb-th img,.hb-card:hover .hb-th img,.hb-fimg:hover img{transform:scale(1.05)}}
+.hb-maps a:focus-visible,.hb-r:focus-visible{transform:translate3d(0,-5px,0)}
+.hb-tl i{transition:background .15s,transform .2s ease}.hb-tl a:hover i{transform:translate3d(0,-2px,0)}
+@media(prefers-reduced-motion:reduce){[class^=hb-],[class^=hb-] *{transition:none!important}.hb-ch:hover,.hb-dive:hover,.hb-maps a:hover,.hb-r:hover,.hb-card:hover,.hb-feat:hover,.hb-8 li a:hover,.hb-tl a:hover i,.hb-ch img,.hb-dive img,.hb-card img,.hb-fimg img,.hb-maps a:focus-visible,.hb-r:focus-visible{transform:none!important}}
+@media(max-width:640px){.hb-maps ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
