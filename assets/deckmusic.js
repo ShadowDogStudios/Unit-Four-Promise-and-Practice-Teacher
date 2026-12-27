@@ -24,7 +24,7 @@
   var WHERE = {
     'u4-ch1': [['A splendid little war (2)', 'sousa_capitan']],
     'u4-ch2': [['The territories of 1898 (2)', 'hi_alohaoe']],
-    'u4-ch5': [['From neutrality to the trenches', 'ww_tipperary'], ['From neutrality to the trenches (2)', 'ww_raiseboy'], ['From neutrality to the trenches (4)', 'cohan_overthere_bayes'], ['The home front (4)', 'ww_rose'], ['Illinois: the camps, the 370th, and Chicago in 1919 (2)', 'ww_patrol']],
+    'u4-ch5': [['From neutrality to the trenches', 'ww_tipperary'], ['From neutrality to the trenches (2)', 'ww_raiseboy'], ['From neutrality to the trenches (4)', 'cohan_overthere_bayes'], ['The home front (4)', 'ww_rose'], ['Illinois: the camps, the 370th, and Chicago in 1919', 'sousa_stars', 1], ['Illinois: the camps, the 370th, and Chicago in 1919 (2)', 'ww_patrol']],
     'u4-dd-fort-sheridan-great-lakes': [['Sousa’s band', 'sousa_stars', 1]],
     'u4-dd-hawaii': [['Queen Liliʻuokalani', 'hi_alohaoe'], ['Songs of the kingdom', 'hi_ponoi', 1]],
     'u4-dd-philippines': [['June 12, 1898', 'ph_himno'], ['A promise with no date', 'ph_taft']],
