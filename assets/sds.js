@@ -422,7 +422,7 @@
   function clearHL() { if (HL) CSS.highlights.delete('sds-read'); document.querySelectorAll('.reading-now').forEach(function (e) { e.classList.remove('reading-now'); }); }
   function stopRead() { if (synth) synth.cancel(); if (reading && reading.audio) { reading.audio.pause(); } reading = null; clearHL(); setBar(false); listenState(null); }
   // finished on its own (not stopped by the reader): run what comes next, such as the next gallery card
-  function endRead() { var d = reading && reading.done; stopRead(); if (d) d(); }
+  function endRead() { var d = reading && reading.done; stopRead(); if (d) d(); document.dispatchEvent(new CustomEvent('sds:readend')); }
   function listenState(btn) { document.querySelectorAll('[data-listen]').forEach(function (b) { var on = b === btn; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '■ Stop' : '🔊 Listen'; }); }
   function pickVoice() {
     var want = VOICE_LANG[lang()] || 'en-US', vs = synth.getVoices();
@@ -447,7 +447,7 @@
     reading.i = i; synth.speak(u);
   }
   function startRead(part, done) {
-    stopRead();
+    stopRead(); document.dispatchEvent(new CustomEvent('sds:readstart'));
     var root = part || target(), narr = root.closest('[data-narr]') || root.querySelector('[data-narr]');
     if (narr) {  // recorded narration (e.g. ElevenLabs) — used automatically when a file is attached
       var a = new Audio(narr.getAttribute('data-narr')); reading = { audio: a, done: done }; a.onended = endRead;
