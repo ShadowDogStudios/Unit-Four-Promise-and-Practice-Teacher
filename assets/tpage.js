@@ -44,7 +44,7 @@
       var C = all[page]; if (!C) { box.innerHTML = '<div class="mbox tip">Waiting for the slides… Change a slide in the main window and these notes will follow.</div>'; return; }
       var n = (C.slides && C.slides.length) ? C.slides[Math.min(slide, C.slides.length - 1)] : (C.card || {});
       box.innerHTML = '<p class="meta" style="margin:0">' + esc(C.title) + (C.slides && C.slides.length ? ' · slide ' + (slide + 1) + ' of ' + C.slides.length + (n.t ? ' · about ' + n.t + ' min' : '') : '') + '</p><h2 style="margin:4px 0 8px">' + esc(n.title || C.title) + '</h2>' +
-        row('Say', n.say) + row('Ask', n.ask) + row('Good answers sound like', n.ans) + (n.steps ? '<div class="mbox"><ol>' + n.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' : '') + row('Watch for', n.watch) + row('Support move', n.move) + row('English learners', n.el) + row('Honors push', n.ext);
+        row('Say', n.say) + row('Ask', n.ask) + row('Good answers sound like', n.ans) + row('Pause here', n.act) + row('Listen for', n.hear) + (n.steps ? '<div class="mbox"><ol>' + n.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' : '') + row('Watch for', n.watch) + row('Support move', n.move) + row('English learners', n.el) + row('Honors push', n.ext);
     }
     var h = decodeURIComponent(location.hash.slice(1)).split('|'); draw(h[0], +(h[1] || 0));
     try { new BroadcastChannel('sds-u4-coach').onmessage = function (e) { draw(e.data.page, e.data.slide); }; } catch (e) {}

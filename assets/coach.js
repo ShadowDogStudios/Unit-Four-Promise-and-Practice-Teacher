@@ -39,7 +39,7 @@
       dr.innerHTML = '<header class="cn-head"><div><span class="cn-kick">Coach · ' + esc(head) + '</span><h2>' + esc(deck ? n.title : C.title) + '</h2></div>' +
         '<button type="button" class="cn-x" data-c="close" aria-label="Close coach notes">×</button></header>' +
         '<div class="cn-body">' +
-        row('Say', 'cn-say', n.say) + row('Ask', 'cn-ask', n.ask) + row('Good answers sound like', 'cn-ans', n.ans) + steps +
+        row('Say', 'cn-say', n.say) + row('Ask', 'cn-ask', n.ask) + row('Good answers sound like', 'cn-ans', n.ans) + row('Pause here', 'cn-ask', n.act) + row('Listen for', 'cn-ans', n.hear) + steps +
         row('Watch for', 'cn-watch', n.watch) + row('Support move', 'cn-move', n.move) + row('English learners', 'cn-move', n.el) + row('Honors push', 'cn-ask', n.ext) +
         '<div class="cn-links">' +
         '<button type="button" class="btn" data-c="pop">Pop out on my screen</button>' +
