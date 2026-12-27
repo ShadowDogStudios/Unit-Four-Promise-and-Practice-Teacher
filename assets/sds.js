@@ -211,7 +211,7 @@
   var HL_KEY = 'sds_hl_' + PAGE + (window.SDSI18N && SDSI18N.lang !== 'en' ? '_' + SDSI18N.lang : '');
   var hlOn = false;
   function zones() { return Array.prototype.slice.call(document.querySelectorAll('[data-hl]')); }
-  function textNodes(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), a = [], n; while ((n = w.nextNode())) a.push(n); return a; }
+  function textNodes(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), a = [], n; while ((n = w.nextNode())) if (!(n.parentNode.closest && n.parentNode.closest('.cx'))) a.push(n); return a; }
   function serialize() {
     var data = {};
     zones().forEach(function (z) {
@@ -389,7 +389,7 @@
   var VOICE_LANG = { en: 'en-US', es: 'es-US', ml: 'ml-IN', tl: 'fil-PH' };
 
   /* ---------- read-aloud with word highlighting ---------- */
-  var SKIP = 'script,style,button:not(.term-def),.credit,.no-print,.tools-dock,.notes-panel,.term-pop,details:not([open]),figcaption,nav,.deck-bar,.deck-nav,input,textarea,select,[aria-hidden="true"]';
+  var SKIP = 'script,style,button:not(.term-def),.credit,.cx,.no-print,.tools-dock,.notes-panel,.term-pop,details:not([open]),figcaption,nav,.deck-bar,.deck-nav,input,textarea,select,[aria-hidden="true"]';
   function target() {
     var s = document.querySelector('.slide.on .sl-in') || document.querySelector('.slide.on');
     return s || document.querySelector('.lp-main') || document.querySelector('main') || document.querySelector('.wrap') || document.body;
@@ -420,7 +420,7 @@
   }
   var reading = null;
   function clearHL() { if (HL) CSS.highlights.delete('sds-read'); document.querySelectorAll('.reading-now').forEach(function (e) { e.classList.remove('reading-now'); }); }
-  function stopRead() { if (synth) synth.cancel(); if (reading && reading.audio) { reading.audio.pause(); } reading = null; clearHL(); setBar(false); listenState(null); }
+  function stopRead() { if (synth) synth.cancel(); if (reading && reading.audio) { reading.audio.pause(); } reading = null; clearHL(); setBar(false); listenState(null); document.dispatchEvent(new CustomEvent('sds:readstop')); }
   // finished on its own (not stopped by the reader): run what comes next, such as the next gallery card
   function endRead() { var d = reading && reading.done; stopRead(); if (d) d(); document.dispatchEvent(new CustomEvent('sds:readend')); }
   function listenState(btn) { document.querySelectorAll('[data-listen]').forEach(function (b) { var on = b === btn; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '■ Stop' : '🔊 Listen'; }); }
@@ -539,7 +539,7 @@
 
   /* ---------- click-a-word definitions ---------- */
   var NO_TERMS = /^u4-quiz|^u4-lessons|^u4-teacher|^u4-review/;
-  var TSKIP = 'a,button,mark,h1,h2,h3,label,summary,.credit,.lbl,.kicker,.sl-kick,.tools-dock,.notes-panel,.term-pop,.no-print,input,textarea,select,.terms-list,.ly-body,.vocab,script,style';
+  var TSKIP = '.cx,a,button,mark,h1,h2,h3,label,summary,.credit,.lbl,.kicker,.sl-kick,.tools-dock,.notes-panel,.term-pop,.no-print,input,textarea,select,.terms-list,.ly-body,.vocab,script,style';
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function markTerms() {
     if (window.SDS_COLLECT || !TERMS.length || NO_TERMS.test(PAGE) || (lang() !== 'en' && lang() !== 'es')) return;
