@@ -53,7 +53,7 @@ function speak(text,est){clearTimeout(timer);if(syn)syn.cancel();if(aud){aud.__d
  /* Chrome stops long utterances after ~15s unless nudged */
  var keep=setInterval(function(){if(!syn.speaking){clearInterval(keep);return}syn.pause();syn.resume()},10000);
  syn.speak(utt)}
-var bg=null,bgOn=true,BGV=0.2,DUCK=0.07,fadeT=null;
+var bg=null,bgOn=true,BGV=0.6,DUCK=0.3,fadeT=null;
 function duck(on){if(bg&&bgOn&&!bg.paused)fadeTo(on?DUCK:BGV,on?500:1400)}
 function fadeTo(v,ms,done){if(!bg)return;clearInterval(fadeT);var s0=bg.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);bg.volume=Math.max(0,Math.min(1,s0+(v-s0)*k));if(k>=1){clearInterval(fadeT);if(done)done()}},50)}
 function bgPlay(){if(!D.bg||!bgOn)return;if(!bg){bg=new Audio(D.bg);bg.loop=true;bg.volume=0}bg.play().then(function(){fadeTo((aud&&!aud.paused)||(syn&&syn.speaking)?DUCK:BGV,2500)}).catch(function(){})}
