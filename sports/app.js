@@ -37,6 +37,12 @@
     { id: 'racing', k: 'hr', t: T('Horse racing', 'Carreras de caballos') }
   ];
   var L = 'ABCD';
+  /* narration clips: every narrated element carries data-nw="NN"; one recording per number (audio/u4_sports_NN.mp3) */
+  var ncN = 0;
+  function nc() { ncN++; return (ncN < 10 ? '0' : '') + ncN; }
+  function nw(c) { return ' data-nw="' + c + '"'; }
+  /* the label is drawn by CSS from data-t, so the button adds no text to the student highlighter's zones */
+  function lis(c, what) { return '<button type="button" class="nb-l no-print" data-nl="' + c + '" aria-label="' + T('Listen: ', 'Escuchar: ') + esc(what) + '" data-t="' + T('Listen', 'Escuchar') + '" hidden></button>'; }
   var REC = T('Reconstruction. Not a photograph.', 'Reconstrucción. No es una fotografía.');
 
   function fig(k, cls) {
@@ -65,17 +71,17 @@
 
   /* ---------- cover ---------- */
   function cover() {
-    var cut = C.title.indexOf('? ') + 1, h1 = C.title.slice(0, cut), deck = C.title.slice(cut + 1);
+    var cut = C.title.indexOf('? ') + 1, h1 = C.title.slice(0, cut), deck = C.title.slice(cut + 1), c = nc();
     return '<section class="slide sp-sec sp-cover" id="s-cover" data-sec="cover" aria-labelledby="cv-h">' +
       '<p class="cv-folio"><span>' + T('Chicago and the Midwest', 'Chicago y el Medio Oeste') + '</span><span>1898–1920</span><span>' + T('Unit 4 deep dive', 'Unidad 4, a fondo') + '</span></p>' +
-      '<h1 id="cv-h">' + esc(h1) + '</h1>' +
-      '<p class="cv-deck">' + esc(deck) + '</p>' +
+      '<h1 id="cv-h"' + nw(c) + '>' + esc(h1) + '</h1>' +
+      '<p class="cv-deck"' + nw(c) + '>' + esc(deck) + '</p>' + lis(c, h1) +
       fig('I5', 'cv-fig') +
-      '<div class="cv-cols"><div class="cv-lede"><p>' + esc(C.opening) + '</p></div>' +
+      '<div class="cv-cols"><div class="cv-lede"><p' + nw(c) + '>' + esc(C.opening) + '</p></div>' +
       '<div class="cv-box"><table><caption>' + T('Two crowds in Chicago', 'Dos multitudes en Chicago') + '</caption><tbody>' +
       '<tr><th scope="row">' + T('A horse race, 1904', 'Una carrera de caballos, 1904') + '</th><td>40,000</td></tr>' +
       '<tr><th scope="row">' + T('A World Series game, 1906', 'Un juego de la Serie Mundial, 1906') + '</th><td>19,249</td></tr></tbody></table></div>' +
-      '<div class="cv-q"><p class="cv-ql">' + T('The question for this deep dive', 'La pregunta de esta exploración') + '</p><p class="cv-qq">' + esc(C.close.q) + '</p>' +
+      '<div class="cv-q"><p class="cv-ql"' + nw(c) + '>' + T('The question for this deep dive', 'La pregunta de esta exploración') + '</p><p class="cv-qq"' + nw(c) + '>' + esc(C.close.q) + '</p>' +
       '<p class="cv-go no-print"><a class="btn primary" href="#map">' + T('Start with the map', 'Empieza con el mapa') + '</a></p></div></div>' +
       '<p class="cv-links no-print"><a href="../index.html#deepdives">' + T('Back to Unit 4', 'Volver a la Unidad 4') + '</a>' +
       '<span data-no-tr>' + T('Paper copy: ', 'Copia en papel: ') + '<a href="../assignments/paper/u4_sports_paper' + (ES ? '-es' : '') + '.pdf" target="_blank" rel="noopener">PDF</a> · <a href="../assignments/paper/u4_sports_paper' + (ES ? '-es' : '') + '.docx" download>Word</a></span></p>' +
@@ -86,16 +92,18 @@
   function sport(pi) {
     var P = C.parts[pi], sp = SPORT[pi], F = S.figs[pi], after = F.after || {};
     var hd = '<header class="sp-hd"><p class="sp-part">' + T('Part ', 'Parte ') + (pi + 1) + T(' of 4', ' de 4') + '</p><h2 id="h-' + sp.id + '">' + esc(sp.t) + '</h2><p class="sp-dq">' + esc(P.dq) + '</p></header>';
-    var note = pi === 2 ? '<p class="sp-heads">' + T('This part includes racist violence and a court case about a man’s marriages. It describes what happened in plain words.', 'Esta parte incluye violencia racista y un caso judicial sobre los matrimonios de un hombre. Describe lo que pasó con palabras sencillas.') + '</p>' : '';
+    var hc = pi === 2 ? nc() : '';
+    var note = pi === 2 ? '<p class="sp-heads"' + nw(hc) + '>' + T('This part includes racist violence and a court case about a man’s marriages. It describes what happened in plain words.', 'Esta parte incluye violencia racista y un caso judicial sobre los matrimonios de un hombre. Describe lo que pasó con palabras sencillas.') + '</p>' + lis(hc, T('the heads-up', 'el aviso')) : '';
     var panels = P.panels.map(function (p, i) {
-      var figs = (after[i + 1] || []).map(function (k) { return fig(k, 'fg-in fg-' + k); }).join('');
+      var figs = (after[i + 1] || []).map(function (k) { return fig(k, 'fg-in fg-' + k); }).join(''), c = nc();
       return '<article class="pn" id="pn-' + sp.k + '-' + (i + 1) + '">' + (pi === 1 ? '<p class="pn-yr" aria-hidden="true">' + S.bbyears[i] + '</p>' : '') +
-        '<div class="pn-b"><h3><span class="pn-n">' + T('Panel ', 'Panel ') + (i + 1) + '</span> ' + esc(p.h) + '</h3><p>' + esc(p.t) + '</p></div>' + (figs ? '<div class="pn-f">' + figs + '</div>' : '') + '</article>';
+        '<div class="pn-b"><h3' + nw(c) + '><span class="pn-n">' + T('Panel ', 'Panel ') + (i + 1) + '</span> ' + esc(p.h) + '</h3><p' + nw(c) + '>' + esc(p.t) + '</p>' + lis(c, T('Panel ', 'Panel ') + (i + 1)) + '</div>' + (figs ? '<div class="pn-f">' + figs + '</div>' : '') + '</article>';
     }).join('');
     var terms = '<section class="sp-terms" aria-labelledby="tm-' + sp.k + '"><h3 id="tm-' + sp.k + '">' + T('Key terms', 'Palabras clave') + '</h3><ul>' +
       P.terms.map(function (t) { return '<li><b>' + esc(t.t) + '</b>: ' + esc(t.d) + '</li>'; }).join('') + '</ul></section>';
-    var sides = '<section class="sides" aria-labelledby="sd-' + sp.k + '"><h3 id="sd-' + sp.k + '"><span>' + esc(P.sides.label) + '</span> ' + esc(P.sides.title) + '</h3><div class="sides-2">' +
-      ['a', 'b'].map(function (k) { return '<div class="side"><h4>' + esc(P.sides[k].h) + '</h4><p>' + esc(P.sides[k].t) + '</p></div>'; }).join('') + '</div></section>';
+    var sc = nc();
+    var sides = '<section class="sides" aria-labelledby="sd-' + sp.k + '"><h3 id="sd-' + sp.k + '"' + nw(sc) + '><span>' + esc(P.sides.label) + '</span> ' + esc(P.sides.title) + '</h3>' + lis(sc, P.sides.label) + '<div class="sides-2">' +
+      ['a', 'b'].map(function (k) { return '<div class="side"><h4' + nw(sc) + '>' + esc(P.sides[k].h) + '</h4><p' + nw(sc) + '>' + esc(P.sides[k].t) + '</p></div>'; }).join('') + '</div></section>';
     var sure = '<section class="sure" aria-labelledby="su-' + sp.k + '"><h3 id="su-' + sp.k + '">' + esc(P.sure.title) + '</h3><p>' + esc(P.sure.t) + '</p></section>';
     var refs = []; P.panels.forEach(function (p) { refs = refs.concat(p.r); }); refs = refs.concat(P.sides.a.r, P.sides.b.r);
     var srcs = '<details class="srcs"><summary>' + T('Sources for this part', 'Fuentes de esta parte') + '</summary><ul>' + srcLine(refs).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
@@ -129,15 +137,15 @@
   };
   function shapeSvg(k) { return '<svg class="shp k-' + k + '" viewBox="-11 -11 22 22" width="18" height="18" aria-hidden="true"><g class="mk-s">' + SHAPE[k] + '</g></svg>'; }
   function mapSec() {
-    var M = S.map, n = {};
+    var M = S.map, n = {}, c = nc();
     S.teams.forEach(function (t) { n[t.k] = (n[t.k] || 0) + 1; });
     var chips = KIND.map(function (k) { return '<button type="button" class="sp-chip" data-k="' + k[0] + '" aria-pressed="true">' + shapeSvg(k[0]) + '<span>' + esc(k[1]) + '</span> <b>' + n[k[0]] + '</b></button>'; }).join('');
     var list = KIND.map(function (k) {
       return '<h4>' + shapeSvg(k[0]) + esc(k[1]) + '</h4><ul>' + S.teams.map(function (t, i) { return t.k !== k[0] ? '' : '<li><button type="button" class="ml" data-i="' + i + '">' + esc(ES ? t.nes : t.n) + '</button> <span>' + esc(t.c) + ', ' + t.s + '</span></li>'; }).join('') + '</ul>';
     }).join('');
     return '<section class="slide sp-sec sp-map" id="s-map" data-sec="map" aria-labelledby="h-map">' +
-      '<header class="sp-hd"><h2 id="h-map">' + T('Where the teams were', 'Dónde estaban los equipos') + '</h2>' +
-      '<p class="sp-dq">' + T('Each mark is a baseball club or a college football team that played between 1898 and 1920. There are 65. Choose a mark to read its card.', 'Cada marca es un club de béisbol o un equipo universitario de fútbol americano que jugó entre 1898 y 1920. Hay 65. Elige una marca para leer su tarjeta.') + '</p></header>' +
+      '<header class="sp-hd"><h2 id="h-map"' + nw(c) + '>' + T('Where the teams were', 'Dónde estaban los equipos') + '</h2>' +
+      '<p class="sp-dq"' + nw(c) + '>' + T('Each mark is a baseball club or a college football team that played between 1898 and 1920. There are 65. Choose a mark to read its card.', 'Cada marca es un club de béisbol o un equipo universitario de fútbol americano que jugó entre 1898 y 1920. Hay 65. Elige una marca para leer su tarjeta.') + '</p>' + lis(c, T('Where the teams were', 'Dónde estaban los equipos')) + '</header>' +
       '<div class="mp-ctl no-print"><div class="sp-chips" role="group" aria-label="' + T('Kinds of teams to show', 'Tipos de equipos para mostrar') + '">' + chips + '</div>' +
       '<div class="mp-row"><div class="sp-yr"><label for="mp-yr">' + T('Year', 'Año') + '</label><input type="range" id="mp-yr" min="1898" max="1920" step="1" value="1909" aria-describedby="mp-count">' +
       '<output id="mp-yv" for="mp-yr"></output><button type="button" class="sp-chip" id="mp-all" aria-pressed="true">' + T('All years', 'Todos los años') + '</button></div>' +
@@ -157,9 +165,9 @@
   function stories() {
     var idx = C.stories.map(function (s, i) { return '<li><button type="button" class="st-b" data-s="' + i + '" aria-pressed="' + (i === 0) + '"><b>' + (i + 1) + '</b><span>' + esc(s.h) + '<small>' + esc(s.where) + '</small></span></button></li>'; }).join('');
     var arts = C.stories.map(function (s, i) {
-      var im = S.story_img[i], src = srcLine(s.r);
-      return '<article class="clip" id="st-' + i + '"' + (i ? ' hidden' : '') + ' aria-labelledby="st-h' + i + '"><p class="clip-w">' + esc(s.where) + '</p><h3 id="st-h' + i + '">' + esc(s.h) + '</h3>' +
-        '<div class="clip-t" data-hl="st' + i + '"><p>' + esc(s.t) + '</p></div>' + (im ? fig(im, 'fg-clip') : '') +
+      var im = S.story_img[i], src = srcLine(s.r), c = nc();
+      return '<article class="clip" id="st-' + i + '"' + (i ? ' hidden' : '') + ' aria-labelledby="st-h' + i + '"><p class="clip-w"' + nw(c) + '>' + esc(s.where) + '</p><h3 id="st-h' + i + '"' + nw(c) + '>' + esc(s.h) + '</h3>' + lis(c, s.h) +
+        '<div class="clip-t" data-hl="st' + i + '"><p' + nw(c) + '>' + esc(s.t) + '</p></div>' + (im ? fig(im, 'fg-clip') : '') +
         '<p class="clip-src">' + T('Source: ', 'Fuente: ') + esc(src.join('; ')) + '</p></article>';
     }).join('');
     return '<section class="slide sp-sec sp-stories" id="s-stories" data-sec="stories" aria-labelledby="h-stories"><header class="sp-hd"><h2 id="h-stories">' + T('Ten true stories', 'Diez historias verdaderas') + '</h2>' +
@@ -189,7 +197,7 @@
       '<p class="ch-key"><span><i class="ch-sw k-hr"></i>' + esc(C.act.rec[4]) + '</span><span><i class="ch-sw k-bb"></i>' + esc(C.act.rec[2]) + '</span></p></figure>';
   }
   function headlines() {
-    var A = C.act;
+    var A = C.act, c = nc(), c2 = nc();
     var tabs = A.pages.slice(1).map(function (r, i) {
       return '<button type="button" class="pg-b" data-pg="' + i + '" aria-pressed="' + (i === 0) + '"><img src="img/page_' + PG[i].toLowerCase() + '_s.jpg" alt="" width="66" height="84" loading="lazy"><span><b>' + T('Page ', 'Página ') + PG[i] + '</b>' + esc(r[1]) + '<small>' + esc(r[2]) + '</small></span></button>';
     }).join('');
@@ -204,8 +212,8 @@
     var data = '<div class="dt-wrap"><table class="dt"><caption>' + esc(A.datatitle) + '</caption><thead><tr>' + A.data[0].slice(0, 5).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       A.data.slice(1).map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1, 5).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     var refs = A.data.slice(1).map(function (r) { return r[5].replace(/[\[\]]/g, ''); });
-    return '<section class="slide sp-sec sp-heads-sec" id="s-headlines" data-sec="headlines" aria-labelledby="h-headlines"><header class="sp-hd"><h2 id="h-headlines">' + esc(A.title) + '</h2>' +
-      '<p class="sp-dq" data-hl="act">' + esc(A.dir) + '</p></header>' +
+    return '<section class="slide sp-sec sp-heads-sec" id="s-headlines" data-sec="headlines" aria-labelledby="h-headlines"><header class="sp-hd"><h2 id="h-headlines"' + nw(c) + '>' + esc(A.title) + '</h2>' +
+      '<p class="sp-dq" data-hl="act"' + nw(c) + '>' + esc(A.dir) + '</p>' + lis(c, A.title) + '</header>' +
       '<div class="pg-tabs no-print" role="group" aria-label="' + T('Choose a newspaper page', 'Elige una página de periódico') + '">' + tabs + '</div>' +
       '<div class="hl-work"><div class="zm"><div class="zm-bar no-print"><button type="button" class="btn" data-z="in">' + T('Zoom in', 'Acercar') + '</button><button type="button" class="btn" data-z="out">' + T('Zoom out', 'Alejar') + '</button><button type="button" class="btn" data-z="fit">' + T('Whole page', 'Página entera') + '</button></div>' +
       '<div class="zm-stage" id="zm" tabindex="0" role="group" aria-label="' + T('Newspaper page. Press plus or minus to zoom. Use the arrow keys to move the page.', 'Página de periódico. Presiona más o menos para acercar o alejar. Usa las flechas para mover la página.') + '"><img id="zm-img" alt="" draggable="false"></div>' +
@@ -214,7 +222,7 @@
       '<div class="hl-data"><h3>' + T('Now compare with the crowds', 'Ahora compara con el público') + '</h3>' + chart() + data +
       '<p class="dt-note">' + esc(A.note) + '</p><details class="srcs"><summary>' + T('Sources for the numbers', 'Fuentes de los números') + '</summary><ul>' + srcLine(refs).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details></div>' +
       '<section class="wr" aria-labelledby="aq-h"><h3 id="aq-h">' + T('Questions after counting', 'Preguntas después de contar') + '</h3>' + A.qs.map(function (q, i) { return written('aq_' + (i + 1), i + 1, q.q, q.s); }).join('') + '</section>' +
-      '<section class="wr cl" aria-labelledby="cl-h"><h3 id="cl-h">' + esc(C.close.q) + '</h3><p>' + esc(C.close.p[0]) + '</p><p>' + esc(C.close.p[1]) + '</p>' +
+      '<section class="wr cl" aria-labelledby="cl-h"><h3 id="cl-h"' + nw(c2) + '>' + esc(C.close.q) + '</h3><p' + nw(c2) + '>' + esc(C.close.p[0]) + '</p><p' + nw(c2) + '>' + esc(C.close.p[1]) + '</p>' + lis(c2, C.close.q) +
       '<p class="wq-s">' + T('Sentence starters:', 'Para empezar:') + '</p><ul class="cl-s">' + C.close.s.map(function (x) { return '<li><i>' + esc(x) + '</i></li>'; }).join('') + '</ul>' +
       '<label class="sr" for="f_close">' + esc(C.close.q) + '</label><textarea id="f_close" name="close" rows="8"></textarea></section>' + pager(7) + '</section>';
   }
@@ -530,6 +538,168 @@
   /* ---------- saved work comes back (the hub's autosave fires "restored") ---------- */
   form.addEventListener('restored', function () { tally(); sums(); if (cur === 'finish') score(); $('#fn-code').hidden = true; lastCode = ''; });
   tally(); sums();
+
+  /* ---------- narration: one recording per panel, box or story; words light up as they are spoken.
+     Recorded English only. Spanish keeps the hub's device-voice Read aloud unless Spanish recordings
+     (audio/u4_sports_NN_es.mp3 and "es" timings in audio/narr.json) are added later.
+     Shares the hub's saved choices: sds_auto_narr and sds_read_rate. ---------- */
+  var NR = (function () {
+    var TM = null, au = new Audio(), q = [], qi = -1, mode = '', armed = false, follow = true, toks = [], tms = [], wi = -1, gap = 0, loaded = false;
+    var HL = !!(window.CSS && CSS.highlights && window.Highlight), syn = window.speechSynthesis;
+    au.preload = 'auto';
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function autoOn() { return ls('sds_auto_narr') !== 'off'; }
+    function rate() { return parseFloat(ls('sds_read_rate') || '1') || 1; }
+    function has(c) { return !!(TM && TM[c]); }
+    function file(c) { return 'audio/u4_sports_' + c + (ES ? '_es' : '') + '.mp3'; }
+    function els(c) { return $$('[data-nw="' + c + '"]', root); }
+    function shown(el) { return !!(el && el.getClientRects().length); }
+    /* the clips of the part that is open now, in page order (only the story that is showing) */
+    function clips() {
+      var seen = {}, out = [];
+      $$('.sp-sec.on [data-nw]', root).forEach(function (el) { var c = el.getAttribute('data-nw'); if (!seen[c] && has(c) && shown(el)) { seen[c] = 1; out.push(c); } });
+      return out;
+    }
+    function words(c) {
+      var out = [];
+      els(c).forEach(function (el) {
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n, text = '', re = /\S+/g, m;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(function (x) { text += x.nodeValue; });
+        while ((m = re.exec(text))) out.push({ el: el, nodes: nodes, at: m.index, len: m[0].length });
+      });
+      return out;
+    }
+    function range(w) {
+      var pos = 0, r = document.createRange(), set = false;
+      for (var i = 0; i < w.nodes.length; i++) {
+        var n = w.nodes[i].nodeValue.length;
+        if (!set && w.at < pos + n) { r.setStart(w.nodes[i], w.at - pos); set = true; }
+        if (set && w.at + w.len <= pos + n) { r.setEnd(w.nodes[i], w.at + w.len - pos); return r; }
+        pos += n;
+      }
+      return null;
+    }
+    function clr() { wi = -1; if (HL) CSS.highlights.delete('sp-narr'); $$('.nw-now', root).forEach(function (e) { e.classList.remove('nw-now'); }); }
+    var bar = document.createElement('div');
+    bar.className = 'read-bar sp-nb no-print'; bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', T('Narration controls', 'Controles de la narración'));
+    bar.innerHTML = '<span class="rb-t">' + T('Narration', 'Narración') + '</span><button type="button" class="btn" data-n="pause"></button><button type="button" class="btn" data-n="stop">' + T('Stop', 'Parar') + '</button>' +
+      '<label>' + T('Speed', 'Velocidad') + ' <select data-n="rate"><option value="0.8">' + T('Slow', 'Lenta') + '</option><option value="1">Normal</option><option value="1.2">' + T('Fast', 'Rápida') + '</option></select></label>';
+    document.body.appendChild(bar);
+    var autoB = document.createElement('button'); autoB.type = 'button'; autoB.className = 'btn sp-auto no-print'; autoB.hidden = true;
+    function sync() {
+      bar.hidden = !mode;
+      $('[data-n="pause"]', bar).textContent = au.paused && mode ? T('Resume', 'Seguir') : T('Pause', 'Pausa');
+      var sel = $('select', bar), r = String(rate()); if (sel.value !== r) sel.value = r; if (sel.selectedIndex < 0) sel.value = '1';
+      autoB.textContent = autoOn() ? T('Auto narration: on', 'Narración automática: sí') : T('Auto narration: off', 'Narración automática: no');
+      autoB.setAttribute('aria-pressed', autoOn() ? 'true' : 'false');
+      var now = mode ? q[qi] : '';
+      $$('.nb-l', root).forEach(function (b) { var on = b.dataset.nl === now; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('data-t', on ? T('Stop', 'Parar') : T('Listen', 'Escuchar')); });
+      var rb = document.querySelector('.tools-dock [data-act="read"]'); if (rb && TM) rb.setAttribute('aria-pressed', mode ? 'true' : 'false');
+    }
+    function stop() { armed = false; clearTimeout(gap); mode = ''; q = []; qi = -1; try { au.pause(); } catch (e) {} clr(); sync(); }
+    function hubStop() { var b = document.querySelector('.read-bar:not(.sp-nb) [data-r="stop"]'); if (b && !b.closest('.read-bar').hidden) b.click(); }
+    function tick() {
+      if (mode !== 'rec') return;
+      var t = au.currentTime + 0.04, k = -1;
+      for (var j = 0; j < tms.length; j++) { if (tms[j] !== null && tms[j] <= t) k = j; else if (tms[j] !== null) break; }
+      if (k !== wi && k >= 0 && toks.length === tms.length) {
+        wi = k; var w = toks[k];
+        if (!w.el.classList.contains('nw-now')) { $$('.nw-now', root).forEach(function (e) { e.classList.remove('nw-now'); }); w.el.classList.add('nw-now'); }
+        var r = range(w);
+        if (r) {
+          if (HL) CSS.highlights.set('sp-narr', new Highlight(r));
+          var b = r.getBoundingClientRect();
+          if (follow && (b.height || b.width) && (b.bottom > innerHeight - 120 || b.top < 70)) window.scrollTo({ top: window.scrollY + b.top - innerHeight * 0.35, behavior: REDUCE ? 'auto' : 'smooth' });
+        }
+      }
+      if (!au.paused) requestAnimationFrame(tick);
+    }
+    function play(auto) {
+      var c = q[qi]; if (!c) { stop(); return; }
+      var first = els(c)[0];
+      if (!has(c) || !shown(first)) { stop(); return; }
+      hubStop(); try { syn && syn.cancel(); } catch (e) {}
+      toks = words(c); tms = TM[c]; clr();
+      var src = file(c); if (au.getAttribute('src') !== src) au.setAttribute('src', src); else { try { au.currentTime = 0; } catch (e) {} }
+      au.playbackRate = rate();
+      var p = au.play(), mine = c;
+      var ok = function () { if (q[qi] !== mine) return; armed = false; mode = 'rec'; sync(); requestAnimationFrame(tick); };
+      var no = function (e) {
+        if (q[qi] !== mine) return;
+        if (e && e.name === 'NotAllowedError' && auto) { var keep = q.slice(); stop(); q = keep; qi = 0; armed = true; return; }
+        if (e && e.name === 'AbortError') return;
+        stop(); if (!auto) hubRead();
+      };
+      if (p && p.then) p.then(ok, no); else ok();
+    }
+    /* the hub's own device-voice reader (used when a recording cannot be played) */
+    function hubRead() { var rb = document.querySelector('.tools-dock [data-act="read"]'); if (rb && rb.onclick) rb.onclick(); }
+    function start(from, auto) {
+      stop(); if (!TM || document.documentElement.classList.contains('locked')) return false;
+      var list = clips(); if (from) { var i = list.indexOf(from); if (i < 0) return false; list = list.slice(i); }
+      if (!list.length) return false;
+      q = list; qi = 0; if (!auto) follow = true; play(!!auto); return true;
+    }
+    function open() { stop(); follow = true; if (TM && autoOn()) setTimeout(function () { if (!mode && !armed && autoOn()) start(null, true); }, 250); }
+    au.addEventListener('ended', function () {
+      if (mode !== 'rec') return; clr();
+      if (qi + 1 < q.length) { gap = setTimeout(function () { if (mode === 'rec') { qi++; play(false); } }, 450); } else stop();
+    });
+    au.addEventListener('error', function () { if (mode || q.length) { var m = mode; stop(); if (m) hubRead(); } });
+    au.addEventListener('play', sync); au.addEventListener('pause', sync);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-n]'); if (!b || !mode) return;
+      if (b.dataset.n === 'stop') stop();
+      if (b.dataset.n === 'pause') { if (au.paused) { var p = au.play(); if (p && p.catch) p.catch(function () {}); requestAnimationFrame(tick); } else au.pause(); }
+    });
+    $('select', bar).addEventListener('change', function (e) { ls('sds_read_rate', e.target.value); au.playbackRate = rate(); });
+    autoB.addEventListener('click', function () { ls('sds_auto_narr', autoOn() ? 'off' : 'on'); sync(); if (autoOn()) start(null, false); else stop(); });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('.nb-l'); if (!b) return;
+      if (mode && q[qi] === b.dataset.nl) stop(); else start(b.dataset.nl, false);
+    });
+    /* the dock's Read aloud button plays the recordings on this page when there are any */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.tools-dock [data-act="read"]'); if (!b || !TM) return;
+      if (mode || armed) { e.stopPropagation(); e.preventDefault(); stop(); return; }
+      if (clips().length) { e.stopPropagation(); e.preventDefault(); start(null, false); }
+    }, true);
+    /* held back by the browser until the first click or key press */
+    ['pointerup', 'keyup'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (!armed) return; var t = e.target;
+        if (t.closest && t.closest('a,.read-bar,.tools-dock,.notes-panel,.nb-l,.langbar,input,textarea,select,.mcq,.mp-ctl,.mp-body,.mp-list,.zm,.tally,.pg-tabs,.st-ix,.st-nav')) return;
+        armed = false; if (autoOn()) start(null, true);
+      });
+    });
+    /* stop when the student starts to work: answers, the map, the newspaper page, the tally */
+    var WORK = '.mcq,.mp-ctl,.mp-body,.mp-list,.zm,.tally,.pg-tabs';
+    document.addEventListener('pointerdown', function (e) { if ((mode || armed) && e.target.closest && e.target.closest(WORK)) stop(); }, true);
+    document.addEventListener('focusin', function (e) { if ((mode || armed) && e.target.matches && e.target.matches('input,textarea,select') && !e.target.closest('.read-bar')) stop(); });
+    document.addEventListener('keydown', function (e) { if ((mode || armed) && e.target.closest && e.target.closest('#mp-svg,#zm')) stop(); });
+    ['wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, function () { follow = false; }, { passive: true }); });
+    document.addEventListener('sds:slide', open);
+    document.addEventListener('sds:readstart', stop);
+    window.addEventListener('pagehide', stop);
+    function ready() {
+      if (!TM) return; loaded = true;
+      $$('.nb-l', root).forEach(function (b) { b.hidden = !has(b.dataset.nl); });
+      autoB.hidden = false; var dk = document.querySelector('.tools-dock'), rb = dk && dk.querySelector('[data-act="read"]');
+      if (dk) dk.insertBefore(autoB, rb ? rb.nextSibling : dk.firstChild); else { autoB.classList.add('fixed'); document.body.appendChild(autoB); }
+      sync();
+      if (!document.documentElement.classList.contains('locked')) open();
+      else { var mo = new MutationObserver(function () { if (!document.documentElement.classList.contains('locked')) { mo.disconnect(); open(); } }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
+    }
+    function boot() {
+      if (!window.fetch) return;
+      fetch('audio/narr.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var t = j && j[LANG]; if (t && Object.keys(t).length) { TM = t; ready(); }
+      }).catch(function () {});
+    }
+    if (document.readyState === 'complete') setTimeout(boot, 0); else window.addEventListener('load', function () { setTimeout(boot, 0); });
+    return { au: au, clips: clips, words: words, start: start, stop: stop, st: function () { return { mode: mode, armed: armed, clip: mode || armed ? q[qi] : '', q: q.slice(), wi: wi, n: toks.length, t: tms.length, loaded: loaded, paused: au.paused, word: wi >= 0 && toks[wi] ? String(range(toks[wi])) : '' }; }, tm: function () { return TM; } };
+  })();
   go(location.hash.slice(1) || 'cover');
-  window.SPORTS_APP = { makeCode: makeCode, go: go };
+  window.SPORTS_APP = { makeCode: makeCode, go: go, narr: NR };
 })();

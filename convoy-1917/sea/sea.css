@@ -53,3 +53,9 @@ input[type=range]{height:44px}.tog{min-height:44px}.seg button{min-height:44px}
 @media(max-width:860px){#tag{background:#fff}#peri.deep{opacity:0}#peri{transition:opacity .3s;top:auto;bottom:58px;right:8px;width:auto;max-width:calc(100% - 96px);display:flex;flex-direction:row-reverse;align-items:center;gap:6px;text-align:left}#peri svg{width:72px;flex:none}#peri span{font-size:11.5px;margin-top:0;max-width:128px}}
 /* accessibility: people who ask for less motion get no CSS animation, transition or smooth scrolling */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* narration: the small bar and the word that is being read */
+#nb{flex:none;display:flex;align-items:center;gap:4px;background:var(--navy);color:#fff;padding:3px 12px 3px 8px;font-size:15px}#nb button{background:none;color:#fff;border:0;min-height:44px;padding:0 13px;font-weight:600;cursor:pointer}#nb button:hover{background:#ffffff1f}#nb label{margin-left:auto;font-weight:600}#nb select{font:inherit;min-height:36px;margin-left:6px;padding:3px 6px;color:var(--ink);background:#fff;border:0;border-radius:3px}#nb :focus-visible{outline-color:var(--sig)}
+.nw{border-radius:2px;transition:background-color .12s,box-shadow .12s}.nl{background:var(--sig);color:var(--ink);box-shadow:0 0 0 2px var(--sig)}
+header button:disabled{opacity:.45;cursor:default}
+@media(max-width:860px){#nb{position:sticky;top:max(46vh,270px);z-index:5}}
