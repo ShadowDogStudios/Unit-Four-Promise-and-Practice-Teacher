@@ -1,5 +1,5 @@
-@font-face{font-family:'Goudy Bookletter';src:url(../../assets/hub/goudy.woff2) format('woff2');font-display:swap;unicode-range:U+0-2F,U+3A-FFFF}
-@font-face{font-family:'Goudy Bookletter';src:url(../../assets/hub/figures.woff2) format('woff2');size-adjust:88%;font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:'Goudy Bookletter';src:url(../assets/hub/goudy.woff2) format('woff2');font-display:swap;unicode-range:U+0-2F,U+3A-FFFF}
+@font-face{font-family:'Goudy Bookletter';src:url(../assets/hub/figures.woff2) format('woff2');size-adjust:88%;font-display:swap;unicode-range:U+30-39}
 :root{--navy:#333a26;--deep:#22271a;--rust:#b1442f;--line:#d5d9d6;--ink:#1b2430;--mut:#55606c;--pale:#eef2f1;--sig:#ffb02e;--ok:#1f6a45}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font:17px/1.5 'Source Sans 3',system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column}
 button,input,textarea{font:inherit;color:inherit}[hidden]{display:none!important}
