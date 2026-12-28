@@ -3,20 +3,24 @@ import * as T from './three-bundle.js';import * as X from './models.js';import{r
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],KEY='sds_u4_sound_v1',TEST=/[?&]test/.test(location.search),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S={},es=false;try{S=JSON.parse(localStorage.getItem(KEY))||{};es=(localStorage.getItem('sr_lang')||localStorage.getItem('pp_lang'))==='es'}catch(e){}S.w=S.w||{};S.done=S.done||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},L=(a,b)=>es?b:a,rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-/* ---------- sound: recorded effects in snd/ (made with ElevenLabs). A name with no file is silent. ---------- */
-let ac,master,loops={};const snd=()=>S.snd!==0,BUF={},WAIT={},SND=['tick','good','bad','clunk','boom_far','boom_near','crack','steps','whistle','flare','rain'];
-const audio=()=>{if(!ac){try{ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=snd()?.9:0;master.connect(ac.destination);const t0=performance.now();SND.forEach(n=>fetch('snd/'+n+(['steps','rain'].includes(n)?'.wav':'.mp3')).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ac.decodeAudioData(b)).then(b=>{BUF[n]=b;(WAIT[n]||[]).forEach(f=>f(performance.now()-t0));delete WAIT[n]}).catch(()=>{delete WAIT[n]}))}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac};
-const need=(n,f)=>{if(!audio())return;if(BUF[n])f(0);else if(SND.includes(n))(WAIT[n]=WAIT[n]||[]).push(f)};
+/* ---------- sound: recorded effects in snd/ (made with ElevenLabs). A name with no file is silent, or plays its stand-in from ALT. ---------- */
+let ac,master,loops={};const snd=()=>S.snd!==0,BUF={},WAIT={},GONE={},SND=['tick','good','bad','clunk','boom_far','boom_near','crack','steps','whistle','flare','rain','burst_near','burst_far','debris','rumble','wind','mud','boots','heart','spot','sign','lamp','ger_halt','ger_parole','ger_ruhe','ger_alles','ger_weiter','mg_far','mg_mid'],WAV=['steps','rain','rumble','wind','mud','boots','heart'],ALT={burst_near:'crack',burst_far:'crack',mud:'steps',boots:'steps'};
+const audio=()=>{if(!ac){try{ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=snd()?.9:0;master.connect(ac.destination);const t0=performance.now();SND.forEach(n=>fetch('snd/'+n+(WAV.includes(n)?'.wav':'.mp3')).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ac.decodeAudioData(b)).then(b=>{BUF[n]=b;(WAIT[n]||[]).forEach(f=>f(performance.now()-t0,n));delete WAIT[n]}).catch(()=>{GONE[n]=1;const w=WAIT[n]||[];delete WAIT[n];if(ALT[n])w.forEach(f=>need(ALT[n],f))}))}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac};
+const need=(n,f)=>{if(!audio())return;if(GONE[n])n=ALT[n];if(!n||GONE[n])return;if(BUF[n])f(0,n);else if(SND.includes(n))(WAIT[n]=WAIT[n]||[]).push(f)};
 const src=(n,{v=1,rate=1,loop=false,to}={})=>{if(!ac||!BUF[n])return null;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=BUF[n];s.loop=loop;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(to||master);s.start();return{s,g,stop(){try{s.stop()}catch(e){}}}};
 /* play once; a sound asked for in the first moment, before its file is ready, still plays */
-const sfx=(n,v=1,rate=1)=>need(n,late=>{if(late<700)src(n,{v,rate})});
+const sfx=(n,v=1,rate=1)=>need(n,(late,m)=>{if(late<700)src(m,{v,rate})});
 /* a sound that repeats until loopOff(key) or the station changes */
 const loopOff=k=>{if(loops[k]){loops[k].stop();delete loops[k]}};
-const loopOn=(k,n,v=1)=>{loopOff(k);const h={stop(){this.dead=1;this.x&&this.x.stop()}};loops[k]=h;need(n,()=>{if(!h.dead)h.x=src(n,{v,loop:true})})};
+const loopOn=(k,n,v=1)=>{loopOff(k);const h={v,stop(){this.dead=1;this.x&&this.x.stop()}};loops[k]=h;need(n,(late,m)=>{if(!h.dead)h.x=src(m,{v:h.v,loop:true})})};
+/* change how loud a running loop is (a soft glide, never a click) */
+const loopVol=(k,v)=>{const h=loops[k];if(!h)return;h.v=v;if(h.x&&ac)try{h.x.g.gain.setTargetAtTime(v,ac.currentTime,.12)}catch(e){}};
+/* a spoken line: one voice at a time. A new line waits its turn unless force is set. */
+let vox=null;const voice=(n,v=1,force)=>need(n,(late,m)=>{if(late>700)return;if(vox&&!vox.done){if(!force)return;vox.stop()}const x=vox=src(m,{v});if(x)x.s.onended=()=>{x.done=1}});
 const boom=(v=1)=>v<=.5?sfx('boom_far',clamp(v*2,.3,1)):sfx('boom_near',clamp(v,.6,1));
 const tone=(f=600,d,v=.15)=>sfx('tick',clamp(v*4,.25,.8),clamp(f/600,.6,1.7));
 const good=()=>sfx('good',.7),bad=()=>sfx('bad',.8),clunk=()=>sfx('clunk',.8);
-const quiet=()=>{for(const k in loops){try{loops[k].stop()}catch(e){}}loops={};try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{for(const k in loops){try{loops[k].stop()}catch(e){}}loops={};if(vox){vox.stop();vox=null}try{speechSynthesis.cancel()}catch(e){}};
 /* ---------- stage ---------- */
 const cv=$('#gl'),lab=$('#labs'),stage=$('#stage'),panel=$('#panel');let dirty=4,mute=false,amb,R,scene,C,sun,cur=null,Q=1,now=0,jobs=[],labels=[],slow=0;const SKY='#c3d3d6';
 function init(){try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('no3d');return false}
@@ -94,14 +98,14 @@ const micLabels=()=>{cur.ml=MICS.map((m,i)=>label(new T.Vector3(m[0],X.H(...m)+4
 const ST={};
 /* 1. the runner: a short game (runner.js). A made-up story; it teaches "flash first, boom later". */
 /* Sources for "More to know": kept from the earlier version of this station. Runners as a real job: https://www.history.com/news/world-war-i-runners-1917 */
-const RUN=runner({L,$,sfx,loopOn,loopOff,good,bad,calm,TEST,S,save,audio:()=>audio(),mute:()=>mute,
+const RUN=runner({L,$,sfx,loopOn,loopOff,loopVol,voice,good,bad,calm,TEST,S,save,audio:()=>audio(),mute:()=>mute,
  onStage:i=>{if($('#stp'))stepAt(i);out('')},
  onDone:(t,best,sk)=>{const f=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');if($('#stp'))stepAt(4);out(`<b>${L('Message delivered!','¡Mensaje entregado!')}</b> ${L('Your time','Tu tiempo')}: ${f(t)}.${best!=null?' '+L('Best time','Mejor tiempo')+': '+f(best)+'.':''}<br>${L('Near the end you heard a boom, but you saw no flash. A hidden gun cannot be found by watching for a flash. The next stations show how soldiers found one by sound.','Cerca del final oíste un estruendo, pero no viste ningún destello. Un cañón escondido no se puede encontrar buscando un destello. Las siguientes estaciones muestran cómo los soldados lo encontraban con el sonido.')}`,'ok');done('see')}});
 ST.see={n:['Start here','Empieza aquí'],h:['The runner','El mensajero'],
  html:()=>`<p class="say"><b>${L('Your job:','Tu trabajo:')}</b> ${L('It is 1918 in France. Shells have cut the telephone wire. You must carry a written message on foot to the captain at the front line before dawn.','Es 1918 en Francia. Los proyectiles cortaron el cable del teléfono. Debes llevar a pie un mensaje escrito al capitán en el frente antes del amanecer.')}</p>
  <p class="say">${L('One fact will help you. Light is very fast. Sound is slow. You see a flash first, and you hear the boom later. A longer wait means the gun is farther away.','Un dato te ayudará. La luz es muy rápida. El sonido es lento. Primero ves el destello y después oyes el estruendo. Si esperas más, el cañón está más lejos.')}</p>
  <p class="say">${L('Press Start on the map. Move with the arrow keys. On a touch screen, hold your finger where you want to go.','Presiona Empezar en el mapa. Muévete con las flechas. En pantalla táctil, mantén el dedo donde quieres ir.')}</p>
- ${steps(['The trenches: follow the lamps.','Las trincheras: sigue las lámparas.'],['No man’s land: wait in a big hole. Count from the flash to the boom. Run after a long count.','Tierra de nadie: espera en un hoyo grande. Cuenta desde el destello hasta el estruendo. Corre después de una cuenta larga.'],['The town: stay still when a flare lights the ground.','El pueblo: no te muevas cuando una bengala ilumina el suelo.'],['The front line: find the captain. Give the message.','El frente: busca al capitán. Entrega el mensaje.'])}
+ ${steps(['The trenches: follow the lamps. When the lamps are out, read your orders and the signs.','Las trincheras: sigue las lámparas. Si están apagadas, lee tus órdenes y los letreros.'],['No man’s land: wait in a big hole. Count from the flash to the boom. Run after a long count.','Tierra de nadie: espera en un hoyo grande. Cuenta desde el destello hasta el estruendo. Corre después de una cuenta larga.'],['The town: a German night patrol is here. Wait in the shadows. Stay out of the lantern light.','El pueblo: hay una patrulla nocturna alemana. Espera en las sombras. No entres en la luz de las linternas.'],['The front line: find the captain. Give the message.','El frente: busca al capitán. Entrega el mensaje.'])}
  <div id="out" class="out" aria-live="polite"></div>
  <p class="note">${L('Runners were a real job in the war. This runner, this message and this route are made up.','Los mensajeros fueron un trabajo real en la guerra. Este mensajero, este mensaje y esta ruta son inventados.')}</p>
  ${write('see','In the game, you heard one boom but saw no flash. Why is a gun like that hard to find?','En el juego oíste un estruendo, pero no viste ningún destello. ¿Por qué es difícil encontrar un cañón así?','A gun with no flash is hard to find because…','Un cañón sin destello es difícil de encontrar porque…')}
