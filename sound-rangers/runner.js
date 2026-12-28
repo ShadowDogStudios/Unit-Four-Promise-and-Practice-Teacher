@@ -320,8 +320,8 @@ function german(q,x,y,a,w,moving,k=1.5){q.save();q.translate(x,y);q.fillStyle='r
 function ger(q,x,y,a,t,moving){if(!GER.ok)return german(q,x,y,a,t,moving);const d=12;q.fillStyle='rgba(0,3,6,.5)';q.beginPath();q.ellipse(x+.9,y+1.2,d*.25,d*.2,.6,0,TAU);q.fill();q.save();q.translate(x,y);q.rotate(a);q.drawImage(GER,(moving?Math.floor(t*6.2)%8:8)*160,0,160,160,-d/2,-d/2,d,d);q.restore();q.strokeStyle='rgba(176,214,232,.42)';q.lineWidth=.26;q.lineCap='round';q.beginPath();q.arc(x,y,d*.27,3.45,4.75);q.stroke()}
 function hideMark(q,x,y){q.fillStyle='rgba(3,5,10,.6)';q.beginPath();q.arc(x,y,HR,0,TAU);q.fill();q.setLineDash([1.3,1.5]);q.strokeStyle='rgba(255,176,46,.7)';q.lineWidth=.36;q.beginPath();q.arc(x,y,HR+.2,0,TAU);q.stroke();q.setLineDash([])}
 /* a speech bubble in screen pixels: the German line, and its meaning underneath in the player's language */
-function bubble(q,X,Y,p,hot){const de='“'+p[0]+'”',me=L(p[1],p[2]),small=W<520,f1=`700 ${small?15:18}px ${SANS}`,f2=`italic ${small?12:14}px ${SANS}`;q.font=f1;const w1=q.measureText(de).width;q.font=f2;const w=Math.max(w1,q.measureText(me).width)+18,h=small?42:50;
- const x=cl(X-w/2,6,W-w-6);let y=Y-h-16;if(y<64)y=Y+22;const bg=hot?'#fff3d6':'#e9e2cf';q.fillStyle=bg;q.strokeStyle=hot?AMB:'#14120f';q.lineWidth=2;q.beginPath();q.roundRect?q.roundRect(x,y,w,h,6):q.rect(x,y,w,h);q.fill();q.stroke();
+function bubble(q,X,Y,p,hot,Yb=Y){const de='“'+p[0]+'”',me=L(p[1],p[2]),small=W<520,f1=`700 ${small?15:18}px ${SANS}`,f2=`italic ${small?12:14}px ${SANS}`;q.font=f1;const w1=q.measureText(de).width;q.font=f2;const w=Math.max(w1,q.measureText(me).width)+18,h=small?42:50;
+ const x=cl(X-w/2,6,W-w-6);let y=Y-h-16;if(y<64)y=Yb+22;const bg=hot?'#fff3d6':'#e9e2cf';q.fillStyle=bg;q.strokeStyle=hot?AMB:'#14120f';q.lineWidth=2;q.beginPath();q.roundRect?q.roundRect(x,y,w,h,6):q.rect(x,y,w,h);q.fill();q.stroke();
  q.beginPath();const tx=cl(X,x+12,x+w-12);if(y<Y){q.moveTo(tx-6,y+h-1);q.lineTo(tx,y+h+9);q.lineTo(tx+6,y+h-1)}else{q.moveTo(tx-6,y+1);q.lineTo(tx,y-9);q.lineTo(tx+6,y+1)}q.fillStyle=bg;q.fill();
  q.fillStyle='#14120f';q.textAlign='center';q.textBaseline='alphabetic';q.font=f1;q.fillText(de,x+w/2,y+(small?18:22));q.font=f2;q.fillStyle='#3a352a';q.fillText(me,x+w/2,y+h-(small?8:9))}
 const S3={len:256,seed:37,start:[RT[0].x,RT[0].y],path:sample(RT.map(n=>[n.x,n.y])),
@@ -392,12 +392,12 @@ const S3={len:256,seed:37,start:[RT[0].x,RT[0].y],path:sample(RT.map(n=>[n.x,n.y
   for(const k of G)if(k.inv&&k.inv.ph!=='back'&&k.meter<=0){const c=k.cur,y=c.y-8;q.fillStyle=AMB;q.strokeStyle='#14120f';q.lineWidth=.35;q.beginPath();q.arc(c.x,y,2.5,0,TAU);q.fill();q.stroke();q.fillStyle='#14120f';q.font='700 3.8px '+SANS;q.textAlign='center';q.textBaseline='middle';q.fillText('?',c.x,y+.25)}
   /* the notice ring: it fills in half a second */
   for(const k of G)if(k.meter>0){const c=k.cur;q.strokeStyle='rgba(13,15,11,.8)';q.lineWidth=1.3;q.beginPath();q.arc(c.x,c.y,4.6,0,TAU);q.stroke();q.strokeStyle=AMB;q.lineWidth=.8;q.beginPath();q.arc(c.x,c.y,4.6,-1.5708,-1.5708+TAU*cl(k.meter/SPOT,0,1));q.stroke()}},
- over(q){for(const k of this.G)if(k.key&&k.cur){const X=(k.cur.x-cam)*sc,Y=k.cur.y*sc;if(X>-40&&X<W+40)bubble(q,X,Y-5*sc,PHR[k.key],k.key==='halt'||k.key==='parole')}}};
+ over(q){for(const k of this.G)if(k.key&&k.cur){const X=(k.cur.x-cam)*sc,Y=k.cur.y*sc;if(X>-40&&X<W+40){/* a soldier with a "?" over his head: the bubble sits above the "?", never on it */const qm=k.inv&&k.inv.ph!=='back'&&k.meter<=0;bubble(q,X,Y-(qm?11.2:5)*sc,PHR[k.key],k.key==='halt'||k.key==='parole',Y-5*sc)}}}};
 
 /* 4. the front line: find the captain, hear a gun with no flash, hand over the message */
 const M4=[[-4,52],[26,52],[40,34],[58,34],[58,46],[78,46],[78,34],[98,34],[98,46],[118,46],[118,34],[138,34],[138,46],[158,46],[158,34],[178,34],[178,46],[198,46],[198,34],[204,34]],D4=[[[68,46],[68,64]],[[108,46],[108,64]],[[188,46],[188,64]]],CAP=[188,63];
 const S4={len:210,seed:51,start:[5,52],path:sample([...M4.slice(0,17),[188,46],CAP]),polys:[M4,...D4],lamps:[[181.5,60.5,0]],
- init(){this.wrong=-1;this.heard=false;this.told=0;this.pt=3.5},walk(x,y){return x>3&&near(x,y,this.polys,4)},go:()=>true,light:()=>ph==='done'?.5:0,ban:()=>'',
+ init(){this.wrong=-1;this.heard=false;this.told=0;this.pt=3.5;this.q=0},walk(x,y){return x>3&&near(x,y,this.polys,4)},go:()=>true,light:()=>ph==='done'?.5:0,ban:()=>'',
  cap(){return act?L('You found the captain. Give the message.','Encontraste al capitán. Entrega el mensaje.'):hint?L('Hint: follow the gold arrows to the captain.','Pista: sigue las flechas doradas hasta el capitán.'):L('Find the dugout with the sign “Captain.”','Busca el refugio con el letrero “Capitán”.')},
  paint(q,r){ground(q,this.len,'#1b2019',r);for(const y of[9,15,21])wire(q,[[0,y],[50,y+2],[110,y-1],[170,y+2],[210,y]],r);
   for(let i=0;i<26;i++){const x=r()*this.len,y=r()<.6?4+r()*20:66+r()*26;if(!near(x,y,this.polys,12)&&!D4.some(d=>hyp(x-d[1][0],y-70)<13))crater(q,x,y,1.3+r()*3,r)}
@@ -407,9 +407,12 @@ const S4={len:210,seed:51,start:[5,52],path:sample([...M4.slice(0,17),[188,46],C
   title(q,8,34,NAMES[3]);note(q,6,45,L('From the town','Del pueblo'),'left',2.6);note(q,105,5.5,L('No man’s land','Tierra de nadie'),'center',2.6)},
  update(dt){[0,1].forEach(i=>{const e=D4[i][1];if(hyp(P.x-e[0],P.y-e[1])<5.5&&this.wrong!==i){this.wrong=i;miss('This is not the captain’s dugout. Read the signs.','Este no es el refugio del capitán. Lee los letreros.')}});if(this.wrong>=0&&P.y<50)this.wrong=-1;
   /* pressure while the player reads the signs: shells come down out in no man's land, never in the trench. Fewer after two misses; none near the ending. */
-  if(!this.heard&&P.x<108){this.pt-=dt;if(this.pt<=0){this.pt=misses>=2?rnd(9,12):rnd(4,6.5);sfx('whistle',.45);shell(cl(P.x+rnd(-22,26),10,200),rnd(7,18),.9,false)}}
-  if(!this.heard&&P.x>124)this.hear();act=hyp(P.x-CAP[0],P.y-CAP[1])<6;if(act&&msg&&!this.told){this.told=1;msg=null}},
+  /* the hold: nothing may light the ground near the "no flash" lesson. New shells stop well before the spot; the boom waits until the sky has been dark for 2 s; nothing else is fired until the message is gone (see hush()). */
+  this.q=shells.length||mg||trc.length||bursts.some(b=>b.t<1.2)?0:this.q+dt;
+  if(!this.heard&&P.x<96){this.pt-=dt;if(this.pt<=0){this.pt=misses>=2?rnd(9,12):rnd(4,6.5);sfx('whistle',.45);shell(cl(P.x+rnd(-22,26),10,200),rnd(7,18),.9,false)}}
+  if(!this.heard&&P.x>124&&this.q>=2)this.hear();act=hyp(P.x-CAP[0],P.y-CAP[1])<6;if(act&&msg&&!this.told){this.told=1;msg=null}},
  /* the lesson: a boom with no flash. A moment later the shell comes down out in no man's land, well away from the trench. */
+ hush(){return this.heard?!!msg:P.x>=84},
  hear(){this.heard=true;sfx('boom_near',.95);boomText();shake=.3;say('Boom! But you saw no flash. Where is that gun?','¡Bum! Pero no viste ningún destello. ¿Dónde está ese cañón?',6.5,'warn');const x=cl(P.x+16,24,196);later(.7,()=>{sfx('whistle',.6);shell(x,13,.9,false)})},
  dyn(q){man(q,191.5,68,-2.2,0,1.25,true)},post(q){arrows(q,this.path)}};
 const ST=[S1,S2,S3,S4];
@@ -449,7 +452,7 @@ function update(dt){clock+=dt;if(flash){flash.a-=dt/.8;if(flash.a<=0)flash=null}
  if(moved)P.w+=dt;if(moved!==P.moving){P.moving=moved;moved?on('rsteps',si===2?'steps':'mud',.5):off('rsteps')}
  st.update(dt,want);if(ph!=='play')return;
  /* far-off machine guns, only for mood: a burst every 6 to 18 s, quieter in the town, never during a flash-to-boom count. Nobody is the target. */
- mgT-=dt;if(mgT<=0){const c=si===1?st.c:null;if(c&&(c.ph==='count'||st.x2||(c.ph==='idle'&&c.t<1.8&&!(c.safe&&st.legit>0))))mgT=1;else{mgT=rnd(6,18);const mid=Math.random()<.22;sfx(mid?'mg_mid':'mg_far',(si===2?.2:.42)*(calm?.5:1));
+ mgT-=dt;if(mgT<=0){const c=si===1?st.c:null;if(si===3&&st.hush())mgT=1;else if(c&&(c.ph==='count'||st.x2||(c.ph==='idle'&&c.t<1.8&&!(c.safe&&st.legit>0))))mgT=1;else{mgT=rnd(6,18);const mid=Math.random()<.22;sfx(mid?'mg_mid':'mg_far',(si===2?.2:.42)*(calm?.5:1));
    if(!calm){const vw=W/sc,lf=Math.random()<.5;mg={t:0,d:mid?1.6:.9,x:lf?.04:.96};if((si===1||si===3)&&P.y>32&&Math.random()<.5){const dir=lf?1:-1,y0=rnd(8,13),sl=rnd(-.03,.05);for(let i=0;i<(mid?9:6);i++)trc.push({t:-i*.085-rnd(0,.03),x:lf?cam-8:cam+vw+8,y:y0,vx:dir*rnd(150,170),vy:sl*160})}}}}
  if(mg){mg.t+=dt;if(mg.t>=mg.d)mg=null}for(let i=trc.length-1;i>=0;i--){const t=trc[i];t.t+=dt;if(t.t>0){t.x+=t.vx*dt;t.y+=t.vy*dt}if(t.t>2.2)trc.splice(i,1)}
  const ct=camTarget();cam=calm?ct:cam+(ct-cam)*Math.min(1,dt*7)}
@@ -493,12 +496,12 @@ $('#rskip').onclick=skip;$('#rback').onclick=back;$('#ract').onclick=give;new Re
 
 const api={
  start(){box.hidden=false;ph='title';sync.k='';capNow=banNow=tNow=ordNow=saidNow='\u0001';si=0;st=S1;layer=null;fxClear();jobs=[];sky=null;flash=null;msg=null;act=false;hint=false;hold=0;tween=null;bot=false;P.x=S1.start[0];P.y=S1.start[1];P.a=0;P.crouch=0;P.moving=false;S1.init();T=0;fade=0;intro=0;
-  $('#rskip').textContent=L('Skip this part','Saltar esta parte');$('#rback').textContent=L('Back to the last big lamp','Volver a la última lámpara grande');$('#ract').textContent=L('Give the message','Entregar el mensaje');cv.setAttribute('aria-label',L('Game map. Move the runner with the arrow keys.','Mapa del juego. Mueve al mensajero con las flechas.'));size();cam=camTarget();card(false);sync();render();if(!TEST)kick()},
+  $('#rskip').textContent=L('Skip this part','Saltar esta parte');$('#rback').textContent=L('Back to the last big lamp','Volver a la lámpara');$('#ract').textContent=L('Give the message','Entregar el mensaje');cv.setAttribute('aria-label',L('Game map. Move the runner with the arrow keys.','Mapa del juego. Mueve al mensajero con las flechas.'));size();cam=camTarget();card(false);sync();render();if(!TEST)kick()},
  stop(){if(ph==='off')return;ph='off';box.hidden=true;hush();jobs=[];keys.clear();ptr=null;if(raf){cancelAnimationFrame(raf);raf=0}},
  tick,
  /* for tests: read the state, let the page play itself, or steer with real keys toward tx,ty */
  info(){const tg=st?(st.aim?st.aim():st.path[Math.min(st.path.length-1,prog+3)]):[0,0];return{ph,si,x:P.x,y:P.y,tx:tg[0],ty:tg[1],go:!!(st&&ph==='play'&&st.go()&&hold<=0&&!tween),act,misses,hint,t:T,skipped,cap:$('#rc').textContent,
-  cp:st&&(st.cp||st.cpi)||0,orders:$('#rord').textContent,said:$('#rsaid').textContent,ban:$('#rban').hidden?'':$('#rban').textContent,hid:!!(st&&st.hid&&st.hid()),maxMeter:S3.maxM||0,heard:S3.heardN||0,log:S3.log||[],loops:Object.keys(VOL).join(),calm,drawn:!(BG[si].ok&&Math.abs(BG[si].naturalWidth/BG[si].naturalHeight-(st?st.len:0)/100)<.03),ger:!!GER.ok,fx:{alive,smoke:sm.filter(p=>p.on).length,bursts:bursts.length,craters:decN}}},
+  cp:st&&(st.cp||st.cpi)||0,orders:$('#rord').textContent,said:$('#rsaid').textContent,ban:$('#rban').hidden?'':$('#rban').textContent,hid:!!(st&&st.hid&&st.hid()),maxMeter:S3.maxM||0,heard:S3.heardN||0,log:S3.log||[],loops:Object.keys(VOL).join(),calm,drawn:!(BG[si].ok&&Math.abs(BG[si].naturalWidth/BG[si].naturalHeight-(st?st.len:0)/100)<.03),ger:!!GER.ok,fx:{alive,smoke:sm.filter(p=>p.on).length,bursts:bursts.length,lit:bursts.filter(b=>b.t<1.2).length,shells:shells.length,mg:!!mg||trc.length>0,craters:decN}}},
  bot(v){bot=!!v},skip,back,
  /* the patrol's fairness check, a shell on demand, a jump to a spot, and the cost of a frame (update + draw, in ms) */
  _x:{mk:mkGuards,LEG,gat,sees,inHide,crossOk,S1,S2,S3,S4,mg(){mgT=0;const r=Math.random;Math.random=()=>.3;update(.001);Math.random=r}},fair,fire(x,y,far,d=.6){shell(x,y,d,far);return true},put(x,y){P.x=x;P.y=y;tween=null;cam=camTarget()},

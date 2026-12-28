@@ -13,7 +13,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px}
 #read{position:absolute;z-index:4;left:12px;top:12px;background:var(--navy);color:#fff;padding:5px 12px;border-radius:3px;font-weight:600;font-variant-numeric:tabular-nums}#read:empty{display:none}
 #tag{position:absolute;z-index:4;left:12px;bottom:10px;background:#ffffffe0;padding:2px 8px;border-radius:3px;font-size:13px}
 #insl{position:absolute;z-index:3;right:10px;text-align:center;font-size:13px;font-weight:600;color:#fff;pointer-events:none;line-height:1.2;padding:4px}
-#labs .lb{position:absolute;left:0;top:0;background:#ffffffeb;padding:1px 8px;border-radius:3px;font-size:13.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:background .2s}#labs .rul{background:none;color:#fff;text-shadow:0 1px 3px #0a1a2a,0 0 2px #0a1a2a;border-top:1px solid #ffffff99;border-radius:0}#labs .hot{background:var(--sig)}#labs .dead{background:var(--rust);color:#fff}
+#labs .lb{position:absolute;left:0;top:0;background:#ffffffeb;padding:1px 8px;border-radius:3px;font-size:13.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:background .2s}#labs .rul{background:#0f1a2d99;color:#fff;text-shadow:0 1px 3px #0a1a2a,0 0 2px #0a1a2a;border-top:1px solid #ffffff99;border-radius:0}#labs .hot{background:var(--sig)}#labs .dead{background:var(--rust);color:#fff}
 .side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}#panel{flex:1;overflow:auto;padding:16px 20px 20px}
 #panel h2{font:400 28px/1.15 'Goudy Bookletter',Georgia,serif;margin:0 0 10px;color:var(--navy);text-wrap:balance}#panel p{margin:0 0 10px}.dayk{font-weight:700;color:var(--rust)}.big{font-size:21px;font-weight:600}
 .ct{display:block;margin:0 0 12px}.ct>span{display:block;font-weight:600;margin-bottom:3px}.ct b{color:var(--rust);font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:30px;accent-color:var(--rust);margin:0}
@@ -50,4 +50,6 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px}
 .row button[aria-disabled=true]{opacity:.45;cursor:default}
 input[type=range]{height:44px}.tog{min-height:44px}.seg button{min-height:44px}
 @media(prefers-reduced-motion:reduce){#peri .dn{transition:none}}
-@media(max-width:860px){#peri{top:50px;width:92px}#peri span{font-size:11.5px}}
+@media(max-width:860px){#tag{background:#fff}#peri.deep{opacity:0}#peri{transition:opacity .3s;top:auto;bottom:58px;right:8px;width:auto;max-width:calc(100% - 96px);display:flex;flex-direction:row-reverse;align-items:center;gap:6px;text-align:left}#peri svg{width:72px;flex:none}#peri span{font-size:11.5px;margin-top:0;max-width:128px}}
+/* accessibility: people who ask for less motion get no CSS animation, transition or smooth scrolling */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
