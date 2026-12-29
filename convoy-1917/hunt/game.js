@@ -20,14 +20,17 @@
   function sqName(s) { return COLS[s[0]] + (s[1] + 1); }
 
   /* ---------- sound ---------- */
-  var ac = null, master = null, BUF = {}, on = true;
+  var ac = null, master = null, BUF = {}, on = true, held = false;
+  /* the game's sounds wait (silent) while a narration clip is being read; they come back when the reading stops */
+  function level() { return held ? 0 : .9; }
+  function vol() { if (!master) return; try { var t = ac.currentTime; master.gain.cancelScheduledValues(t); if (held) master.gain.setValueAtTime(0, t); else master.gain.setTargetAtTime(.9, t, .04); } catch (e) { master.gain.value = level(); } }
   try { on = localStorage.getItem('hx_snd') !== '0'; } catch (e) {}
   var FILES = { prop: 'prop.wav', own: 'own.wav', tick: 'tick.mp3', good: 'good.mp3', bad: 'bad.mp3', clunk: 'clunk.mp3' };
   function audio() {
     if (!on) return null;
     if (!ac) {
       try {
-        ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
+        ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = level(); master.connect(ac.destination);
         Object.keys(FILES).forEach(function (n) {
           fetch('../sea/snd/' + FILES[n]).then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ac.decodeAudioData(b); }).then(function (b) { BUF[n] = b; loops.forEach(function (l) { l.arm(); }); }).catch(function () {});
         });
@@ -59,6 +62,7 @@
     on = v; try { localStorage.setItem('hx_snd', v ? '1' : '0'); } catch (e) {}
     $$('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', v); b.textContent = v ? T('Sound: on', 'Sonido: activado') : T('Sound: off', 'Sonido: apagado'); });
     if (!v) { quiet(); if (live && live.silence) live.silence(); } else { audio(); if (live && live.resound) live.resound(); }
+    if (A && A.sound) A.sound(v);
   }
 
   /* ---------- shared pieces ---------- */
@@ -103,7 +107,7 @@
     var det = a * d - b * b; if (Math.abs(det) < 1e-6) return null;
     return [(e * d - b * f) / det, (a * f - b * e) / det];
   }
-  function done(k, how) { A.set('g_' + k, how); A.changed(); }
+  function done(k, how) { A.set('g_' + k, how); A.changed(); if (A.done) A.done(k, how); }
   function skipBtn(k) { return '<button type="button" class="btn sm gm-skip" data-skip="' + k + '">' + T('Skip this part', 'Saltar esta parte') + '</button>'; }
 
   /* =====================================================================
@@ -420,6 +424,11 @@
       if (!built[k]) built[k] = MAKE[k](el);
       live = built[k]; if (live.start) live.start();
     },
+    /* narration: hold(true) silences the game's sounds while a clip is read; sound() is the Sound on/off choice */
+    hold: function (v) { v = !!v; if (v === held) return; held = v; vol(); },
+    sound: function () { return on; },
+    soundOn: function () { if (!on) sndSet(true); },
+    snd: function () { return { on: on, held: held, gain: master ? master.gain.value : null, state: ac ? ac.state : '', loops: loops.filter(function (l) { return l.s; }).length }; },
     test: function (k) { return built[k] && built[k].test(); }
   };
 })();

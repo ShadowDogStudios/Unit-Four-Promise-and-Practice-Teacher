@@ -1,4 +1,4 @@
-/* Listen for the U-boat. Unit 4 deep dive and game (Chapter 4, next to Convoy 1917).
+/* Listen for the U-boat. Unit 4 deep dive and game (Chapter 5, next to Convoy 1917).
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
@@ -25,12 +25,19 @@
     document.title = C.title + ' — Promise & Practice';
   }
 
+  var NR = null;
   var ST = C.stations, N = ST.length, TOTAL = 12, L = 'ABCD';
   var SECS = [['cover', T('Start', 'Inicio')]].concat(ST.map(function (s) { return [s.id, s.nav]; })).concat([['finish', T('Finish', 'Final')]]);
   var GAMES = { ear: 1, fix: 1, echo: 1, hunt: 1 };
   var PAPER = R0 + 'assignments/paper/u4_sub_hunt_paper' + (ES ? '-es' : '');
+  /* narration clips: every narrated element carries data-nw="NN"; one recording per number (audio/u4_hunt_NN.mp3).
+     nc() starts the next clip; nw() marks an element as part of the clip that is open. */
   var ncN = 0;
-  function nw() { ncN++; return ' data-nw="' + (ncN < 10 ? '0' : '') + ncN + '"'; }
+  function nc() { ncN++; return ''; }
+  function ncode() { return (ncN < 10 ? '0' : '') + ncN; }
+  function nw() { return ' data-nw="' + ncode() + '"'; }
+  /* a Listen button for the clip that is open; its label is drawn by CSS from data-t, so it adds no text to the highlighter's zones */
+  function lis(what) { return '<button type="button" class="nb-l no-print" data-nl="' + ncode() + '" aria-label="' + T('Listen: ', 'Escuchar: ') + esc(what) + '" data-t="' + T('Listen', 'Escuchar') + '" hidden></button>'; }
 
   function fig(k, cls, note) {
     var m = S.img[k]; if (!m) return '';
@@ -77,9 +84,9 @@
   function dis(s) { return s.dis ? '<p class="dis"' + nw() + '>' + esc(s.dis) + '</p>' : ''; }
   function head(si) {
     var s = ST[si];
-    return '<header class="bt-hd"><p class="bt-part">' + T('Station ', 'Estación ') + (si + 1) + T(' of ', ' de ') + N + '</p><h2 id="h-' + s.id + '"' + nw() + '>' + esc(s.h) + '</h2><p class="bt-dq"' + nw() + '>' + esc(s.dq) + '</p></header>';
+    return '<header class="bt-hd"><p class="bt-part">' + T('Station ', 'Estación ') + (si + 1) + T(' of ', ' de ') + N + '</p><h2 id="h-' + s.id + '"' + nw() + '>' + esc(s.h) + '</h2><p class="bt-dq"' + nw() + '>' + esc(s.dq) + '</p>' + lis(s.h) + '</header>';
   }
-  function open(si, cls) { var s = ST[si]; return '<section class="slide bt-sec ' + (cls || '') + '" id="s-' + s.id + '" data-sec="' + s.id + '" aria-labelledby="h-' + s.id + '">' + head(si); }
+  function open(si, cls) { var s = ST[si]; nc(); return '<section class="slide bt-sec ' + (cls || '') + '" id="s-' + s.id + '" data-sec="' + s.id + '" aria-labelledby="h-' + s.id + '">' + head(si); }
   function close(si) { return sources(si) + checks(si) + writes(si) + pager(si + 1) + '</section>'; }
   function gameSlot(k) {
     return '<section class="gm-wrap no-print" aria-label="' + T('Game', 'Juego') + '"><div data-game="' + k + '"><p class="gm-wait">' + T('The game opens here.', 'El juego se abre aquí.') + '</p></div>' +
@@ -89,10 +96,10 @@
 
   /* ---------- cover ---------- */
   function cover() {
-    var c = nw();
+    nc(); var c = nw();
     return '<section class="slide bt-sec bt-cover" id="s-cover" data-sec="cover" aria-labelledby="cv-h">' +
-      '<div class="cv-grid"><div class="cv-txt"><p class="cv-kick">' + T('Unit 4 deep dive and game · Chapter 4', 'Unidad 4, a fondo y juego · Capítulo 4') + '</p>' +
-      '<h1 id="cv-h"' + c + '>' + esc(C.title) + '</h1><p class="cv-deck"' + c + '>' + esc(C.deck) + '</p>' +
+      '<div class="cv-grid"><div class="cv-txt"><p class="cv-kick">' + T('Unit 4 deep dive and game · Chapter 5', 'Unidad 4, a fondo y juego · Capítulo 5') + '</p>' +
+      '<h1 id="cv-h"' + c + '>' + esc(C.title) + '</h1><p class="cv-deck"' + c + '>' + esc(C.deck) + '</p>' + lis(C.title) +
       '<div data-hl="hx-cover"><p class="cv-lede"' + c + '>' + esc(C.opening) + '</p></div>' +
       '<div class="cv-q"><p class="cv-ql">' + T('The question', 'La pregunta') + '</p><p class="cv-qq"' + c + '>' + esc(C.question) + '</p></div>' +
       '<p class="dis cv-sonar"' + c + '>' + esc(C.sonar) + '</p>' +
@@ -109,7 +116,7 @@
   function gameSec(si) {
     var s = ST[si];
     return open(si, 'hx-game hx-' + s.id) + '<div class="cols" data-hl="hx-' + s.id + '">' + blocks(s) + '</div>' + dis(s) + gameSlot(s.id) +
-      (s.after ? '<div class="cols hx-after" data-hl="hx-' + s.id + '-b">' + s.after.map(block).join('') + '</div>' : '') +
+      (s.after || s.learn ? nc() + lis(s.after ? s.after[0].h : T('What you learned', 'Lo que aprendiste')) : '') + (s.after ? '<div class="cols hx-after" data-hl="hx-' + s.id + '-b">' + s.after.map(block).join('') + '</div>' : '') +
       (s.learn ? '<p class="dis hx-learn"' + nw() + '>' + esc(s.learn) + '</p>' : '') + close(si);
   }
   function sourceSec(si) {
@@ -120,9 +127,9 @@
       '<p class="hist"' + nw() + '>' + esc(s.hist) + '</p></div></div>' + close(si);
   }
   function viewsSec(si) {
-    var s = ST[si];
-    var cases = '<section class="cases" aria-labelledby="cs-h"><h3 id="cs-h">' + esc(s.casesH) + '</h3><div class="cases-2" data-hl="hx-cases">' + s.cases.map(function (c, i) { var k = nw(); return '<div class="case case-' + i + '"><h4' + k + '>' + esc(c.h) + '</h4><ul>' + c.p.map(function (p) { return '<li' + k + '>' + esc(p) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></section>';
-    return open(si, 'hx-views') + '<div class="cols one" data-hl="hx-' + s.id + '">' + blocks(s) + '</div>' + cases + close(si);
+    var s = ST[si], top = open(si, 'hx-views') + '<div class="cols one" data-hl="hx-' + s.id + '">' + blocks(s) + '</div>';
+    var cases = '<section class="cases" aria-labelledby="cs-h"><h3 id="cs-h">' + esc(s.casesH) + '</h3><div class="cases-2" data-hl="hx-cases">' + s.cases.map(function (c, i) { nc(); var k = nw(); return '<div class="case case-' + i + '"><h4' + k + '>' + esc(c.h) + '</h4><ul>' + c.p.map(function (p) { return '<li' + k + '>' + esc(p) + '</li>'; }).join('') + '</ul>' + lis(c.h) + '</div>'; }).join('') + '</div></section>';
+    return top + cases + close(si);
   }
 
   /* ---------- finish ---------- */
@@ -162,7 +169,11 @@
   if (window.HUNT_GAME) window.HUNT_GAME.init({
     ES: ES, REDUCE: REDUCE, sndNote: C.sndNote, learn: ST[1].learn,
     set: setField, get: val, changed: function () { prog(); },
-    skipped: function (k) { var p = $('#skip-' + k); p.textContent = SKIPS[k]; p.hidden = false; p.focus(); prog(); }
+    skipped: function (k) { var p = $('#skip-' + k); p.textContent = SKIPS[k]; p.hidden = false; p.focus(); prog(); },
+    /* a stage was finished or skipped: the reading under the game may start */
+    done: function (k) { if (NR) NR.after(k); },
+    /* Sound: off also silences the narration */
+    sound: function (v) { if (!v && NR) NR.stop(); }
   });
 
   /* ---------- moving between stations ---------- */
@@ -275,5 +286,201 @@
   form.addEventListener('restored', restored);
   form.addEventListener('reset', function () { $$('input[type=hidden]', form).forEach(function (h) { h.value = ''; }); $$('.gm-skipnote', form).forEach(function (p) { p.hidden = true; }); setTimeout(restored, 0); });
   prog();
+
+  /* ---------- narration: one recording per station (and per panel group under a game); words light up as they are spoken.
+     Recorded English only. Spanish keeps the hub's device-voice Read aloud unless Spanish recordings
+     (audio/u4_hunt_NN_es.mp3 and "es" timings in audio/narr.json) are added later.
+     Shares the hub's saved choices: sds_auto_narr and sds_read_rate.
+     This is a game page: the game's sounds wait while a clip is being read (HUNT_GAME.hold), any game action stops
+     the reading, and the game's "Sound: off" also silences the narration. ---------- */
+  NR = (function () {
+    var G = window.HUNT_GAME, TM = null, au = new Audio(), q = [], qi = -1, mode = '', armed = false, follow = true, toks = [], tms = [], wi = -1, gap = 0, wait = 0, loaded = false;
+    var soon = false, upause = false, hub = false, hubT = 0, said = {};
+    var HL = !!(window.CSS && CSS.highlights && window.Highlight), syn = window.speechSynthesis;
+    au.preload = 'auto';
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function autoOn() { return ls('sds_auto_narr') !== 'off'; }
+    function rate() { return parseFloat(ls('sds_read_rate') || '1') || 1; }
+    function sndOn() { return !G || !G.sound || G.sound(); }
+    var booting = !!window.fetch && autoOn() && sndOn();
+    /* the game's sounds stay silent while a clip is being read, is about to start, or the device voice is reading */
+    function hold() { if (G && G.hold) G.hold(booting || soon || hub || (mode === 'rec' && !upause)); }
+    function has(c) { return !!(TM && TM[c]); }
+    function file(c) { return 'audio/u4_hunt_' + c + (ES ? '_es' : '') + '.mp3'; }
+    function els(c) { return $$('[data-nw="' + c + '"]', root); }
+    function shown(el) { return !!(el && el.getClientRects().length); }
+    /* 0 = above the game on this station, 1 = under it */
+    function side(c) { var s = $('.bt-sec.on', root), g = s && $('.gm-wrap', s), e = els(c)[0]; return g && e && (g.compareDocumentPosition(e) & 4) ? 1 : 0; }
+    /* the clips of the station that is open now, in page order */
+    function clips() {
+      var seen = {}, out = [];
+      $$('.bt-sec.on [data-nw]', root).forEach(function (el) { var c = el.getAttribute('data-nw'); if (!seen[c] && has(c) && shown(el)) { seen[c] = 1; out.push(c); } });
+      return out;
+    }
+    function words(c) {
+      var out = [];
+      els(c).forEach(function (el) {
+        var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n, text = '', re = /\S+/g, m;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(function (x) { text += x.nodeValue; });
+        while ((m = re.exec(text))) out.push({ el: el, nodes: nodes, at: m.index, len: m[0].length });
+      });
+      return out;
+    }
+    function range(w) {
+      var pos = 0, r = document.createRange(), set = false;
+      for (var i = 0; i < w.nodes.length; i++) {
+        var n = w.nodes[i].nodeValue.length;
+        if (!set && w.at < pos + n) { r.setStart(w.nodes[i], w.at - pos); set = true; }
+        if (set && w.at + w.len <= pos + n) { r.setEnd(w.nodes[i], w.at + w.len - pos); return r; }
+        pos += n;
+      }
+      return null;
+    }
+    function clr() { wi = -1; if (HL) CSS.highlights.delete('hx-narr'); $$('.nw-now', root).forEach(function (e) { e.classList.remove('nw-now'); }); }
+    var bar = document.createElement('div');
+    bar.className = 'read-bar hx-nb no-print'; bar.hidden = true; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', T('Narration controls', 'Controles de la narración'));
+    bar.innerHTML = '<span class="rb-t">' + T('Narration', 'Narración') + '</span><button type="button" class="btn" data-n="pause"></button><button type="button" class="btn" data-n="stop">' + T('Stop', 'Parar') + '</button>' +
+      '<label>' + T('Speed', 'Velocidad') + ' <select data-n="rate"><option value="0.8">' + T('Slow', 'Lenta') + '</option><option value="1">Normal</option><option value="1.2">' + T('Fast', 'Rápida') + '</option></select></label>';
+    document.body.appendChild(bar);
+    var autoB = document.createElement('button'); autoB.type = 'button'; autoB.className = 'btn hx-auto no-print'; autoB.hidden = true;
+    function sync() {
+      bar.hidden = !mode;
+      $('[data-n="pause"]', bar).textContent = au.paused && mode ? T('Resume', 'Seguir') : T('Pause', 'Pausa');
+      var sel = $('select', bar), r = String(rate()); if (sel.value !== r) sel.value = r; if (sel.selectedIndex < 0) sel.value = '1';
+      autoB.textContent = autoOn() ? T('Auto narration: on', 'Narración automática: sí') : T('Auto narration: off', 'Narración automática: no');
+      autoB.setAttribute('aria-pressed', autoOn() ? 'true' : 'false');
+      var now = mode ? q[qi] : '';
+      $$('.nb-l', root).forEach(function (b) { var on = b.dataset.nl === now; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('data-t', on ? T('Stop', 'Parar') : T('Listen', 'Escuchar')); });
+      var rb = document.querySelector('.tools-dock [data-act="read"]'); if (rb && TM) rb.setAttribute('aria-pressed', mode ? 'true' : 'false');
+      hold();
+    }
+    function stop() { armed = false; clearTimeout(gap); clearTimeout(wait); soon = false; upause = false; mode = ''; q = []; qi = -1; try { au.pause(); } catch (e) {} clr(); sync(); }
+    function hubBar() { return document.querySelector('.read-bar:not(.hx-nb)'); }
+    function hubStop() { var hb = hubBar(), b = hb && !hb.hidden && hb.querySelector('[data-r="stop"]'); if (b) b.click(); }
+    function tick() {
+      if (mode !== 'rec') return;
+      var t = au.currentTime + 0.04, k = -1;
+      for (var j = 0; j < tms.length; j++) { if (tms[j] !== null && tms[j] <= t) k = j; else if (tms[j] !== null) break; }
+      if (k !== wi && k >= 0 && toks.length === tms.length) {
+        wi = k; var w = toks[k];
+        if (!w.el.classList.contains('nw-now')) { $$('.nw-now', root).forEach(function (e) { e.classList.remove('nw-now'); }); w.el.classList.add('nw-now'); }
+        var r = range(w);
+        if (r) {
+          if (HL) CSS.highlights.set('hx-narr', new Highlight(r));
+          var b = r.getBoundingClientRect();
+          if (follow && (b.height || b.width) && (b.bottom > innerHeight - 120 || b.top < 70)) window.scrollTo({ top: window.scrollY + b.top - innerHeight * 0.35, behavior: REDUCE ? 'auto' : 'smooth' });
+        }
+      }
+      if (!au.paused) requestAnimationFrame(tick);
+    }
+    function play(auto) {
+      var c = q[qi]; if (!c) { stop(); return; }
+      var first = els(c)[0];
+      if (!has(c) || !shown(first)) { stop(); return; }
+      hubStop(); try { syn && syn.cancel(); } catch (e) {}
+      toks = words(c); tms = TM[c]; clr();
+      var src = file(c); if (au.getAttribute('src') !== src) au.setAttribute('src', src); else { try { au.currentTime = 0; } catch (e) {} }
+      au.playbackRate = rate();
+      soon = true; hold();
+      var p = au.play(), mine = c;
+      var ok = function () { if (q[qi] !== mine) return; armed = false; soon = false; mode = 'rec'; sync(); requestAnimationFrame(tick); };
+      var no = function (e) {
+        if (q[qi] !== mine) return;
+        if (e && e.name === 'NotAllowedError' && auto) { var keep = q.slice(); stop(); q = keep; qi = 0; armed = true; return; }
+        if (e && e.name === 'AbortError') return;
+        stop(); if (!auto) hubRead();
+      };
+      if (p && p.then) p.then(ok, no); else ok();
+    }
+    /* the hub's own device-voice reader (used when a recording cannot be played) */
+    function hubRead() { var rb = document.querySelector('.tools-dock [data-act="read"]'); if (rb && rb.onclick) rb.onclick(); }
+    /* from: start at this clip. all: read past the game too (the dock's Read aloud). Otherwise the reading stays on its own side of the game. */
+    function start(from, auto, all) {
+      stop(); if (!TM || document.documentElement.classList.contains('locked')) return false;
+      var list = clips(); if (from) { var i = list.indexOf(from); if (i < 0) return false; list = list.slice(i); }
+      if (!list.length) return false;
+      if (!all) { var sd = side(list[0]); list = list.filter(function (c) { return side(c) === sd; }); }
+      if (!sndOn()) { if (auto) return false; if (G && G.soundOn) G.soundOn(); }
+      q = list; qi = 0; if (!auto) follow = true; play(!!auto); return true;
+    }
+    function open() {
+      stop(); follow = true;
+      if (TM && autoOn() && sndOn() && clips().length) { soon = true; hold(); wait = setTimeout(function () { if (!mode && !armed && autoOn()) { if (!start(null, true)) { soon = false; hold(); } } else { soon = false; hold(); } }, 250); }
+    }
+    /* a game stage was finished or skipped: read what is under the game, once */
+    function after(k) {
+      if (said[k] || !TM || !autoOn() || !sndOn() || cur !== k) return;
+      var list = clips().filter(function (c) { return side(c) === 1; }); if (!list.length) return;
+      said[k] = 1; stop();
+      wait = setTimeout(function () { if (cur === k && !mode && autoOn()) start(list[0], true); }, 1100);
+    }
+    au.addEventListener('ended', function () {
+      if (mode !== 'rec') return; clr();
+      if (qi + 1 < q.length) { gap = setTimeout(function () { if (mode === 'rec') { qi++; play(false); } }, 450); } else stop();
+    });
+    au.addEventListener('error', function () { if (mode || q.length) { var m = mode; stop(); if (m) hubRead(); } });
+    au.addEventListener('play', sync); au.addEventListener('pause', sync);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-n]'); if (!b || !mode) return;
+      if (b.dataset.n === 'stop') stop();
+      if (b.dataset.n === 'pause') { if (au.paused) { upause = false; var p = au.play(); if (p && p.catch) p.catch(function () {}); requestAnimationFrame(tick); } else { upause = true; au.pause(); } sync(); }
+    });
+    $('select', bar).addEventListener('change', function (e) { ls('sds_read_rate', e.target.value); au.playbackRate = rate(); });
+    autoB.addEventListener('click', function () { ls('sds_auto_narr', autoOn() ? 'off' : 'on'); sync(); if (autoOn()) start(null, false); else stop(); });
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('.nb-l'); if (!b) return;
+      if (mode && q[qi] === b.dataset.nl) stop(); else start(b.dataset.nl, false);
+    });
+    /* the dock's Read aloud button plays the recordings on this page when there are any */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.tools-dock [data-act="read"]'); if (!b || !TM) return;
+      if (mode || armed) { e.stopPropagation(); e.preventDefault(); stop(); return; }
+      if (clips().length) { e.stopPropagation(); e.preventDefault(); start(null, false, true); }
+    }, true);
+    /* held back by the browser until the first click or key press */
+    ['pointerup', 'keyup'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (!armed) return; var t = e.target;
+        if (t.closest && t.closest('a,button,.read-bar,.tools-dock,.notes-panel,.langbar,input,textarea,select,.mcq,.gm-wrap,.bt-stubs,.bt-pg')) return;
+        var keep = q[0]; armed = false; if (autoOn()) start(keep, true);
+      });
+    });
+    /* stop when the student starts to work: any game action, an answer, a written answer */
+    var WORK = '.gm-wrap,.mcq';
+    function work(e) { if (!(e.target.closest && e.target.closest(WORK))) return; if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return; if (mode || armed || soon) stop(); if (hub) hubStop(); }
+    ['pointerdown', 'keydown', 'input', 'change'].forEach(function (ev) { document.addEventListener(ev, work, true); });
+    document.addEventListener('focusin', function (e) { if ((mode || armed) && e.target.matches && e.target.matches('input,textarea,select') && !e.target.closest('.read-bar,.gm-wrap')) stop(); });
+    ['wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, function () { follow = false; }, { passive: true }); });
+    document.addEventListener('sds:slide', open);
+    /* the device voice (Spanish, or a recording that would not play): this page's recording stops, and the game's sounds wait for it too */
+    document.addEventListener('sds:readstart', function () {
+      stop(); hub = true; hold(); clearInterval(hubT);
+      hubT = setInterval(function () { var hb = hubBar(); if (!hb || hb.hidden) { hub = false; clearInterval(hubT); hold(); } }, 400);
+    });
+    document.addEventListener('sds:readstop', function () { hub = false; clearInterval(hubT); hold(); });
+    window.addEventListener('pagehide', stop);
+    function ready() {
+      if (!TM) return; loaded = true;
+      $$('.nb-l', root).forEach(function (b) { b.hidden = !has(b.dataset.nl); });
+      autoB.hidden = false; var dk = document.querySelector('.tools-dock'), rb = dk && dk.querySelector('[data-act="read"]');
+      if (dk) dk.insertBefore(autoB, rb ? rb.nextSibling : dk.firstChild); else { autoB.classList.add('fixed'); document.body.appendChild(autoB); }
+      sync();
+      if (!document.documentElement.classList.contains('locked')) open();
+      else { var mo = new MutationObserver(function () { if (!document.documentElement.classList.contains('locked')) { mo.disconnect(); open(); } }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
+    }
+    function boot() {
+      var fin = function () { booting = false; hold(); };
+      if (!window.fetch) { fin(); return; }
+      fetch('audio/narr.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var t = j && j[LANG]; booting = false; if (t && Object.keys(t).length) { TM = t; ready(); } else hold();
+      }).catch(fin);
+    }
+    hold();
+    if (document.readyState === 'complete') setTimeout(boot, 0); else window.addEventListener('load', function () { setTimeout(boot, 0); });
+    setTimeout(function () { if (booting) { booting = false; hold(); } }, 6000);
+    return { au: au, clips: clips, words: words, start: start, stop: stop, after: after, st: function () { return { mode: mode, armed: armed, soon: soon, hub: hub, clip: mode || armed ? q[qi] : '', q: q.slice(), wi: wi, n: toks.length, t: tms.length, loaded: loaded, paused: au.paused, word: wi >= 0 && toks[wi] ? String(range(toks[wi])) : '' }; }, tm: function () { return TM; } };
+  })();
   go(location.hash.slice(1) || 'cover');
+  window.HUNT_APP = { go: go, narr: NR };
 })();
