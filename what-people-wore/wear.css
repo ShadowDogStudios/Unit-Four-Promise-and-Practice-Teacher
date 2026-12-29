@@ -70,3 +70,5 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 410px}
 /* narration */
 .nw{border-radius:2px;transition:background-color .12s}.nw.nl{background:#f6d77a;box-shadow:0 0 0 2px #f6d77a;color:#111}#cover .nw.nl{color:#111}@media(prefers-reduced-motion:reduce){.nw{transition:none}}
 #nb{position:fixed;z-index:40;right:14px;bottom:66px;background:var(--navy);color:#fff;border:1px solid #ffffff55;border-radius:4px;display:flex;align-items:center;gap:4px;padding:4px 10px 4px 4px;font-size:15px;box-shadow:0 2px 10px #0004}#nb[hidden]{display:none}#nb button{background:none;color:#fff;border:0;min-height:42px;padding:0 12px;font-weight:600;cursor:pointer;font-size:15px}#nb button:hover{background:#ffffff22}#nb select{width:auto;min-height:36px;margin:0 0 0 4px;padding:2px 6px;font-size:15px}#nb label{display:flex;align-items:center}@media(max-width:860px){#nb{left:50%;right:auto;transform:translateX(-50%);bottom:8px;white-space:nowrap}}
+/* the bicycle station */
+#bp button{padding:7px 11px;min-height:42px}@media(max-width:860px){#labs button.bkn{width:27px;height:27px;font-size:13px}}
