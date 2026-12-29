@@ -16,6 +16,7 @@
     main.addEventListener('click', function (e) {
       var b = e.target.closest('[data-t]'); if (!b) return; var a = b.getAttribute('data-t');
       if (a === 'print') window.print();
+      if (a === 'pwshow') ownerPw(b); if (a === 'pwhide') ownerPw(b, true);
       if (a === 'codecheck') { (async function () {
         var nm = main.querySelector('[data-cc-name]').value, code = main.querySelector('[data-cc-code]').value.trim().toUpperCase(), out = main.querySelector('[data-cc-out]');
         var m = code.match(/^([A-Z]+)-P(\d+)-(\d+)\/(\d+)(?:-Q([0-9A-F]+))?-([0-9A-F]{4})$/);
@@ -31,6 +32,21 @@
       if (a === 'nbclear' && confirm('Erase all of your slide notes on this device?')) { st(KQ, null); notebook(); }
       if (a === 'nbdl' && window.SDS) { var q = notes(); SDS.download('Unit 4 notebook.txt', q.map(function (n) { return n.pageTitle + (n.slide ? ' · slide ' + n.slide + ' (' + n.slideTitle + ')' : '') + '\n' + n.text + '\n'; }).join('\n'), 'text/plain'); }
     });
+  }
+  /* Owner's password list: locked a second time with the master password alone, so other teacher codes cannot open it. Never stored. */
+  async function ownerPw(b, hide) {
+    var box = document.getElementById('owner-pw'), inp = document.getElementById('opw'), msg = document.getElementById('opw-m'), list = document.getElementById('opw-list');
+    var showB = box.querySelector('[data-t="pwshow"]'), hideB = box.querySelector('[data-t="pwhide"]');
+    function set(open) { inp.hidden = showB.hidden = open; hideB.hidden = !open; }
+    if (hide) { list.innerHTML = ''; msg.textContent = ''; set(false); return; }
+    msg.textContent = 'Checking…';
+    try {
+      var d = JSON.parse(box.getAttribute('data-b')), u = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+      var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(inp.value.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveKey']);
+      var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u(d.s), iterations: 210000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      var o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u(d.i) }, k, u(d.c))));
+      list.innerHTML = o.h; inp.value = ''; msg.textContent = ''; set(true);
+    } catch (e) { msg.textContent = 'That is not the master password.'; }
   }
   function notes() { var all = {}; try { all = JSON.parse(st(KQ) || '{}'); } catch (e) {} return Object.keys(all).map(function (k) { return all[k]; }).sort(function (a, b) { return (a.page + ('00' + (a.slide || 0)).slice(-3)).localeCompare(b.page + ('00' + (b.slide || 0)).slice(-3)); }); }
   function notebook() {
@@ -51,7 +67,9 @@
     window.addEventListener('storage', function (e) { if (e.key === 'sds_u4_coach_now') { try { var d = JSON.parse(e.newValue); draw(d.page, d.slide); } catch (x) {} } });
   }
   function show(d) {
-    gate.hidden = true; main.innerHTML = d.h; bind(); notebook(); if (d.x) coachView(d.x);
+    gate.hidden = true; main.innerHTML = d.h; bind();
+    var op = document.getElementById('owner-pw');
+    if (op) { if (st('sds_u4_shared') === '1') op.remove(); else document.getElementById('opw').addEventListener('keydown', function (e) { if (e.key === 'Enter') op.querySelector('[data-t="pwshow"]').click(); }); } notebook(); if (d.x) coachView(d.x);
     if (location.hash && NAME !== 'coach-view') { var el = document.getElementById(location.hash.slice(1)); if (el) { if (el.tagName === 'DETAILS') el.open = true; setTimeout(function () { el.scrollIntoView(); }, 60); } }
   }
   function tryOpen() { return SDSTeacher.open(B).then(show); }

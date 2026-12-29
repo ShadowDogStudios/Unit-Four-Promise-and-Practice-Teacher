@@ -124,8 +124,8 @@
   /* verify(code): true only if the code decrypts the check blob. Stores the derived key on this device unless noStore. */
   async function verify(code, noStore) {
     var s; try { s = await derive(code); } catch (e) { return false; }
-    try { var d = await dec(s, CHECK); if (d && d.ok === 1) { if (!noStore) { mem = s; st(KS, s); } return true; } } catch (e) {}
-    for (var i = 0; i < WRAP.length; i++) { try { var w = await dec(s, WRAP[i]); if (w && w.ok === 1) { if (!noStore) { mem = w.k; st(KS, w.k); } return true; } } catch (e) {} }
+    try { var d = await dec(s, CHECK); if (d && d.ok === 1) { if (!noStore) { mem = s; st(KS, s); st('sds_u4_shared', null); } return true; } } catch (e) {}
+    for (var i = 0; i < WRAP.length; i++) { try { var w = await dec(s, WRAP[i]); if (w && w.ok === 1) { if (!noStore) { mem = w.k; st(KS, w.k); st('sds_u4_shared', '1'); } return true; } } catch (e) {} }
     return false;
   }
   async function remember(code) { if (!(await verify(code))) throw new Error('not the master key'); return true; }
