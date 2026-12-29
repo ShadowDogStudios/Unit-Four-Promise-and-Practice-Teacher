@@ -128,3 +128,24 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .hb-tl i{transition:background .15s,transform .2s ease}.hb-tl a:hover i{transform:translate3d(0,-2px,0)}
 @media(prefers-reduced-motion:reduce){[class^=hb-],[class^=hb-] *{transition:none!important}.hb-ch:hover,.hb-dive:hover,.hb-maps a:hover,.hb-r:hover,.hb-card:hover,.hb-feat:hover,.hb-8 li a:hover,.hb-tl a:hover i,.hb-ch img,.hb-dive img,.hb-card img,.hb-fimg img,.hb-maps a:focus-visible,.hb-r:focus-visible{transform:none!important}}
 @media(max-width:640px){.hb-maps ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* look, listen, play: three wings of picture tiles */
+.hb-wing{margin-top:46px}.hb-h+.hb-wing{margin-top:26px}
+.hb-wh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding-bottom:12px;border-bottom:3px double var(--gold);margin-bottom:18px}
+.hb-wh h3{margin:0;font:400 clamp(27px,2.6vw,34px)/1.1 var(--disp);color:var(--green)}.hb-wh p{margin:0;font:400 17px/1.4 var(--sans);color:var(--muted)}
+.hb-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hb-tile{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:box-shadow .2s ease,border-color .2s ease}
+.hb-pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#E3E7DF}.hb-pic img{width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 35%);display:block;transition:transform .45s ease}
+.hb-pic::after{content:"";position:absolute;inset:7px;border:1px solid #F4E7BFB3;pointer-events:none}
+.hb-chip{position:absolute;left:0;bottom:0;z-index:1;padding:4px 12px 4px 14px;background:var(--deep);color:#F0DFAE;font:600 14px/1.4 var(--sans)}
+.hb-tx{padding:13px 16px 16px}.hb-tile .hb-t{font:400 23px/1.15 var(--disp)}.hb-tile p{margin:6px 0 0;font:400 16px/1.42 var(--sans);color:var(--muted)}
+.hb-tile .hb-as{position:relative;z-index:1;width:fit-content}
+.hb-tile.f{grid-column:span 2;grid-row:span 2;background:var(--deep);border-color:var(--deep)}.hb-tile.f .hb-pic{flex:1 1 auto;aspect-ratio:auto;min-height:300px}.hb-tile.f .hb-pic img{position:absolute;inset:0}.hb-tile.f .hb-pic::after{inset:10px}
+.hb-tile.f .hb-chip{background:var(--rust);color:#fff;font-size:16px;padding:6px 18px}.hb-tile.f .hb-tx{padding:20px 24px 24px}.hb-tile.f .hb-t{color:#fff;font-size:clamp(28px,3vw,38px)}.hb-tile.f p{color:#CFDACF;font-size:18px;max-width:46ch}.hb-tile.f .hb-t:hover{color:#F0DFAE}
+.hb-tile.w{grid-column:span 2;flex-direction:row;min-height:176px}.hb-tile.w .hb-pic{flex:0 0 50%;aspect-ratio:auto}.hb-tile.w .hb-pic img{position:absolute;inset:0}.hb-tile.w .hb-tx{align-self:center}.hb-tile.w .hb-t{font-size:28px}
+.hb-tile:focus-within{outline:3px solid var(--rust);outline-offset:3px}.hb-tile .hb-t:focus-visible{outline:0}
+@media(hover:hover){.hb-tile:hover{border-color:var(--gold);box-shadow:0 16px 28px -18px rgba(30,38,32,.6)}.hb-tile:hover .hb-pic img{transform:scale(1.04)}}
+.hb-ref>ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}.hb-ref .hb-dive{border-bottom:0}.hb-lib .hb-th img{object-position:var(--fp,50% 50%)}
+.hb-crs{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}.hb-crs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;font:600 15px var(--sans);color:var(--rust)}.hb-crs ul{margin:0 0 8px;padding:0;list-style:none;columns:2;column-gap:36px}.hb-crs li{break-inside:avoid;margin:0 0 8px}.hb-crs small{font:400 13px/1.45 var(--sans);color:var(--muted)}
+@media(max-width:1000px){.hb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-ref>ul{grid-template-columns:minmax(0,1fr)}.hb-crs ul{columns:1}}
+@media(max-width:640px){.hb-tiles{gap:12px}.hb-tile .hb-t{font-size:20px}.hb-tx{padding:10px 12px 13px}.hb-tile p{font-size:15px}.hb-tile.f .hb-pic{min-height:210px}.hb-tile.f .hb-tx{padding:14px 16px 18px}.hb-tile.f p{font-size:16px}.hb-tile.w{flex-direction:column}.hb-tile.w .hb-pic{flex:none;aspect-ratio:16/9}.hb-tile.w .hb-t{font-size:24px}}

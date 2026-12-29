@@ -180,7 +180,7 @@
   var cur = null;
   function go(id, focus) {
     if (!SECS.some(function (s) { return s[0] === id; })) id = 'cover';
-    if (cur === id) return; cur = id;
+    if (cur === id) return; cur = id; document.dispatchEvent(new CustomEvent("sds:bgm",{detail:!GAMES[id]}));
     $$('.bt-sec', root).forEach(function (s) { s.classList.toggle('on', s.dataset.sec === id); });
     $$('.bt-stubs a', root).forEach(function (a) { if (a.dataset.go === id) { a.setAttribute('aria-current', 'step'); try { a.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} } else a.removeAttribute('aria-current'); });
     try { document.dispatchEvent(new CustomEvent('sds:slide')); } catch (e) {}

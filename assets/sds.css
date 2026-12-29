@@ -1207,3 +1207,5 @@ html:not(.is-master) [data-master]{display:none!important}
 .evr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 12px;margin-top:8px}
 .evr label{display:flex;gap:6px;align-items:center;min-height:32px;margin:0;min-width:0}.evr input{flex:0 0 auto;width:18px;min-width:0;margin:0}
 @media print{.ev{break-inside:avoid}}
+
+.btn[hidden]{display:none!important}
