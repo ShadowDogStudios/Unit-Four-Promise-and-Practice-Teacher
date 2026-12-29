@@ -107,6 +107,8 @@
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
+  /* WRAP: other teacher codes, each opening the same layer. Remove an entry to end that code. */
+  var WRAP = [{"i": "SxvbrHoeLY3IhHEp", "c": "LSm0b6+5czk4EXx2Bzv2TKLknt270CAtZldwK6AtcT/z5KY0Zp2ClLzlkaLrjk9HeSTciw/qG4GuGLT5mSjj8wkfb5mCTJC8frd1iD4M"}];
   var KS = 'sds_u4_tk2', SALT = 'Bae+ljwkbEhnBsvyfw9GhQ==', N = 210000, CHECK = {"i": "KFnep+Zaz3IYwVgK", "c": "KKl8KIHEv/2LLOwlbr10RI1yNRPrgzrKzw=="};
   function u8(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
@@ -121,7 +123,10 @@
   async function dec(s, blob) { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(blob.i) }, await imp(s), u8(blob.c)))); }
   /* verify(code): true only if the code decrypts the check blob. Stores the derived key on this device unless noStore. */
   async function verify(code, noStore) {
-    try { var s = await derive(code); var d = await dec(s, CHECK); if (!d || d.ok !== 1) return false; if (!noStore) { mem = s; st(KS, s); } return true; } catch (e) { return false; }
+    var s; try { s = await derive(code); } catch (e) { return false; }
+    try { var d = await dec(s, CHECK); if (d && d.ok === 1) { if (!noStore) { mem = s; st(KS, s); } return true; } } catch (e) {}
+    for (var i = 0; i < WRAP.length; i++) { try { var w = await dec(s, WRAP[i]); if (w && w.ok === 1) { if (!noStore) { mem = w.k; st(KS, w.k); } return true; } } catch (e) {} }
+    return false;
   }
   async function remember(code) { if (!(await verify(code))) throw new Error('not the master key'); return true; }
   async function open(blob) { var s = mem || st(KS); if (!s) throw new Error('no key'); return dec(s, blob); }
