@@ -3548,17 +3548,7 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
  timeScale(){return this.ts*(this.teachT>0?.3:1);},
  // the one line of instruction on screen right now (HUD + tests)
  prompt(){const A=HUD.act();if(this.offer)return `${A} START AT STAGE ${this.offer}`;if(this.patchT>0)return `PATCH IT UP! Press ${A}`;if(this.teachT>0)return `BOOST READY — press ${A}!`;
-  const st=this.stage();if(st===3&&this.count<=0){
-   if(this.bags.some(b=>b.who==='el'))return 'FLOUR AWAY!';
-   const aim=this.bagAim(),t=this.curTarget();
-   if(this.hasBag(aim,t)){
-    const ahead=t.d-aim.lz;
-    if(this.bagPoints(Math.hypot(t.x-aim.lx,ahead)))return `${A}: DROP NOW!`;
-    if(ahead<-BOSS_TUNE.rings[2])return 'TARGET PASSED';
-    return 'LINE UP THE DOT';
-   }
-   return t?'WAIT FOR THE NEXT TARGET':'';
-  }
+  const st=this.stage();if(st===3)return this.count<=0?Fly2.prompt(this,A):'';
   const tr=this.trick;if(tr&&tr.t<tr.warn)return tr.k==='swerve'?(this.boosts>0&&this.boostT<=0?`SWERVE! DODGE OR ${A} TO BOOST`:'SWERVE! CLIMB OR DIVE'):"BALLOON AHEAD!";
   // until the first ram: when he's right in front of you and you have a boost, say so
   const dz=this.rx+this.roff-this.x;if(!tr&&st===4&&this.rams===0&&this.boosts>0&&this.boostT<=0&&dz>0&&dz<8&&this.count<=0)return `RAM HIM! ${A}`;
@@ -3601,7 +3591,7 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
  aiTarget(dumb){const st=this.stage();let tx=0,ty=5,act=false;
   if(this.offer)return {tx,ty,act:true};
   if(st===2){const h=this.nextHoop();if(h){tx=h.x;ty=h.y;}}
-  else if(st===3){const t=this.curTarget();if(t){tx=t.x;ty=4;const aim=this.bagAim(),ahead=t.d-aim.lz;act=ahead<=.45&&this.bagPoints(Math.hypot(tx-aim.lx,ahead))===3;}}
+  else if(st===3){const q=Fly2.ai(this);tx=q.tx;ty=q.ty;act=q.act;}
   else{const g=this.nextGate();tx=g?g.x:0;}
   if(st!==2&&st!==3){
    const b=this.balloons.find(b=>!b.hit&&b.d>=this.x&&b.d-this.x<26&&Math.abs(b.x-tx)<2.2);
@@ -3663,10 +3653,7 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
   if(this.count>0){this.count-=dt;if(this.count<=0){Snd.whoosh();this.msg={txt:'CONTACT!',t:0};this.v=14;}return;}
   this.t+=dt;const c=this.controls(act),st=this.stage();
   // Release from the last displayed position, before this step applies steering.
-  if(st===3){const aim=this.bagAim(),t=this.curTarget();
-   if(t&&t!==this.dropCue&&this.bagPoints(Math.hypot(t.x-aim.lx,t.d-aim.lz))>0){this.dropCue=t;Snd.tick();}
-   if(c.act&&!this.dropBag()&&!this.bags.some(b=>b.who==='el'))this.msg={txt:'WAIT FOR THE NEXT TARGET',t:0};
-  }
+  if(st===3)Fly2.bomb(this,c,dt);
   const ax=clamp((c.right?1:0)-(c.left?1:0)+(c.ax||0),-1,1),ay=clamp((c.up?1:0)-(c.down?1:0)+(c.ay||0),-1,1);
   const px0=this.px,py0=this.py;
   this.vx=lerp(this.vx,ax*7.5,1-Math.exp(-dt*(ax===0?14:10)));
@@ -3683,7 +3670,7 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
   for(const g of this.gates)if(!g.done&&this.x>=g.d){g.done=true;const off=Math.abs(atX(g.d)-g.x);
    if(off<=T.gateRadius){this.boosts=Math.min(3,this.boosts+1);this.passed[g.i]=1;this.gatesThru=Object.keys(this.passed).length;Snd.ding();Snd.fx('sfx_pole_pass');this.msg={txt:'THROUGH THE GATE!',t:0};
     if(g.i===0&&!this.boostedEver){this.teachT=1.2;this.msg=null;}}
-   else{g.miss=true;this.missedGates++;if(off<=T.gateHalf+T.poleWidth/2+.1)this.hit('pylon');else{this.v*=.9;Snd.tick();this.msg={txt:'MISSED THE GATE!',t:0};}}}
+   else{g.miss=true;this.missedGates++;if(off<=T.gateHalf+.8)this.hit('pylon');else{this.v*=.9;Snd.tick();this.msg={txt:'MISSED THE GATE!',t:0};}}}
   // hoops: through the ring = a stunt; the chain multiplies; a miss just breaks the chain
   for(const h of this.hoops)if(!h.done&&this.x>=h.d){h.done=true;
    if(Math.hypot(atX(h.d)-h.x,atY(h.d)-h.y)<=T.hoopR){this.chain++;const m=this.chain>=6?3:this.chain>=3?2:1;h.ok=true;h.pts=m;Snd.fx('sfx_pole_pass','ding');
@@ -3692,7 +3679,7 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
    else{this.msg={txt:this.chain>=2?'CHAIN BROKEN!':'MISSED THE HOOP!',t:0};this.chain=0;Snd.tick();}}
   for(const b of this.balloons)if(!b.hit&&x0<b.d&&this.x>=b.d){if(Math.hypot(atX(b.d)-b.x,atY(b.d)-b.y)<1.25){b.hit=true;this.hit('balloon');}}
   // the flour bags in the air (yours and his)
-  for(const b of this.bags){b.t+=dt;if(b.t>=b.flight&&!b.landed){b.landed=true;this.land(b);}}if(this.bags.length&&this.bags.some(b=>b.landed))this.bags=this.bags.filter(b=>!b.landed);
+  Fly2.stepBags(this,dt);
   if(this.patchT>0||this.fallT>0)return;
   if(st!==this.lastStage)this.enterStage(st);
   // Reginald
@@ -3703,9 +3690,9 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
    rv*=1-.09*clamp((dz-12)/26,0,1)+.12*clamp((-dz-16)/25,0,1);}
   this.rx+=rv*dt;
   // he flies the course too: the next gate, hoop, or the target he's about to bomb
-  const rst=this.stage(this.rx);let rtx=0,rty=7.6,rk=1.6;
-  if(rst===2){const h=this.hoops.find(h=>h.d>this.rx);if(h){rtx=h.x;rty=h.y+.6;}}
-  else if(rst===3){const t=this.targets.find(t=>!t.regDone);if(t){rtx=t.x;rty=5;if(this.rx>=t.d-T.regBagAhead)this.regDrop(t);}}
+  const rst=this.stage(this.rx);let rtx=0,rty=9.4,rk=1.6;
+  if(rst===2){const h=this.hoops.find(h=>h.d>this.rx);if(h){rtx=h.x+(h.x>0?-4.6:4.6);rty=h.y+1;}}
+  else if(rst===3){[rtx,rty]=Fly2.regBomb(this);rk=3;}
   else{const rg=this.gates.find(g=>g.d>this.rx);rtx=rg?rg.x:0;}
   const gap=this.rx-this.x;
   this.trickCD-=dt;let tr=this.trick;
@@ -3806,39 +3793,20 @@ const Boss={title:'THE FLYING MACHINE RACE',music:'pike',touchAx:0,touchAy:0,
     drawPlane(c,pp[0],pp[1],s,'reg',warn&&tr.k==='swerve'?Math.sin(T*22)*.35:Math.sin(now()*2)*.08,fa);
     if(warn){const k=Math.max(10,1.8*s);c.font=`${k|0}px Rye`;c.textAlign='center';c.lineWidth=3;c.strokeStyle=PAL.ink;c.fillStyle=tr.k==='swerve'?'#ff3b2a':'#ffd23a';const tx=tr.k==='swerve'?'!':'SNIP!';c.strokeText(tx,pp[0],pp[1]-1.4*s);c.fillText(tx,pp[0],pp[1]-1.4*s);}}});}
   return W;},
- draw(){const T=now(),st=this.stage(),A=HUD.act();this.regPP=null;sky('#3f8fd0','#fbe3b4');Sky.draw(L,'day',7,{subtle:true,hz:96,top:30,plane:false,balloon:false,birds:false,keep:[[0,0,320,48],[100,60,220,120]]}); /* sky kit, subtle: far engraved clouds only (no balloons, birds or planes: the player dodges balloons), clear of the HUD and the callout */R3.fog='#e8c9a0';R3.fogNear=40;R3.fogFar=135;
-  const eye=[this.px*.7,this.py+1.5,-this.x+7+6*this.camDip],aim=[this.px*.9,this.py-.2,-this.x-12];
-  // stage 2: the camera banks with the plane (the world turns about the screen centre; the plane itself is drawn after)
-  // (the roll goes into the projection, not the canvas transform: the affine texture mapper sets its own transforms)
-  const rl=this.camRoll,p0=R3.proj;
-  // horizon: Luna Park's skyline from Edison's 1903 film, hand-tinted, banked with the plane
-  // Pull back and tilt down together to keep both the plane and the impact in view.
-  R3.lookAt(eye,aim);R3.cam.pitch=lerp(R3.cam.pitch,.52,this.camDip);const sk=BG.get('skyline');if(sk){const hy=R3.proj(R3.toCam([this.px*.7,-6,-this.x-135]))[1],W=380,H=W*sk.height/sk.width*.42,hz=skyBand(sk);
-   if(rl){L.save();L.translate(160,120);L.rotate(rl);L.translate(-160,-120);}L.drawImage(hz,160-W/2-this.px*5,hy-H+2,W,H);if(rl)L.restore();}
-  const roll=clamp(-this.vx*.06,-.4,.4)+(BOSS_REDUCED_MOTION.matches?0:Math.sin(T*25)*this.wobble*.25);
-  if(rl){const cs=Math.cos(rl),sn=Math.sin(rl);R3.proj=function(c){const r=p0.call(this,c),dx=r[0]-160,dy=r[1]-120;return [Math.round(160+dx*cs-dy*sn),Math.round(120+dx*sn+dy*cs),r[2]];};}
-  try{drawWorld(this.world());}finally{R3.proj=p0;}
-  // Show the altitude and lane Reginald is aiming for.
-  const tr=this.trick;if(tr&&tr.k==='swerve'&&this.fallT<=0){const rp=R3.proj(R3.toCam([tr.tx,tr.ty,-this.x])),r=R3.fov/7*1.4,a=BOSS_REDUCED_MOTION.matches?.7:.5+.5*Math.sin(T*16);
-   L.save();L.globalAlpha=tr.locked?1:a*.7;L.strokeStyle='#ff3b2a';L.lineWidth=2;L.setLineDash([4,3]);L.beginPath();L.arc(rp[0],rp[1],r,0,7);L.stroke();L.setLineDash([]);
-   L.beginPath();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){L.moveTo(rp[0]+dx*r*.6,rp[1]+dy*r*.6);L.lineTo(rp[0]+dx*r*1.25,rp[1]+dy*r*1.25);}L.stroke();L.restore();}
-  // Charlie's machine, always just ahead of the camera
-  const pc=R3.toCam([this.px,this.py,-this.x]),pp=R3.proj(pc);drawPlane(L,pp[0],pp[1],R3.fov/Math.max(7,pc[2]),'elmer',roll,0,this.boostT>0);
-  // slow-motion lesson: a soft vignette so the moment reads as "pay attention"
-  if(this.teachT>0||this.patchT>0||this.offer){L.save();L.fillStyle=this.patchT>0||this.offer?'rgba(30,14,10,.45)':'rgba(20,30,60,.25)';L.fillRect(0,0,320,240);L.restore();}
-  dither();present();
+ draw(){const T=now(),st=this.stage(),A=HUD.act();Fly2.draw(this,T,st);
   HUD.text('THE FLYING MACHINE RACE',8,10,{size:9,font:'Rye',align:'left',grad:['#fff7d1','#f3c64e','#c9701c']});
   X.save();X.fillStyle=PAL.ink;X.fillRect(70*K,25*K,180*K,8*K);X.fillStyle='#f2ead8';X.fillRect(71*K,26*K,178*K,6*K);X.fillStyle='#8a7a66';for(const f of [.35,.55,.8])X.fillRect((71+f*176)*K-K*.5,26*K,K,6*K);X.restore();
   HUD.text('C',70+clamp(this.x/this.len,0,1)*176,21,{size:8,fill:PAL.red});HUD.text('R',70+clamp(this.rx/this.len,0,1)*176,38,{size:8,fill:PAL.navy});HUD.text('♥',254,29,{size:8,fill:PAL.red,font:'sans-serif'});
   if(this.hat){X.save();X.scale(K,K);drawBoater(X,254,22.5,7);X.restore();}
   HUD.text('STRUTS',300,12,{size:8});for(let i=0;i<this.maxStruts;i++)HUD.text(i<this.struts?'◆':'◇',296-(this.maxStruts-1)*3.5+i*7,22,{size:8,fill:i<this.struts?PAL.mustard:'#776',font:'sans-serif'});
   HUD.text(this.boostT>0?'BOOSTING':'BOOSTS',300,34,{size:8});for(let i=0;i<3;i++)HUD.text(i<this.boosts?'»':'·',284+i*8,44,{size:10,fill:i<this.boosts?'#ff9a3a':'#776'});
-  HUD.text(`STAGE ${st}: ${BOSS_STAGES[st].name}`,8,46,{size:8,align:'left',fill:st===4?'#ffb0a0':'#fff'});
-  const showS=st===2||this.stuntPts()>0;if(showS)HUD.text(`STUNTS ${this.stuntPts()}${this.chain>=3?' x'+(this.chain>=6?3:2):''}`,8,72,{size:7.5,align:'left',fill:'#ffe9a8'});
-  if(st===3||this.bombPts()>0)HUD.text(`FLOUR ${this.bombPts()}`,8,showS?82:72,{size:7.5,align:'left',fill:'#f2ead8'});
+  if(st!==3){X.fillStyle='rgba(18,12,9,.72)';X.beginPath();X.roundRect(3*K,39.5*K,(st===1?84:st===2?108:st===3?118:102)*K,13*K,4*K);X.fill();if(st===2){X.beginPath();X.roundRect(3*K,65*K,62*K,13*K,4*K);X.fill();}if(st===4&&this.bombPts()>0){X.beginPath();X.roundRect(3*K,65*K,46*K,13*K,4*K);X.fill();}}
+  if(st!==3)HUD.text(`STAGE ${st}: ${BOSS_STAGES[st].name}`,8,46,{size:8,align:'left',fill:st===4?'#ffb0a0':'#fff'});
+  const showS=st===2;if(showS)HUD.text(`STUNTS ${this.stuntPts()}${this.chain>=3?' x'+(this.chain>=6?3:2):''}`,8,72,{size:7.5,align:'left',fill:'#ffe9a8'});
+  if(st===3&&!this.offer&&this.patchT<=0)Fly2.hud(this,T);if(st!==3&&this.bombPts()>0)HUD.text(`FLOUR ${this.bombPts()}`,8,showS?82:72,{size:7.5,align:'left',fill:'#f2ead8'});
   if(this.count>0&&!this.offer){HUD.text(this.count>1.2?'READY...':'SET...',160,114,{size:24,font:'Rye',grad:['#fff','#ffe27a','#c46a12'],strokeW:8});
    if(this.hat&&!this.patched)HUD.text('WIN BACK YOUR HAT — AND JOSEPHINE!',160,140,{size:9,font:'Rye',fill:'#ffe9a8',strokeW:5});
-   HUD.text(`${Input.touch&&!Input.padId?'DRAG':HUD.stick()} to steer · gates earn boosts · fly BETWEEN the striped pylons`,160,226,{size:8});
+   HUD.text(`${Input.touch&&!Input.padId?'DRAG':HUD.stick()} to steer · gates earn boosts · keep the ring GREEN`,160,226,{size:8});
    if(!this.patched&&this.lastStage===1)HUD.say(this.joLine.text,190,74,292,46,{w:150,size:8});}
   // callouts and warnings: one fixed band under the top HUD, never on the plane, the pylons or the balloons (R2-10).
   // A stage change owns the band for its 1.2 s.
@@ -7766,7 +7734,7 @@ const HOWTO={
  wheel:['Tap {A} steadily to out-pedal Reginald to the fair gate.','Keep the POWER needle green. Mashing makes you lose pedals.','At each hilltop STOP tapping, then tap right at the bottom!','Draft close behind him, then go ALL OUT in the sprint.'],
  horse:['Hold {A} on downhills to outrun Reginald!','Let go going uphill, or your horse bogs down.','Tap HUP! when the hurdle glows.','Miss a hurdle? CLUNK! Keep riding. It\'s not over.'],
  quartet:['First, hear a real quartet from 1904!','Press UP or DOWN to step onto the GOLD bar.','Be on it when the ball lands. The chord RINGS!','Ring more than Reginald\'s quartet to win.'],
- boss:['Steer with {FLY}. Fly through gates and hoops to earn boosts.','Spend a boost with {A}. Save one for the home stretch.','In the flour field, line up the landing marker. Press {A} at DROP NOW.','A bullseye earns 3 points and a boost. The outer rings earn 2 or 1.']};
+ boss:['Steer with {FLY}. Fly through gates and hoops to earn boosts.','Spend a boost with {A}. Save one for the home stretch.','A small ring shows where you will fly. Keep it GREEN!','Over the field, put the big ring on a target and drop your flour.']};
 Game.add('howto',{pausable:false,
  enter(id){this.ev=id;this.t=0;this.bark=Talk.barker.act[id]||'';this.said=false;},
  lines(){const pad=!!Input.padId,rep=s=>s.replace(/\{A\}/g,HUD.act()).replace('{AIM}',pad?'the sticks':Input.touch?'the D-pad':'the mouse or arrow keys').replace('{STEER}',pad?'the stick':'the arrow keys').replace('{FLY}',pad?'the stick or D-pad':Input.touch?'a drag on the left':'the arrow keys').replace('{LB}',pad?' (or LB, RB)':'');return (HOWTO[this.ev]||[]).map((line,i)=>Input.touch&&this.ev==='gallery'&&i===1?'Tap a target to shoot it.':rep(line));},
