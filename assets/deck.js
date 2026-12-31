@@ -21,6 +21,7 @@
     dots.querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
     if (counter) counter.textContent = pad(cur + 1) + ' / ' + pad(n);
     prev.disabled = cur === 0; next.disabled = cur === n - 1;
+    if (bar) { pPrev.disabled = cur === 0; pNext.disabled = cur === n - 1; bar.querySelector('output').textContent = (cur + 1) + ' / ' + n; }
     try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
     if (window.SDS) SDS.store(KEY, String(cur));
     if (!noScroll) { var top = deck.getBoundingClientRect().top + window.scrollY - 60; if (window.scrollY > top) window.scrollTo({ top: top }); }
@@ -42,6 +43,18 @@
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !String(getSelection())) go(cur + (dx < 0 ? 1 : -1));
   });
+
+  /* phones: a bar that stays on screen, so the way to the next slide is never below the page */
+  var es = false; try { es = localStorage.getItem('pp_lang') === 'es'; } catch (e) {}
+  var bar = document.createElement('nav'); bar.className = 'pnav no-print'; bar.setAttribute('data-no-read', ''); bar.setAttribute('aria-label', es ? 'Diapositivas' : 'Slides');
+  bar.innerHTML = '<button type="button" class="pn-prev">' + (es ? '← Atrás' : '← Back') + '<\/button><output><\/output><button type="button" class="pn-next">' + (es ? 'Siguiente →' : 'Next →') + '<\/button><button type="button" class="pn-tools" aria-expanded="false">' + (es ? 'Ayudas' : 'Tools') + '<\/button>';
+  document.body.appendChild(bar);
+  var pPrev = bar.querySelector('.pn-prev'), pNext = bar.querySelector('.pn-next'), pTools = bar.querySelector('.pn-tools');
+  function tools(o) { document.body.classList.toggle('pn-open', o); pTools.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  pPrev.addEventListener('click', function () { tools(false); go(cur - 1); }); pNext.addEventListener('click', function () { tools(false); go(cur + 1); });
+  pTools.addEventListener('click', function () { tools(!document.body.classList.contains('pn-open')); });
+  document.addEventListener('click', function (e) { if (document.body.classList.contains('pn-open') && !e.target.closest('.pnav,#bgm') && !e.target.closest('[data-act=hl]')) tools(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('pn-open')) { tools(false); pTools.focus(); } });
   // start: #number, #element-id, or last position
   var h = decodeURIComponent(location.hash.slice(1)), start = 0;
   if (/^\d+$/.test(h)) start = +h - 1;

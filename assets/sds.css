@@ -1209,3 +1209,31 @@ html:not(.is-master) [data-master]{display:none!important}
 @media print{.ev{break-inside:avoid}}
 
 .btn[hidden]{display:none!important}
+
+/* phone slide bar: Back, slide number, Next and Tools stay on screen (Dec 31, 2026) */
+.pnav{display:none}
+@media screen and (max-width:760px),screen and (max-height:480px) and (max-width:960px){
+.pnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:44;gap:8px;align-items:stretch;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #C9CFC4;box-shadow:0 -6px 18px -10px rgba(0,0,0,.35)}
+.pnav button{min-height:48px;border:1px solid #8D968A;background:#fff;color:#1E2620;font:700 16px/1 var(--sans,system-ui,sans-serif);cursor:pointer;padding:0 12px;border-radius:0;touch-action:manipulation;white-space:nowrap}
+.pnav .pn-next{flex:1.5;background:#B1442F;border-color:#B1442F;color:#fff}.pnav .pn-prev{flex:1}
+.pnav button:disabled{opacity:.4;cursor:default}
+.pnav .pn-tools[aria-expanded=true]{background:#1C3328;border-color:#1C3328;color:#fff}
+.pnav output{align-self:center;min-width:58px;text-align:center;font:700 14px/1 var(--sans,system-ui,sans-serif);color:#1E2620;white-space:nowrap}
+body.deck-page{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+body.deck-page .deck-bar{position:static}
+body.deck-page .deck-bar .wrap{gap:8px}
+body.deck-page .deck-bar .count,body.deck-page .deck-bar .where,body.deck-page .deck-nav .arrow,body.deck-page .kbd-hint{display:none}
+body.deck-page .deck-bar .langbar{margin:0;order:3}
+body.deck-page .deck-bar .btn{padding:0 11px}
+body.deck-page .tools-dock,body.deck-page #bgm,body.deck-page .coach-tab{display:none}
+body.deck-page.pn-open .tools-dock{display:flex;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:43}
+body.deck-page.pn-open .tools-dock .btn{min-height:44px;font-size:15px;padding:0 14px}
+body.deck-page.pn-open #bgm{display:flex;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+body.deck-page.pn-open .coach-tab{display:inline-flex;height:44px;bottom:calc(132px + env(safe-area-inset-bottom,0px));opacity:1}
+body.deck-page.pn-open .read-bar{display:none}
+body.deck-page .read-bar,body.deck-page .notes-panel{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.deck-page .notes-panel{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px)}
+body.deck-page .notes-panel textarea{flex:1 1 auto;min-height:60px}
+html.locked .pnav{display:none}
+}
+@media print{.pnav{display:none!important}}
