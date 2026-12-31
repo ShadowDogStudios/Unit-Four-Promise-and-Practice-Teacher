@@ -1,8 +1,10 @@
-/* The X-ray Car: the code-built car and X-ray set. (c) 2026 ShadowDog Digital Studios. All Rights Reserved.
-   Reconstruction, not a photograph. Units are metres. Built only when a 3D station opens.
-   From the sources (Marie Curie, La radiologie et la guerre, 1921, text and Plate IV): a car with a box body and a canvas cover,
-   a dynamo on the running board driven by the engine, packing cases, a long cable, a light table, a tube stand, a glass tube,
-   boxes that raise the voltage. Everything else here (sizes, colors, exact shapes, positions) is a guess. No person is shown. */
+/* The X-ray Car: the car and X-ray set in 3D. (c) 2026 ShadowDog Digital Studios. All Rights Reserved.
+   Reconstruction, not a photograph. Units are metres. Loaded only when a 3D station opens.
+   Modelled in Blender after the two photographs on Plate IV of Marie Curie, La radiologie et la guerre, 1921, and her text:
+   the low sloping hood with the radiator behind the engine, the cab with the round-cornered opening, the box body under a canvas cover,
+   the dynamo on the running board; in the room, the table with raised ends, the tube stand with levelling screws, the board and the
+   tapered case that raise the voltage, the valve and the stacked packing cases. Colors, sizes, the inside of the car and small parts
+   are guesses. No person is shown. */
 import * as T from '../full-kit/three-bundle.js';
 
 const mat = (c, r = .9, m = 0, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m }, o || {}));
@@ -16,14 +18,6 @@ function box(w, h, d, m, x, y, z) { const o = new T.Mesh(new T.BoxGeometry(w, h,
 function cyl(r1, r2, h, m, x, y, z, seg = 14) { const o = new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg), m); o.position.set(x, y, z); return o; }
 function ball(r, m, x, y, z) { const o = new T.Mesh(new T.SphereGeometry(r, 16, 12), m); o.position.set(x, y, z); return o; }
 
-function wheel(x, z) {
-  const g = new T.Group(), r = .42;
-  const tire = new T.Mesh(new T.TorusGeometry(r, .055, 10, 30), M.tire); g.add(tire);
-  const rim = new T.Mesh(new T.TorusGeometry(r - .07, .025, 8, 30), M.spoke); g.add(rim);
-  for (let i = 0; i < 12; i++) { const s = box(.03, r * 2 - .16, .03, M.spoke, 0, 0, 0); s.rotation.z = i * Math.PI / 6; if (i < 6) g.add(s); }
-  const hub = cyl(.07, .07, .16, M.frame, 0, 0, 0, 12); hub.rotation.x = Math.PI / 2; g.add(hub);
-  g.position.set(x, r + .055, z); return g;
-}
 function topTex() {      /* pencil lines and letters on the top of the block, so squares can be named */
   const c = document.createElement('canvas'); c.width = c.height = 384; const g = c.getContext('2d');
   g.fillStyle = '#b98f5c'; g.fillRect(0, 0, 384, 384);
@@ -35,76 +29,65 @@ function topTex() {      /* pencil lines and letters on the top of the block, so
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
-export function create(cv, labEl, L) {
+/* one file per place: positions, normals and picture coordinates, packed small; one picture carries color and soft shading */
+async function part(name) {
+  const raw = await (await fetch(new URL('mdl/' + name + '.bin', import.meta.url))).arrayBuffer(), z = new Uint8Array(raw, 0, 2);
+  const buf = z[0] === 31 && z[1] === 139 ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : raw;
+  const n = new Uint32Array(buf, 0, 1)[0], o = 4 + n, H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+  const im = await new Promise((y, x) => { const i = new Image(); i.onload = () => y(i); i.onerror = x; i.src = new URL('mdl/' + name + '.webp', import.meta.url).href; });
+  const map = new T.CanvasTexture(im); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.flipY = true;
+  const K = { 0: [.88, 0], 1: [.42, 0], 2: [.3, 1], 3: [.36, 1] }, mm = {}, G = {};
+  H.parts.forEach(p => {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(new Int16Array(buf, o + p.p, p.v * 4), 4, true)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(buf, o + p.n, p.v * 4), 4, true));
+    g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(buf, o + p.u, p.v * 2), 2, true)); g.setIndex(new T.BufferAttribute(new (p.b ? Uint32Array : Uint16Array)(buf, o + p.x, p.i), 1));
+    const k = p.c[0], m = mm[p.c] || (mm[p.c] = k === '4' ? mat('#141517', .97, 0, { side: T.DoubleSide }) : new T.MeshStandardMaterial({ map, roughness: K[k][0], metalness: K[k][1], side: p.c[1] ? T.DoubleSide : 0 })), me = new T.Mesh(g, m);
+    me.scale.setScalar(H.s); me.castShadow = me.receiveShadow = true; (G[p.g] || (G[p.g] = new T.Group())).add(me);
+  });
+  return G;
+}
+function speck(a, b, n) {      /* grass and dirt: a small repeating picture */
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = a; g.fillRect(0, 0, 256, 256); let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { g.globalAlpha = .1 + R() * .3; g.fillStyle = R() > .5 ? b : '#2f3222'; const x = R() * 256, y = R() * 256, h = 1 + R() * 5; g.fillRect(x, y, 1.2, h); g.fillRect(x - 256, y, 1.2, h); g.fillRect(x, y - 256, 1.2, h); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
+}
+
+export async function create(cv, labEl, L) {
+  const [CAR, ROOM] = await Promise.all([part('car'), part('room')]);
   const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'low-power' });
-  R.setClearColor('#d5dedd'); R.toneMapping = 0;
-  const S = new T.Scene(); S.fog = new T.Fog('#d5dedd', 26, 60);
-  S.add(new T.HemisphereLight('#ffffff', '#8a8f7c', 2.1)); const sun = new T.DirectionalLight('#fff3dc', 1.7); sun.position.set(-6, 12, 9); S.add(sun);
+  R.setClearColor('#cfd9da'); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.0; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
+  const S = new T.Scene(); S.fog = new T.Fog('#cfd9da', 22, 55);
+  { const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; S.environmentIntensity = .55; pm.dispose(); }
+  S.add(new T.HemisphereLight('#f4f8ff', '#7d7a62', 1.0)); const sun = new T.DirectionalLight('#fff0d6', 2.05); sun.position.set(-7, 11, 9); S.add(sun);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); { const c = sun.shadow.camera; c.left = -9; c.right = 9; c.top = 6; c.bottom = -6; c.near = 2; c.far = 32; } sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; sun.shadow.radius = 4;
   const cam = new T.PerspectiveCamera(34, 4 / 3, .2, 120);
-  const ground = new T.Mesh(new T.PlaneGeometry(120, 120), M.grass); ground.rotation.x = -Math.PI / 2; S.add(ground);
+  const ground = new T.Mesh(new T.PlaneGeometry(120, 120), mat('#ffffff', 1, 0, { map: speck('#646f50', '#7d8763', 2600) })); ground.material.map.repeat.set(60, 60); ground.receiveShadow = true; ground.rotation.x = -Math.PI / 2; S.add(ground);
   const CX = -3.3;
-  const road = box(11, .02, 4.4, M.dirt, CX, .01, .2); S.add(road);
+  const road = box(11, .02, 4.4, mat('#ffffff', 1, 0, { map: speck('#968b74', '#aba088', 1500) }), CX, .003, .2); road.material.map.repeat.set(5, 2); road.receiveShadow = true; S.add(road);
 
   /* ---------- the car (it faces left, as in the 1921 photograph) ---------- */
   const car = new T.Group(); car.position.set(CX, 0, 0); S.add(car);
-  car.add(box(3.9, .1, .9, M.frame, -.1, .56, 0));
-  [[-1.6, .74], [-1.6, -.74], [1.25, .74], [1.25, -.74]].forEach(([x, z]) => car.add(wheel(x, z)));
-  [-1.6, 1.25].forEach(x => { const ax = cyl(.035, .035, 1.5, M.frame, x, .475, 0, 8); ax.rotation.x = Math.PI / 2; car.add(ax); });
-  const hood = new T.Group(); car.add(hood);
-  hood.add(box(1.0, .5, .78, M.hood, -1.35, .98, 0), box(1.0, .08, .6, M.hood, -1.35, 1.26, 0), box(.07, .66, .82, M.brassy, -1.9, 1.0, 0), box(.05, .5, .66, M.dark, -1.94, 1.0, 0));
-  const crank = new T.Group(); crank.position.set(-2.0, .62, 0); const ch = cyl(.02, .02, .22, M.frame, .0, 0, .11, 6); ch.rotation.x = Math.PI / 2; crank.add(cyl(.02, .02, .16, M.frame, -.03, 0, 0, 6), ch); crank.children[0].rotation.z = Math.PI / 2; car.add(crank);
-  [.74, -.74].forEach(z => { const f = box(1.05, .04, .3, M.frame, -1.6, .98, z); car.add(f); const f2 = box(.04, .34, .3, M.frame, -1.1, .82, z); f2.rotation.z = -.5; car.add(f2); });
-  [.44, -.44].forEach(z => { const lamp = cyl(.09, .07, .12, M.brassy, -2.02, 1.02, z, 12); lamp.rotation.z = Math.PI / 2; car.add(lamp); });
-  car.add(box(.1, .62, 1.0, M.body, -.82, 1.02, 0));                                   /* dashboard */
-  const wheelCol = cyl(.02, .02, .7, M.frame, -.62, 1.18, .3, 6); wheelCol.rotation.z = -.9; car.add(wheelCol);
-  const sw = new T.Mesh(new T.TorusGeometry(.17, .018, 6, 20), M.frame); sw.position.set(-.36, 1.4, .3); sw.rotation.y = Math.PI / 2; sw.rotation.z = .68; car.add(sw);
-  car.add(box(.5, .12, 1.2, M.seat, -.28, .95, 0), box(.75, .3, 1.3, M.body, -.3, .74, 0));   /* seat and its box */
-  car.add(box(1.05, .05, 1.42, M.canvas, -.4, 2.07, 0));                                 /* cab roof */
-  [.66, -.66].forEach(z => car.add(cyl(.02, .02, 1.05, M.frame, -.86, 1.55, z, 6)));
-  /* box body: floor, front, back and far side stay; the near side and the canvas cover can be lifted away */
-  const bx = 1.0, bl = 2.0, bw = 1.42, bh = 1.3, by = .7;
-  car.add(box(bl, .07, bw, M.woodD, bx, by, 0), box(.05, bh, bw, M.body, bx - bl / 2, by + bh / 2, 0), box(.05, bh, bw, M.body, bx + bl / 2, by + bh / 2, 0), box(bl, bh, .05, M.body, bx, by + bh / 2, -bw / 2));
-  const side = box(bl, bh, .05, M.body, bx, by + bh / 2, bw / 2); car.add(side);
-  const cover = new T.Group(); cover.add(box(bl + .12, .09, bw + .12, M.canvas, bx, by + bh + .05, 0), box(bl + .16, .16, .03, M.canvas, bx, by + bh - .04, bw / 2 + .06), box(bl + .16, .16, .03, M.canvas, bx, by + bh - .04, -bw / 2 - .06)); car.add(cover);
-  [.74, -.74].forEach(z => { const f = new T.Mesh(new T.TorusGeometry(.56, .03, 6, 20, Math.PI), M.frame); f.position.set(1.25, .5, z); car.add(f); });
-  [.86, -.86].forEach(z => car.add(box(1.75, .05, .26, M.frame, -.3, .5, z)));          /* running boards */
-  /* packing cases and the folded table, inside the box body */
-  const load = new T.Group();
-  load.add(box(.7, .5, .55, M.wood, bx - .55, by + .29, -.34), box(.62, .44, .5, M.wood, bx + .25, by + .26, -.38), box(.5, .62, .46, M.woodD, bx + .68, by + .35, .36), box(.9, .07, .5, M.floor, bx - .35, by + .09, .34), box(.9, .07, .5, M.floor, bx - .35, by + .17, .34));
-  [[bx - .55, -.34, .7, .55, .56], [bx + .25, -.38, .62, .5, .5]].forEach(([x, z, w, d, y]) => { load.add(box(w + .02, .03, .04, M.woodD, x, by + y, z + d / 2 - .06), box(w + .02, .03, .04, M.woodD, x, by + y, z - d / 2 + .06)); });
-  car.add(load);
-  /* the dynamo on the near running board, and the belt that links it to the engine */
-  const dyn = new T.Group(); dyn.position.set(-1.02, .7, .86);
-  const dbody = cyl(.15, .15, .34, M.dark, 0, 0, 0, 16); dbody.rotation.z = Math.PI / 2; dyn.add(dbody, box(.3, .05, .26, M.frame, 0, -.16, 0));
-  const pulley = cyl(.09, .09, .05, M.brassy, -.22, 0, 0, 14); pulley.rotation.z = Math.PI / 2; dyn.add(pulley);
-  const mark = box(.052, .03, .15, M.frame, -.22, 0, 0); dyn.add(mark); car.add(dyn);
-  const engPulley = cyl(.11, .11, .05, M.brassy, -1.24, .8, .44, 14); engPulley.rotation.z = Math.PI / 2; car.add(engPulley);
+  car.add(CAR.body, CAR.load, CAR.hood, CAR.side, CAR.cover); const hood = CAR.hood, side = CAR.side, cover = CAR.cover;      /* the near side and the canvas top can be lifted away */
+  /* the belt that links the dynamo to the engine */
+  const pulley = cyl(.075, .075, .045, M.brassy, -.655, .5, .77, 20); pulley.rotation.z = Math.PI / 2; car.add(pulley);
+  const mark = box(.047, .025, .125, M.frame, -.655, .5, .77); car.add(mark);
+  const engPulley = cyl(.09, .09, .045, M.brassy, -.655, .585, .5, 20); engPulley.rotation.z = Math.PI / 2; car.add(engPulley);
   const beltM = mat('#5b3f27', .9), belt = new T.Group();
-  { const a = new T.Vector3(-1.24, .8, .44), b = new T.Vector3(-1.24, .7, .86), d = b.clone().sub(a), len = d.length();
-    [.1, -.1].forEach(o => { const s = box(.035, .012, len, beltM, 0, 0, 0); s.position.copy(a).add(b).multiplyScalar(.5); s.position.y += o; s.rotation.x = Math.atan2(-d.y, d.z); belt.add(s); }); }
+  { const a = new T.Vector3(-.655, .585, .5), b = new T.Vector3(-.655, .5, .77), d = b.clone().sub(a), len = d.length();
+    [.08, -.08].forEach(o => { const s = box(.035, .012, len, beltM, 0, 0, 0); s.position.copy(a).add(b).multiplyScalar(.5); s.position.y += o; s.rotation.x = Math.atan2(-d.y, d.z); belt.add(s); }); }
   belt.visible = false; car.add(belt);
 
   /* ---------- the room where the set is unpacked ---------- */
   const room = new T.Group(); S.add(room);
   const RX = 3.6;                                   /* centre of the room floor */
-  room.add(box(5.2, .06, 4.4, M.floor, RX, .03, 0), box(5.2, 2.5, .08, M.wall, RX, 1.25, -2.2), box(.08, 2.5, 2.2, M.wall, RX + 2.6, 1.25, -1.1));
-  room.add(box(1.1, 1.3, .03, M.curtain, RX - 1.2, 1.5, -2.14), box(1.3, .05, .06, M.woodD, RX - 1.2, 2.18, -2.12));   /* a window with a black curtain */
+  room.add(ROOM.room);
   const TB = { x: RX - .1, y: .8, z: .35 };         /* table top centre */
-  room.add(box(1.9, .045, .78, M.floor, TB.x, TB.y, TB.z));
-  [[-.88, -.33], [.88, -.33], [-.88, .33], [.88, .33]].forEach(([x, z]) => room.add(box(.06, TB.y, .06, M.woodD, TB.x + x, TB.y / 2, TB.z + z)));
-  room.add(box(1.8, .04, .04, M.woodD, TB.x, .25, TB.z - .33), box(1.8, .04, .04, M.woodD, TB.x, .25, TB.z + .33));
   /* small table with the boxes that raise the voltage, and the valve */
   const ST = { x: RX + 1.55, z: -1.35 };
-  room.add(box(1.1, .04, .6, M.woodD, ST.x, .78, ST.z)); [[-.5, -.25], [.5, -.25], [-.5, .25], [.5, .25]].forEach(([x, z]) => room.add(box(.05, .78, .05, M.woodD, ST.x + x, .39, ST.z + z)));
-  const boxA = box(.46, .52, .34, M.dark, ST.x - .25, 1.06, ST.z), boxB = box(.36, .44, .32, M.woodD, ST.x + .28, 1.02, ST.z); room.add(boxA, boxB);
-  for (let i = 0; i < 6; i++) room.add(cyl(.018, .018, .02, M.brassy, ST.x - .4 + i * .06, 1.26, ST.z + .175, 8));
-  [[-.33, 1.1], [-.17, 1.1]].forEach(([x, y]) => { const d = cyl(.05, .05, .012, M.steel, ST.x + x, y, ST.z + .176, 16); d.rotation.x = Math.PI / 2; room.add(d); });
-  const valve = ball(.07, mat('#cfe3da', .1, 0, { transparent: true, opacity: .55 }), ST.x + .28, 1.34, ST.z); room.add(valve, cyl(.015, .015, .12, M.metal, ST.x + .28, 1.26, ST.z, 6));
-  room.add(box(.55, .6, .5, M.wood, RX + 2.0, .33, .9), box(.6, .04, .55, M.woodD, RX + 2.0, .65, .9));              /* a packing case on the floor */
+  const valve = ball(.052, mat('#dbe9e2', .06, 0, { transparent: true, opacity: .42 }), ST.x + .56, 1.33, ST.z); valve.scale.y = 1.9; room.add(valve, cyl(.004, .004, .17, M.metal, ST.x + .56, 1.31, ST.z, 6));
   /* the tube stand and the tube */
   const stand = new T.Group(); room.add(stand);
   const SB = { x: TB.x - .45, z: TB.z - .62 };
-  stand.add(cyl(.2, .24, .05, M.frame, SB.x, .055, SB.z, 16), cyl(.022, .022, 1.9, M.metal, SB.x, 1.0, SB.z, 10));
   const arm = new T.Group(); stand.add(arm);
   const glassM = mat('#d7ebe2', .08, 0, { transparent: true, opacity: .5, emissive: '#4fe08f', emissiveIntensity: 0 });
   const tube = new T.Group();
@@ -140,8 +123,8 @@ export function create(cv, labEl, L) {
 
   /* cable from the dynamo to the boxes */
   const cableM = mat('#2a2a2a', .8, 0, { emissive: '#ffb347', emissiveIntensity: 0 });
-  const pts = [[CX - 1.02, .7, .98], [CX - 1.0, .12, 1.25], [CX + .8, .04, 1.7], [-.3, .04, 1.5], [1.6, .08, .2], [RX + .6, .08, -1.2], [ST.x - .25, .5, ST.z + .32], [ST.x - .25, .86, ST.z + .19]].map(p => new T.Vector3(p[0], p[1], p[2]));
-  const cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 60, .022, 6), cableM); S.add(cable);
+  const pts = [[CX - .4, .67, .77], [CX - .3, .66, .98], [CX - .05, .2, 1.22], [CX + .5, .03, 1.5], [CX + 2.2, .03, 1.75], [-.2, .03, 1.5], [1.5, .06, .3], [RX + .5, .055, -1.1], [ST.x - .3, .5, ST.z + .36], [ST.x - .25, .86, ST.z + .19]].map(p => new T.Vector3(p[0], p[1], p[2]));
+  const cable = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 110, .019, 7), cableM); cable.castShadow = true; S.add(cable);
 
   const state = { view: 'car', open: false, step: 0, mode: 'top', lines: null, reveal: -1, az: -.35, el: .3, dist: 9, taz: -.35, tel: .3, tdist: 9, tx: -4, ty: 1, tz: 0, ttx: -4, tty: 1, ttz: 0, run: false, need: true, flash: 0, openK: 0, tm: 0, tmT: 0 };
   const tubePos = new T.Vector3(), platePos = new T.Vector3();
@@ -155,11 +138,11 @@ export function create(cv, labEl, L) {
     const slid = state.view === 'run' ? (state.pk || 0) : 1;
     platePos.lerpVectors(parked, under, slid); if (state.view !== 'run') platePos.lerpVectors(under, upright, k);
     plate.position.copy(platePos); plate.rotation.z = (state.view !== 'run' ? k : 0) * Math.PI / 2;
-    glow.position.copy(tubePos);
+    glow.position.copy(tubePos); state.sh = true;
     while (wires.children.length) { const w = wires.children.pop(); w.geometry.dispose(); }
-    [[-.39, ST.x - .32], [.35, ST.x + .28]].forEach(([dx, sx], i) => {
+    [[-.39, ST.x + .21], [.35, ST.x + .35]].forEach(([dx, sx], i) => {
       const end = tubePos.clone(); if (k < .5) end.x += dx; else end.y += dx;
-      const c = new T.CatmullRomCurve3([new T.Vector3(sx, i ? 1.4 : 1.33, ST.z), new T.Vector3((sx + end.x) / 2, 2.05, (ST.z + end.z) / 2), end]);
+      const c = new T.CatmullRomCurve3([new T.Vector3(sx, 1.35, ST.z + .06), new T.Vector3((sx + end.x) / 2, 2.0, (ST.z + end.z) / 2), end]);
       wires.add(new T.Mesh(new T.TubeGeometry(c, 16, .007, 5), wireM));
     });
     state.need = true;
@@ -169,15 +152,15 @@ export function create(cv, labEl, L) {
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); state.need = true;
   }
   const A = {
-    car: { engine: new T.Vector3(CX - 1.35, 1.5, 0), dynamo: new T.Vector3(CX - 1.02, .95, .86), cases: new T.Vector3(CX + 1.1, 2.25, 0), roof: null, cable: new T.Vector3(CX + 1.9, .25, 1.6) },
-    run: { dynamo: new T.Vector3(CX - 1.02, .95, .86), cable: new T.Vector3(-.3, .25, 1.5), tube: null, block: null },
+    car: { engine: new T.Vector3(CX - 1.2, 1.12, 0), dynamo: new T.Vector3(CX - .42, .72, .8), cases: new T.Vector3(CX + 1.5, 2.1, 0), roof: null, cable: new T.Vector3(CX + 2.2, .12, 1.75) },
+    run: { dynamo: new T.Vector3(CX - .42, .72, .8), cable: new T.Vector3(-.3, .25, 1.5), tube: null, block: null },
     room: { tube: null, stand: new T.Vector3(SB.x, 2.05, SB.z), boxes: new T.Vector3(ST.x, 1.55, ST.z), table: new T.Vector3(TB.x + .8, TB.y + .08, TB.z + .3), block: null, plate: null, cable: new T.Vector3(1.6, .3, .2) }
   };
   const tmp = new T.Vector3();
   function labels() {
     if (!labEl) return; const w = cv.clientWidth, h = cv.clientHeight, set = state.view === 'car' ? A.car : state.view === 'run' ? A.run : A.room;
     A.room.tube = A.run.tube = tubePos.clone().add(new T.Vector3(0, .2, 0)); A.run.block = new T.Vector3(BK.x + .3, BK.y + .1, BK.z + .3); A.room.block = null; A.room.plate = state.view === 'find' ? platePos.clone().add(new T.Vector3(.1, .28 * state.tm + .04, .2)) : null;
-    A.car.cases = state.open ? new T.Vector3(CX + 1.1, 1.75, .1) : null; A.car.roof = state.open ? null : new T.Vector3(CX + 1, 2.2, 0);
+    A.car.cases = state.open ? new T.Vector3(CX + 1.5, 1.56, -.1) : null; A.car.roof = state.open ? null : new T.Vector3(CX + 1.2, 1.98, .3);
     const used = {};
     Object.keys(set).forEach(k => {
       let el = labEl.querySelector('[data-k="' + k + '"]'); if (!el) { el = document.createElement('span'); el.dataset.k = k; el.textContent = L[k]; labEl.appendChild(el); }
@@ -192,13 +175,13 @@ export function create(cv, labEl, L) {
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let busy = false; t += dt;
     const dc = Math.abs(state.taz - state.az) + Math.abs(state.tel - state.el) + Math.abs(state.tdist - state.dist) / 10 + Math.abs(state.ttx - state.tx) + Math.abs(state.tty - state.ty) + Math.abs(state.ttz - state.tz);
     if (dc > .002) { const k = Math.min(1, dt * 7); ['az', 'el', 'dist'].forEach(n => { state[n] += (state['t' + n] - state[n]) * k; }); ['x', 'y', 'z'].forEach(n => { state['t' + n] += (state['tt' + n] - state['t' + n]) * k; }); busy = true; }
-    const ok = state.open ? 1 : 0; if (Math.abs(ok - state.openK) > .002) { state.openK += (ok - state.openK) * Math.min(1, dt * 6); busy = true; }
-    side.position.y = by + bh / 2 + state.openK * 2.1; cover.position.y = state.openK * 1.5; side.visible = cover.visible = state.openK < .97;
+    const ok = state.open ? 1 : 0; if (Math.abs(ok - state.openK) > .002) { state.openK += (ok - state.openK) * Math.min(1, dt * 6); busy = state.sh = true; }
+    side.position.y = state.openK * 2.1; cover.position.y = state.openK * 1.5; side.visible = cover.visible = state.openK < .97;
     if (Math.abs(state.tmT - state.tm) > .002) { state.tm += (state.tmT - state.tm) * Math.min(1, dt * 6); place(); busy = true; } else if (state.tm !== state.tmT) { state.tm = state.tmT; place(); }
     const pkT = state.step >= 4 ? 1 : 0; if (state.view === 'run' && Math.abs(pkT - (state.pk || 0)) > .002) { state.pk = (state.pk || 0) + (pkT - (state.pk || 0)) * Math.min(1, dt * 5); place(); busy = true; }
     const anim = state.view === 'run' && state.step >= 1;
     if (anim) {
-      hood.position.y = Math.sin(t * 46) * .004; hood.position.z = Math.cos(t * 39) * .003; crank.rotation.x = 0;
+      hood.position.y = Math.sin(t * 46) * .004; hood.position.z = Math.cos(t * 39) * .003;
       if (state.step >= 2) { pulley.rotation.x += dt * 16; mark.rotation.x += dt * 16; engPulley.rotation.x += dt * 12; cableM.emissiveIntensity = .35 + .25 * Math.sin(t * 7); }
       if (state.step >= 3) { glassM.emissiveIntensity = .55 + .12 * Math.sin(t * 23); glow.intensity = 1.2; }
       busy = true;
@@ -209,14 +192,14 @@ export function create(cv, labEl, L) {
   function draw() {
     const ce = Math.cos(state.el);
     cam.position.set(state.tx + Math.sin(state.az) * ce * state.dist, state.ty + Math.sin(state.el) * state.dist, state.tz + Math.cos(state.az) * ce * state.dist); cam.lookAt(state.tx, state.ty, state.tz);
-    R.render(S, cam); labels();
+    if (state.sh) { R.shadowMap.needsUpdate = true; state.sh = false; } R.render(S, cam); labels();
   }
   function still() { hood.position.set(0, 0, 0); belt.visible = state.step >= 2 && state.view === 'run'; cableM.emissiveIntensity = 0; if (state.flash <= 0) { glassM.emissiveIntensity = 0; glow.intensity = 0; } }
   function aimBeam() {
     const mid = tubePos.clone().add(platePos).multiplyScalar(.5), len = tubePos.distanceTo(platePos); beam.scale.set(1, len, 1); beam.position.copy(mid);
     beam.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), tubePos.clone().sub(platePos).normalize());
   }
-  const VW = { car: [CX - .1, 1.05, 0, -.45, .27, 8.6], run: [.35, .9, .2, -.06, .24, 15.2], find: [TB.x, TB.y + .25, TB.z, .5, .42, 3.5] };
+  const VW = { car: [CX + .05, .98, 0, -.5, .2, 8.4], run: [.35, .9, .2, -.06, .24, 15.2], find: [TB.x, TB.y + .25, TB.z, .5, .42, 3.5] };
   const ro = new ResizeObserver(size); ro.observe(cv);
   let px = null, py = null;
   cv.addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -256,5 +239,6 @@ export function create(cv, labEl, L) {
     dispose() { api.stop(); ro.disconnect(); R.dispose(); }
   };
   const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [tube, arm, block, plate, engPulley, pulley].forEach(g => g.traverse(o => { if (o.isMesh && !(o.material.transparent && o !== block)) o.castShadow = true; })); plate.receiveShadow = true;
   place(); api.view('car', true); return api;
 }

@@ -748,6 +748,12 @@ a.card.demo-open::after{background:rgba(177,68,47,.88);box-shadow:inset 0 1px 0 
 #sds-lock .btn.primary{min-height:48px;font-size:16px;letter-spacing:.02em}
 #sds-lock small{display:block;margin-top:6px;padding-top:12px;border-top:1px solid rgba(60,70,58,.15);font-size:11.5px}
 @media (max-width:480px){#sds-lock .panel{padding:32px 22px 22px}#sds-lock h1{font-size:26px}}
+/* the credit sits under the card, never behind it, and the page behind the lock is dark to the last pixel */
+html.locked,html.locked body{background:#141a14}
+#sds-lock{flex-direction:column;overflow:auto;gap:14px}
+#sds-lock .panel{flex:none;margin:auto}
+#sds-lock::before{position:fixed}
+@media (max-width:480px),(max-height:760px){#sds-lock{padding:16px 24px 12px}#sds-lock::after{position:relative;left:auto;right:auto;bottom:auto;flex:none;z-index:1;color:rgba(244,241,232,.74)}}
 
 /* Promise & Practice hub shell additions. © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 .pills{display:flex;flex-wrap:wrap;gap:8px}

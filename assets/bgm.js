@@ -136,8 +136,8 @@
     box.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') { open(false); d.focus(); } });
     document.body.appendChild(box); draw();
     // stay clear of a language bar or other control already in this corner
-    function place() { var b = 14; document.querySelectorAll('.langbar.fixed,#gauto,.coach-tab').forEach(function (n) { var r = n.getBoundingClientRect(); if (r.width && r.left < 70 && r.top > innerHeight - 220) b = Math.max(b, innerHeight - r.top + 10); }); box.style.setProperty('--bgm-b', b + 'px'); }
-    place(); addEventListener('resize', place); setInterval(place, 1500);
+    function place() { var b = 14; document.querySelectorAll('.langbar.fixed,#gauto,.coach-tab,.read-bar:not([hidden])').forEach(function (n) { var r = n.getBoundingClientRect(); if (r.width && r.left < 70 && r.top > innerHeight - 220) b = Math.max(b, innerHeight - r.top + 10); }); box.style.setProperty('--bgm-b', b + 'px'); }
+    place(); addEventListener('resize', place); setInterval(place, 400);
     // pages that change language without a reload
     new MutationObserver(function () { var n = ls('pp_lang') === 'es'; if (n !== es) { es = n; if (x) x.textContent = L('Next song', 'Otra canción'); draw(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }

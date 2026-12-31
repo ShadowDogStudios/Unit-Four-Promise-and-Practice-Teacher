@@ -291,8 +291,8 @@
     if (loading) return;
     if (!webgl()) { fail(); return; }
     loading = true;
-    import('./scene.js').then(function (m) {
-      V = m.create($('canvas', stage), $('.st3-labs', stage), C.labels); loading = false; stage.classList.add('ready'); window.__xr3d = V;
+    import('./scene.js').then(function (m) { return m.create($('canvas', stage), $('.st3-labs', stage), C.labels); }).then(function (v) {
+      V = v; loading = false; stage.classList.add('ready'); window.__xr3d = V;
       if (IS3D[cur]) ready(cur);
     }).catch(function () { loading = false; fail(); });
   }
