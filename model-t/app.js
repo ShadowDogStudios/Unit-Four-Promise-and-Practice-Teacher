@@ -112,7 +112,7 @@
   function bar(extra) {
     return '<div class="st3-bar no-print" role="group" aria-label="' + T('Model controls', 'Controles del modelo') + '">' +
       '<button type="button" class="btn sm" data-3d="left" aria-label="' + T('Turn left', 'Girar a la izquierda') + '">↺</button><button type="button" class="btn sm" data-3d="right" aria-label="' + T('Turn right', 'Girar a la derecha') + '">↻</button>' +
-      '<button type="button" class="btn sm" data-3d="in" aria-label="' + T('Closer', 'Más cerca') + '">+</button><button type="button" class="btn sm" data-3d="out" aria-label="' + T('Farther', 'Más lejos') + '">−</button>' + (extra || '') + '</div>';
+      '<button type="button" class="btn sm" data-3d="in" aria-label="' + T('Closer', 'Más cerca') + '">+</button><button type="button" class="btn sm" data-3d="out" aria-label="' + T('Farther', 'Más lejos') + '">−</button>' + (extra || '') + '<button type="button" class="btn sm sfx-b" data-sfx aria-pressed="true"></button></div>';
   }
 
   function num(n) { return n.toLocaleString('en-US'); }
@@ -128,7 +128,7 @@
   function carSec() {
     var si = 1, s = ST[si];
     return open(si, 'xr-car') + '<div class="two"><div class="two-a">' + stageSlot('car') +
-      bar('<button type="button" class="btn primary car-open" id="car-open" aria-pressed="false">' + esc(s.openB) + '</button>') + '<p class="guess">' + esc(s.guess) + '</p>' + fig('fill', 'xr-set', s.figNote) + '</div>' +
+      bar('<button type="button" class="btn primary car-open" id="car-open" aria-pressed="false">' + esc(s.openB) + '</button>') + '<p class="guess">' + esc(s.guess + T(' The sound effects are computer-made.', ' Los efectos de sonido están hechos por computadora.')) + '</p>' + fig('fill', 'xr-set', s.figNote) + '</div>' +
       '<div class="two-b"><div class="pt"><h3>' + esc(s.partsH) + '</h3><p class="chk-d">' + esc(s.partsD) + '</p><div class="pt-b no-print" role="group" aria-label="' + esc(s.partsH) + '">' + PARTS.map(function (k) { return '<button type="button" class="btn sm" data-part="' + k + '" aria-pressed="false">' + esc(C.labels[k]) + '</button>'; }).join('') + '</div><p class="pt-t" id="pt-t" aria-live="polite" hidden></p><p class="no-print"><button type="button" class="btn sm" id="pt-all" hidden>' + esc(s.allB) + '</button></p></div>' +
       '<div data-hl="xr-' + s.id + '">' + blocks(s) + '</div></div></div>' + close(si);
   }
@@ -143,7 +143,7 @@
     var gears = '<p class="chk-d">' + esc(s.gearD) + '</p><div class="gr-b no-print" role="group" aria-label="' + esc(s.tabs[2]) + '">' + GEARS.map(function (k) { return '<button type="button" class="btn" data-gear="' + k + '" aria-pressed="false">' + esc(s.gears[k].b) + '</button>'; }).join('') + '</div>' +
       '<p class="gr-t" id="gr-t" aria-live="polite"></p><dl class="gr-n"><div><dt>' + esc(s.spE) + '</dt><dd id="gr-e"></dd></div><div><dt>' + esc(s.spS) + '</dt><dd id="gr-s"></dd></div><div><dt>' + esc(s.spC) + '</dt><dd id="gr-c"></dd></div></dl><p class="guess">' + esc(s.slow) + '</p><p class="no-print"><button type="button" class="btn sm" id="gr-run" aria-pressed="true"></button></p>';
     return open(si, 'xr-drive') + '<div class="dv-tabs no-print" role="tablist">' + s.tabs.map(function (t, i) { return '<button type="button" class="btn" role="tab" id="dv-t' + i + '" data-dt="' + i + '" aria-selected="' + (i === 0) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
-      '<div class="dv"><div class="dv-a">' + stageSlot('drive') + bar() + '</div><div class="dv-b">' + pane(0, start) + pane(1, inside) + pane(2, gears) + '</div></div><p class="guess">' + esc(s.guess) + '</p>' +
+      '<div class="dv"><div class="dv-a">' + stageSlot('drive') + bar() + '</div><div class="dv-b">' + pane(0, start) + pane(1, inside) + pane(2, gears) + '</div></div><p class="guess">' + esc(s.guess + T(' The sound effects are computer-made.', ' Los efectos de sonido están hechos por computadora.')) + '</p>' +
       '<div class="cols" data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + close(si);
   }
   function runSec() {
@@ -153,7 +153,7 @@
       '<div class="mc-act"><button type="button" class="btn" data-chk-ord>' + T('Check my order', 'Revisar mi orden') + '</button><span class="mark" aria-live="polite"></span></div><p class="why" hidden></p></fieldset>';
     var build = '<section class="bl" aria-labelledby="bl-h"><h3 id="bl-h">' + esc(s.buildH) + '</h3><p class="bl-d">' + esc(s.buildD) + '</p><div class="bl-g"><div>' + stageSlot('line') + bar() + '</div><div class="bl-c"><p class="bl-say" id="bl-say" aria-live="polite"></p>' +
       '<div class="bl-b no-print" id="bl-b" role="group" aria-label="' + esc(s.buildH) + '">' + mix.map(function (i) { return '<button type="button" class="btn" data-put="' + i + '">' + esc(C.labels[PARTS[i]]) + '</button>'; }).join('') + '</div>' +
-      '<p class="no-print"><button type="button" class="btn" id="bl-again" hidden>' + esc(s.buildAgain) + '</button></p><input type="hidden" name="line_n" value="1"></div></div><p class="guess">' + esc(s.guess) + '</p></section>';
+      '<p class="no-print"><button type="button" class="btn" id="bl-again" hidden>' + esc(s.buildAgain) + '</button></p><input type="hidden" name="line_n" value="1"></div></div><p class="guess">' + esc(s.guess + T(' The sound effects are computer-made.', ' Los efectos de sonido están hechos por computadora.')) + '</p></section>';
     var car8 = '<svg viewBox="0 0 46 24" aria-hidden="true"><path d="M3 17V12l12-2 2-7h20l3 9v5z"/><circle cx="12" cy="18" r="5"/><circle cx="35" cy="18" r="5"/></svg>';
     var tb = '<section class="tb" aria-labelledby="tb-h"><h3 id="tb-h"' + nw() + '>' + esc(s.timeH) + '</h3><div data-hl="xr-time"><p' + nw() + '>' + esc(s.timeT) + '</p></div><ul class="wy">' +
       s.ways.map(function (w, i) { return '<li><p class="wy-n">' + esc(w.n) + '</p><div class="wy-r"><span class="wy-b" style="width:' + (EN.stations[si].ways[i].m / 7.48).toFixed(1) + '%"></span><b>' + esc(w.t) + '</b></div></li>'; }).join('') + '</ul>' +
@@ -295,6 +295,37 @@
     b = e.target.closest('[data-st]'); if (b) { var p = b.dataset.st.split(','); setField('st_' + p[0], p[1]); stShow(); }
   });
 
+  /* ---------- sound effects: recorded files in snd/ (computer-made, ElevenLabs). A missing file is silent. ---------- */
+  var SFX = (function () {
+    var ac, master, BUF = {}, loop = null, on = true, N = ['crank', 'start', 'kick', 'chain', 'bolt', 'horn', 'clunk', 'tick', 'idle'], timers = [];
+    try { on = localStorage.getItem('sds_ford_sfx') !== 'off'; } catch (e) {}
+    function level() { var a = window.__fnarr; return !on ? 0 : a && !a.paused ? .25 : .85; }
+    function ctx() {
+      if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = level(); master.connect(ac.destination);
+        N.forEach(function (n) { fetch('snd/' + n + (n === 'idle' ? '.wav' : '.mp3')).then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); }).then(function (b) { BUF[n] = b; }).catch(function () {}); }); } catch (e) { ac = null; } }
+      if (ac && ac.state === 'suspended') ac.resume(); return ac;
+    }
+    function play(n, v, rate, wait) {
+      if (!on || !ctx()) return; var id = setTimeout(function () { if (!BUF[n] || !on) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; g.gain.value = v == null ? 1 : v; s.connect(g); g.connect(master); s.start(); }, wait || 0); timers.push(id);
+    }
+    function hum(v, rate) {   /* the engine sound: one loop, started, changed or stopped */
+      if (!v || !on) { if (loop) { try { loop.g.gain.setTargetAtTime(0, ac.currentTime, .12); loop.s.stop(ac.currentTime + .6); } catch (e) {} loop = null; } return; }
+      if (!ctx() || !BUF.idle) return;
+      if (!loop) { var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = BUF.idle; s.loop = true; g.gain.value = 0; s.connect(g); g.connect(master); s.start(); loop = { s: s, g: g }; }
+      loop.g.gain.setTargetAtTime(v, ac.currentTime, .25); loop.s.playbackRate.setTargetAtTime(rate || 1, ac.currentTime, .3);
+    }
+    function hush() { timers.forEach(clearTimeout); timers = []; }
+    setInterval(function () { if (master) master.gain.setTargetAtTime(level(), ac.currentTime, .1); }, 250);
+    return { play: play, hum: hum, hush: hush, ctx: ctx, on: function () { return on; }, set: function (v) { on = v; try { localStorage.setItem('sds_ford_sfx', v ? 'on' : 'off'); } catch (e) {} if (!v) { hush(); hum(0); } else ctx(); } };
+  })();
+  var engOn = false;
+  function sfxShow() { $$('[data-sfx]', root).forEach(function (b) { b.textContent = SFX.on() ? T('Sounds: on', 'Sonidos: sí') : T('Sounds: off', 'Sonidos: no'); b.setAttribute('aria-pressed', SFX.on() ? 'true' : 'false'); }); }
+  root.addEventListener('click', function (e) { if (e.target.closest('[data-sfx]')) { SFX.set(!SFX.on()); sfxShow(); } });
+  /* the engine is heard only where it is running on screen */
+  setInterval(function () {
+    var d = cur === 'drive' && !document.hidden;
+    if (d && dvT === 0 && engOn) SFX.hum(.5, sn() > 6 ? 1.08 : 1); else if (d && dvT === 1 && enRun) SFX.hum(.3, .8); else if (d && dvT === 2 && grRun) SFX.hum(.3, 1.15); else SFX.hum(0);
+  }, 300);
   /* ---------- station 3: start it, look inside, change gears ---------- */
   var dvT = 0, enRun = false, grRun = !REDUCE, gear = 'neutral', DS = ST[2];
   function sn() { var n = +val('start_n') || 0; return n < 0 || n > 7 ? 0 : n; }
@@ -321,12 +352,12 @@
   $('.dv-tabs').addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); dvTab((dvT + d + 3) % 3); $('#dv-t' + dvT).focus(); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dt]'); if (b) { dvTab(+b.dataset.dt); return; }
-    b = e.target.closest('[data-ds]'); if (b) { var i = +b.dataset.ds; if (i !== sn() + 1) return; setField('start_n', String(i)); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(i, true); var nx = $('#dv-steps [data-ds="' + (i + 1) + '"]') || $('#dv-again'); nx.focus({ preventScroll: true }); return; }
-    if (e.target.closest('#dv-again')) { setField('start_n', '0'); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(0, true); $('#dv-steps [data-ds="1"]').focus({ preventScroll: true }); return; }
-    if (e.target.closest('#dv-kick')) { $('#dv-km').hidden = false; if (V) V.kick(); return; }
-    if (e.target.closest('#en-move')) { if (V) V.stroke(); return; }
+    b = e.target.closest('[data-ds]'); if (b) { var i = +b.dataset.ds; if (i !== sn() + 1) return; setField('start_n', String(i)); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(i, true); SFX.hush(); if (i === 2) SFX.play('crank', .6, 1, 700); else if (i === 6) { SFX.play('crank', .9, 1, 250); SFX.play('start', .9, 1, 1300); setTimeout(function () { if (sn() >= 6) engOn = true; }, 4300); } else SFX.play('tick', .9, i === 1 ? .6 : 1, 350); var nx = $('#dv-steps [data-ds="' + (i + 1) + '"]') || $('#dv-again'); nx.focus({ preventScroll: true }); return; }
+    if (e.target.closest('#dv-again')) { setField('start_n', '0'); engOn = false; SFX.hush(); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(0, true); $('#dv-steps [data-ds="1"]').focus({ preventScroll: true }); return; }
+    if (e.target.closest('#dv-kick')) { $('#dv-km').hidden = false; if (V) V.kick(); SFX.play('kick', 1, 1, 250); return; }
+    if (e.target.closest('#en-move')) { if (V) V.stroke(); SFX.play('tick', .5, .7); return; }
     if (e.target.closest('#en-run')) { enRun = !enRun; dvShow(); if (V) V.spin(enRun, 1.5); return; }
-    b = e.target.closest('[data-gear]'); if (b) { gear = b.dataset.gear; if (!REDUCE) grRun = true; dvShow(); if (V) { V.gear(gear); V.spin(grRun, 2.4); } return; }
+    b = e.target.closest('[data-gear]'); if (b) { gear = b.dataset.gear; SFX.play('clunk', .7); if (!REDUCE) grRun = true; dvShow(); if (V) { V.gear(gear); V.spin(grRun, 2.4); } return; }
     if (e.target.closest('#gr-run')) { grRun = !grRun; dvShow(); if (V) V.spin(grRun, 2.4); }
   });
   /* ---------- station 4: build a car on the line ---------- */
@@ -338,8 +369,8 @@
   }
   function put(i, b) {
     var n = lineN(), s = ST[3]; if (V && V.busy()) return;
-    if (i !== n) { lineShow(s.buildNo, true); return; }
-    setField('line_n', String(n + 1)); lineShow(n === 7 ? s.buildMsg.body + ' ' + s.buildDone : ''); if (V) V.add();
+    if (i !== n) { lineShow(s.buildNo, true); SFX.play('clunk', .5, .7); return; }
+    setField('line_n', String(n + 1)); lineShow(n === 7 ? s.buildMsg.body + ' ' + s.buildDone : ''); if (V) V.add(); SFX.hush(); SFX.play('bolt', .9, 1, n === 7 ? 1800 : 900); if (n < 7) SFX.play('chain', .55, 1, 1900); else SFX.play('horn', .8, 1, 3600);
     if (n === 7) $('#bl-again').focus();
   }
   /* ---------- station 1: the price chart; station 4: before and after ---------- */
@@ -491,14 +522,14 @@
     $$('input[type=hidden]', form).forEach(function (h) { h.value = h.name === 'ord' ? ORD.orderStart.join(',') : h.name === 'line_n' ? '1' : ''; });
     setTimeout(restored, 0);
   });
-  pcShow(); carShow(); dvShow(); cyShow(0); lineShow(); stShow(); prog();
+  sfxShow(); pcShow(); carShow(); dvShow(); cyShow(0); lineShow(); stShow(); prog();
 
   /* ---------- narration: one recording per station heading, panel or box; words light up as they are spoken.
      Recorded English only. Spanish keeps the hub's device-voice Read aloud unless Spanish recordings
      (audio/u4_ford_NN_es.mp3 and "es" timings in audio/narr.json) are added later.
      Shares the hub's saved choices: sds_auto_narr and sds_read_rate. ---------- */
   var NR = (function () {
-    var TM = null, au = new Audio(), q = [], qi = -1, mode = '', armed = false, follow = true, toks = [], tms = [], wi = -1, gap = 0, loaded = false;
+    var TM = null, au = window.__fnarr = new Audio(), q = [], qi = -1, mode = '', armed = false, follow = true, toks = [], tms = [], wi = -1, gap = 0, loaded = false;
     var HL = !!(window.CSS && CSS.highlights && window.Highlight), syn = window.speechSynthesis;
     au.preload = 'auto';
     function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }

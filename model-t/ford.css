@@ -323,3 +323,4 @@
 /* phones: the picture stays in sight while the buttons are pressed */
 @media (max-width:760px) and (min-height:640px){.dv-a{position:sticky;top:60px;z-index:6;background:var(--ground);padding-bottom:8px}.dv .st3-view{aspect-ratio:16/11}.dv .st3-bar{margin-top:6px}}
 @media (min-width:1021px){.xr-stubs ol{gap:4px}.xr-stubs a{font-size:13.5px;padding-right:7px;gap:5px}.xr-stubs a b{min-width:26px}}
+.st3-bar .sfx-b{margin-left:auto}
