@@ -267,3 +267,6 @@
 .xr-auto.fixed{position:fixed;right:12px;bottom:12px;z-index:30}
 .xr-auto[hidden]{display:none}
 @media (max-width:600px){.xr-nb{left:8px;bottom:8px;gap:6px;padding:6px 8px;max-width:calc(100vw - 150px)}.xr-nb .rb-t{display:none}}
+
+/* keeps the 3D picture whole while it scrolls under this bar */
+.xr-stubs{background:rgba(244,246,240,.985)}
