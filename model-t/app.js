@@ -163,7 +163,7 @@
   function stance(k, l) { var s = ST[4]; return '<div class="st-r" role="group" aria-label="' + esc(l) + '"><span>' + esc(l) + '</span>' + s.stO.map(function (o, i) { return '<button type="button" class="btn" data-st="' + k + ',' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('') + '<input type="hidden" name="st_' + k + '" value=""></div>'; }
   function jobSec() {
     var si = 4, s = ST[si];
-    return open(si, 'xr-job') + '<div class="st-x" id="st-first"><h3>' + esc(s.stH) + '</h3><p class="chk-d">' + esc(s.stNote) + '</p>' + stance('a', s.stA) + '<p class="st-w" id="st-w" role="status" hidden>' + T('Choose your answer first. Then the reading goes on.', 'Primero elige tu respuesta. Después sigue la lectura.') + '</p></div>' +
+    return open(si, 'xr-job') + '<div class="st-x" id="st-first"><h3 data-nw="50" data-nx="50">' + esc(s.stH) + '</h3><p class="chk-d" data-nw="50" data-nx="50">' + esc(s.stNote) + '</p>' + stance('a', s.stA) + '<p class="st-w" id="st-w" role="status" hidden>' + T('Choose your answer first. Then the reading goes on.', 'Primero elige tu respuesta. Después sigue la lectura.') + '</p></div>' +
       '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '</div><div class="two-a">' + fig('crowd', '', s.figNote) + '</div></div>' +
       '<div class="st-x"><h3>' + esc(s.stH) + '</h3>' + stance('b', s.stB) + '<p class="st-m" id="st-m" aria-live="polite" hidden></p></div>' + close(si);
   }
@@ -219,7 +219,8 @@
   (function () {
     var n = 0, seen = [], codes = [];
     $$('[data-nw]', root).forEach(function (el) {
-      var box = el.closest('.xr-hd,.pn,.tb,.tr-b,.case,.cv-txt') || el, i = seen.indexOf(box);
+      var box = el.closest('.xr-hd,.pn,.tb,.tr-b,.case,.cv-txt') || el, i = seen.indexOf(box), fx = el.getAttribute('data-nx');
+      if (fx) { box = el.parentNode; i = seen.indexOf(box); if (i < 0) { seen.push(box); codes.push(fx); } return; }   /* a clip added later keeps its own number */
       if (i < 0) { n++; seen.push(box); codes.push((n < 10 ? '0' : '') + n); i = seen.length - 1; }
       el.setAttribute('data-nw', codes[i]);
     });
@@ -632,7 +633,7 @@
     function open() { voteWait = ''; stop(); follow = true; if (TM && autoOn()) setTimeout(function () { if (!mode && !armed && autoOn()) start(null, true); }, 250); }
     au.addEventListener('ended', function () {
       if (mode !== 'rec') return; clr();
-      if (cur === 'job' && qi === 0 && q.length > 1 && val('st_a') === '' && autoOn()) { var rest = q[1]; stop(); voteWait = rest; var bx = $('#st-first'); if (bx) { bx.classList.add('wait'); $('#st-w').hidden = false; } return; }
+      if (cur === 'job' && q[qi] === '50' && qi + 1 < q.length && val('st_a') === '' && autoOn()) { var rest = q[qi + 1]; stop(); voteWait = rest; var bx = $('#st-first'); if (bx) { bx.classList.add('wait'); $('#st-w').hidden = false; } return; }
       if (qi + 1 < q.length) { gap = setTimeout(function () { if (mode === 'rec') { qi++; play(false); } }, 450); } else stop();
     });
     au.addEventListener('error', function () { if (mode || q.length) { var m = mode; stop(); if (m) hubRead(); } });

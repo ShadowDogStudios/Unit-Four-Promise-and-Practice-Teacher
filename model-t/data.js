@@ -627,7 +627,7 @@ window.FORDT={
     "id": "job",
     "nav": "The job",
     "h": "The five-dollar day",
-    "dq": "Would you take this job?",
+    "dq": "Would you take the job?",
     "blocks": [
      {
       "h": "Workers kept leaving",
@@ -1380,7 +1380,7 @@ window.FORDT={
     "id": "job",
     "nav": "El trabajo",
     "h": "El día de cinco dólares",
-    "dq": "¿Aceptarías este trabajo?",
+    "dq": "¿Aceptarías el trabajo?",
     "blocks": [
      {
       "h": "Los trabajadores se iban",
