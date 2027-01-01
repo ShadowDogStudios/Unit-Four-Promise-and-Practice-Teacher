@@ -143,7 +143,7 @@
     var gears = '<p class="chk-d">' + esc(s.gearD) + '</p><div class="gr-b no-print" role="group" aria-label="' + esc(s.tabs[2]) + '">' + GEARS.map(function (k) { return '<button type="button" class="btn" data-gear="' + k + '" aria-pressed="false">' + esc(s.gears[k].b) + '</button>'; }).join('') + '</div>' +
       '<p class="gr-t" id="gr-t" aria-live="polite"></p><dl class="gr-n"><div><dt>' + esc(s.spE) + '</dt><dd id="gr-e"></dd></div><div><dt>' + esc(s.spS) + '</dt><dd id="gr-s"></dd></div><div><dt>' + esc(s.spC) + '</dt><dd id="gr-c"></dd></div></dl><p class="guess">' + esc(s.slow) + '</p><p class="no-print"><button type="button" class="btn sm" id="gr-run" aria-pressed="true"></button></p>';
     return open(si, 'xr-drive') + '<div class="dv-tabs no-print" role="tablist">' + s.tabs.map(function (t, i) { return '<button type="button" class="btn" role="tab" id="dv-t' + i + '" data-dt="' + i + '" aria-selected="' + (i === 0) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
-      '<div class="dv"><div class="dv-a">' + stageSlot('drive') + bar() + '</div><div class="dv-b">' + pane(0, start) + pane(1, inside) + pane(2, gears) + '</div></div><p class="guess">' + esc(s.guess + T(' The sound effects are computer-made.', ' Los efectos de sonido están hechos por computadora.')) + '</p>' +
+      '<div class="dv"><div class="dv-a">' + stageSlot('drive') + bar() + '</div><div class="dv-b">' + pane(0, start) + pane(1, inside) + pane(2, gears) + '</div></div><p class="guess" id="dv-g"></p>' +
       '<div class="cols" data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + close(si);
   }
   function runSec() {
@@ -163,7 +163,7 @@
   function stance(k, l) { var s = ST[4]; return '<div class="st-r" role="group" aria-label="' + esc(l) + '"><span>' + esc(l) + '</span>' + s.stO.map(function (o, i) { return '<button type="button" class="btn" data-st="' + k + ',' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('') + '<input type="hidden" name="st_' + k + '" value=""></div>'; }
   function jobSec() {
     var si = 4, s = ST[si];
-    return open(si, 'xr-job') + '<div class="st-x"><h3>' + esc(s.stH) + '</h3><p class="chk-d">' + esc(s.stNote) + '</p>' + stance('a', s.stA) + '</div>' +
+    return open(si, 'xr-job') + '<div class="st-x" id="st-first"><h3>' + esc(s.stH) + '</h3><p class="chk-d">' + esc(s.stNote) + '</p>' + stance('a', s.stA) + '<p class="st-w" id="st-w" role="status" hidden>' + T('Choose your answer first. Then the reading goes on.', 'Primero elige tu respuesta. Después sigue la lectura.') + '</p></div>' +
       '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '</div><div class="two-a">' + fig('crowd', '', s.figNote) + '</div></div>' +
       '<div class="st-x"><h3>' + esc(s.stH) + '</h3>' + stance('b', s.stB) + '<p class="st-m" id="st-m" aria-live="polite" hidden></p></div>' + close(si);
   }
@@ -292,7 +292,7 @@
     b = e.target.closest('[data-part]'); if (b) { carPart = b.dataset.part; if (!carOpen) { carOpen = true; if (V) V.boom(true); } carShow(); if (V) V.pick(carPart); return; }
     b = e.target.closest('[data-put]'); if (b) { put(+b.dataset.put, b); return; }
     if (e.target.closest('#bl-again')) { setField('line_n', '1'); if (V) V.built(1); lineShow(); var f = $('#bl-b button'); if (f) f.focus(); return; }
-    b = e.target.closest('[data-st]'); if (b) { var p = b.dataset.st.split(','); setField('st_' + p[0], p[1]); stShow(); }
+    b = e.target.closest('[data-st]'); if (b) { var p = b.dataset.st.split(','); setField('st_' + p[0], p[1]); stShow(); if (p[0] === 'a') document.dispatchEvent(new Event('ford:voted')); }
   });
 
   /* ---------- sound effects: recorded files in snd/ (computer-made, ElevenLabs). A missing file is silent. ---------- */
@@ -342,6 +342,7 @@
   function dvShow() {
     var n = sn(); $$('[data-dt]', root).forEach(function (b) { var on = +b.dataset.dt === dvT; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }); $$('[data-pane]', root).forEach(function (p) { p.hidden = +p.dataset.pane !== dvT; });
     $$('#dv-steps li', root).forEach(function (li) { var i = +li.dataset.li; li.className = i <= n ? 'done' : i === n + 1 ? 'next' : ''; $('button', li).disabled = i !== n + 1; $('.dv-m', li).hidden = i !== n; });
+    $('#dv-g').textContent = (dvT === 0 ? ST[1].guess : DS.guess) + T(' The sound effects are computer-made.', ' Los efectos de sonido están hechos por computadora.');
     var r = $('#en-run'); r.textContent = enRun ? DS.stopB : DS.runB; r.setAttribute('aria-pressed', enRun ? 'true' : 'false'); $('#en-move').disabled = enRun;
     press('[data-gear]', function (x) { return x.dataset.gear === gear; }); $('#gr-t').textContent = DS.gears[gear].t;
     /* 900 turns a minute; tooth counts give 11 to 4 in low and 4 to 1 in reverse; back axle 40 to 11; 30-inch wheels */
@@ -626,9 +627,12 @@
       if (!list.length) return false;
       q = list; qi = 0; if (!auto) follow = true; play(!!auto); return true;
     }
-    function open() { stop(); follow = true; if (TM && autoOn()) setTimeout(function () { if (!mode && !armed && autoOn()) start(null, true); }, 250); }
+    var voteWait = '';
+    document.addEventListener('ford:voted', function () { var bx = $('#st-first'); if (bx) { bx.classList.remove('wait'); $('#st-w').hidden = true; } if (voteWait && cur === 'job' && autoOn()) { var c = voteWait; voteWait = ''; setTimeout(function () { if (!mode) start(c, true); }, 500); } voteWait = ''; });
+    function open() { voteWait = ''; stop(); follow = true; if (TM && autoOn()) setTimeout(function () { if (!mode && !armed && autoOn()) start(null, true); }, 250); }
     au.addEventListener('ended', function () {
       if (mode !== 'rec') return; clr();
+      if (cur === 'job' && qi === 0 && q.length > 1 && val('st_a') === '' && autoOn()) { var rest = q[1]; stop(); voteWait = rest; var bx = $('#st-first'); if (bx) { bx.classList.add('wait'); $('#st-w').hidden = false; } return; }
       if (qi + 1 < q.length) { gap = setTimeout(function () { if (mode === 'rec') { qi++; play(false); } }, 450); } else stop();
     });
     au.addEventListener('error', function () { if (mode || q.length) { var m = mode; stop(); if (m) hubRead(); } });
